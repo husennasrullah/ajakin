@@ -19,15 +19,14 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 
 ### Current state (handoff)
 
-- Kapan Nih? works end to end against Supabase: create event (dates + optional times), friends answer, results ranking, admin finalize/reopen, `.ics` export, WhatsApp share, OG image, PWA manifest.
-- Supabase project is connected via `apps/kapan/.env.local` (gitignored). The initial migration has been run in the Supabase SQL Editor.
-- **Nothing is committed yet.** The repo was `git init`-ed on `main` with no commits.
-- Prioritized backlog: `PLAN.md` → "Backlog fitur berikutnya". Next up: deploy to Vercel + test with real groups.
-- Sepakat (`apps/sepakat`) is built and verified locally (API flow with curl, 390px screenshots, build) against the in-memory store only; not yet tried against Supabase or deployed. Shared UI now lives in `packages/ui`.
-- Titip (`apps/titip`) is built the same way; its API flow was also verified against the real Supabase (test room deleted afterwards), but it is not deployed. See `apps/titip/README.md` for rules and what is missing.
-- The landing page (`apps/web`) is built and verified locally, not deployed. Product links and "Sudah bisa dipakai / Segera hadir" status come from `NEXT_PUBLIC_*_URL` env vars (see `apps/web/README.md`).
-- **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page, and theme samples for Sepakat and Titip. They are copies of a private Claude design canvas (https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC) that only Claude with the owner's account can open. Style "Playful pop" is final; the "Kalem" and "Malam neon" alternatives were rejected and must not be reused.
-- Landing page copy decided so far: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter." (the user rejected "Satu keluarga, tiga alat kecil": lead with the user's problem, not with us).
+- All three apps (`apps/kapan`, `apps/sepakat`, `apps/titip`), landing page (`apps/web`), shared UI (`packages/ui`), and room engine (`packages/core`) are built, unit-tested, type-checked, committed, and pushed to `main`.
+- Vercel deployment: each app is a separate Vercel project with **Root Directory** set to `apps/<app>` (e.g. `apps/sepakat`), Framework preset set to **Next.js**, and "Include source files outside of Root Directory" enabled.
+- Supabase project is connected via `.env.local` in each app folder. The initial migration covers all room types (`schedule`, `poll`, `list`).
+- Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
+- Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
+- Landing page (`apps/web`): static landing page with dynamic product links & status badges via `NEXT_PUBLIC_*_URL` env vars.
+- **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page, and theme samples for Sepakat and Titip. Style "Playful pop" is final.
+- Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
 
 ---
 
