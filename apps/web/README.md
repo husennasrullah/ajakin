@@ -2,19 +2,20 @@
 
 Umbrella landing page that introduces and links to every product.
 
-- **Status:** built and verified locally (390px and 1280px screenshots, build). Live at https://barengin.web.id.
+- **Status:** redesigned to `docs/design/barengin.png` (verified at 320, 390, 1024 and 1440px). Live at https://barengin.web.id.
 - **Run:** `pnpm dev:web` → http://localhost:3003. Static page: no database, no secrets, no `.env.local` needed.
-- **Design:** `docs/design/landing/landing.dc.html` (fluid: desktop and phone). Follow it.
+- **Design:** `docs/design/barengin.png` (desktop). The phone layout stacks the hero and scales the collage as one picture. Softer than the apps' "Playful pop": see `AGENTS.md` → Landing page exception. (`landing/landing.dc.html` is the old, replaced design.)
 - **URL:** root domain `barengin.web.id`.
-- **Theme:** warm cream ground (`#FFF8EA`, a deliberate change from the lilac in the design file), violet primary, lemon accent; each product card uses that product's primary color (see `AGENTS.md` → Per-app themes).
+- **Theme:** near-white ground with lilac and cream washes, violet primary, lemon accent; each product card is a light tint of that product's color. Tokens and `soft-*` utilities live in `app/globals.css`.
+- **Illustration:** `public/hero-people.webp` (1200×800, resized from `docs/design/Friends Sharing a Smartphone Moment.png`). Re-export from the source if it changes.
 - **Brand name:** "Barengin". It lives in `packages/ui/src/brand.ts` (`BRAND_NAME`); never hard-code it elsewhere in code (the Indonesian page copy doesn't mention it).
 
 ## Product links and status
 
 `lib/products.ts` holds each product's copy and URL. The URL comes from `NEXT_PUBLIC_KAPAN_URL`, `NEXT_PUBLIC_SEPAKAT_URL`, `NEXT_PUBLIC_TITIP_URL` (inlined at build time):
 
-- URL set → badge "Sudah bisa dipakai", card CTA links to the product.
-- URL not set → badge "Segera hadir" and no CTA button (a "Kabari saya" capture was removed on purpose; add it back only with a real email/WA collection flow).
+- URL set → the whole card links to the product ("Kapan Nih? →").
+- URL not set → small "Segera hadir" pill and no link (a "Kabari saya" capture was removed on purpose; add it back only with a real email/WA collection flow).
 - In development an unset URL falls back to the local dev port, so every product looks live locally. In production nothing is live until the env vars are set on the Vercel project.
 - The hero and final CTA lead with Kapan Nih? (`MAIN_PRODUCT`); without its URL they scroll to the products section.
 
@@ -29,7 +30,10 @@ apps/web/
     icon.svg
   components/
     BrandMark.tsx         three-circle mark + wordmark
-    sections/             Nav, Hero (with decorative collage), Products, HowItWorks, Faq, FinalCta, Footer
+    Swoosh.tsx            lemon underline under a headline word
+    CheckIcon.tsx         mint tick for perk lists
+    sections/             Nav, Hero (illustration + product mini cards, sized in cqw), Products, HowItWorks, Faq, FinalCta, Footer
+  public/hero-people.webp
   lib/                    products.ts (copy + URLs), site.ts
 ```
 

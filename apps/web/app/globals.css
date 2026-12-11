@@ -4,16 +4,55 @@
 /* Classes used by shared components live outside this app's folder. */
 @source "../../../packages/ui/src";
 
-/* "Playful pop", landing palette: warm cream ground, violet primary, lemon accent.
-   Each product card uses that product's own color (coral and mint come from base.css). */
+/* Landing only: a softer style than the apps' "Playful pop" (see docs/design/barengin.png):
+   no ink borders, soft tinted shadows, light washes of each product's color. */
 @theme {
   --color-violet-soft: #dcd3ff;
+  --color-violet-deep: #4a2ee0;
+  --color-lilac-tint: #f3efff;
+  --color-lilac-blob: #e6defe;
+  --color-peach-tint: #fff1eb;
+  --color-coral-deep: #e5532f;
+  --color-mint-tint: #e6f8f0;
+  --color-mint-soft: #c4f0e1;
+  --color-coral-soft: #ffd8cc;
+  --color-mint-text: #0e7c55;
+  --color-lemon-tint: #fff3c4;
+  --color-lemon-text: #8a6500;
+  --color-cream: #fff6e2;
+  --color-line: #ebe7f5;
+  --color-chat: #25d366;
+
+  --shadow-soft-sm: 0 2px 8px rgb(27 23 54 / 0.06);
+  --shadow-soft: 0 12px 32px -8px rgb(76 56 170 / 0.18);
+  --shadow-soft-lg: 0 24px 48px -12px rgb(76 56 170 / 0.24);
+  --shadow-cta: 0 10px 22px -6px rgb(91 61 245 / 0.5);
 
   /* Role tokens used by @bareng/ui components. */
-  --color-ground: #fff8ea;
-  --color-ground-deep: #ffeecf;
+  --color-ground: #fdfcff;
+  --color-ground-deep: #f3efff;
   --color-primary: #5b3df5;
   --color-on-primary: #ffffff;
   --color-accent: #ffd23f;
   --color-focus: #5b3df5;
+}
+
+/* Utilities (not @layer components) so they can @apply each other. */
+@utility soft-btn {
+  @apply inline-flex items-center justify-center gap-2.5 rounded-[14px] font-bold transition-[transform,box-shadow,background-color] duration-150 select-none active:scale-[0.98];
+}
+@utility soft-btn-primary {
+  @apply soft-btn bg-primary text-on-primary shadow-cta hover:bg-violet-deep;
+}
+@utility soft-btn-outline {
+  @apply soft-btn border-[1.5px] border-line bg-white text-ink shadow-soft-sm hover:border-violet-soft;
+}
+@utility soft-card {
+  @apply rounded-[22px] bg-white shadow-soft;
+}
+@utility soft-label {
+  @apply text-[13px] font-extrabold tracking-[1px] text-primary uppercase;
+}
+@utility soft-h2 {
+  @apply font-display text-[clamp(32px,4vw,46px)] leading-[1.05] font-extrabold tracking-[-1.4px];
 }

@@ -102,3 +102,44 @@ export const LockIcon = (p: P) => (
     <path d="M8 10V7a4 4 0 0 1 8 0v3" />
   </Svg>
 );
+export const BoltIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M13 2 4 14h7l-1 8 9-12h-7z" />
+  </Svg>
+);
+export const UsersIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="9" cy="8" r="3.5" />
+    <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+  </Svg>
+);
+export const ShieldIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z" />
+    <path d="m9 12 2 2 4-4" />
+  </Svg>
+);
+export const PlayIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M10 8.5v7l5.5-3.5z" />
+  </Svg>
+);
+export const ClockIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7v5l3 2" />
+  </Svg>
+);
+export const UtensilsIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21V3c-2.2 1-3.5 3.5-3.5 7v3H17" />
+  </Svg>
+);
+export const CartIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M3 4h2.5l2.2 11h10.5L20.5 7.5H6.6" />
+    <circle cx="9" cy="19.5" r="1.5" />
+    <circle cx="17" cy="19.5" r="1.5" />
+  </Svg>
+);

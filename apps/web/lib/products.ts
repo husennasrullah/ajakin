@@ -3,8 +3,10 @@ export type ProductKey = "kapan" | "sepakat" | "titip";
 export interface Product {
   key: ProductKey;
   name: string;
-  desc: string;
-  uses: string[];
+  /** What it does, in two words (the card title on the landing page). */
+  job: string;
+  /** One-line summary for the product card. */
+  short: string;
   /** Where the product lives; absent = not published yet. */
   url: string | null;
 }
@@ -23,22 +25,22 @@ export const PRODUCTS: Product[] = [
   {
     key: "kapan",
     name: "Kapan Nih?",
-    desc: "Cari tanggal dan jam kumpul yang paling banyak bisa. Tanggal terbaik langsung ketahuan.",
-    uses: ["Bukber", "Reuni", "Rapat"],
+    job: "Jadwal Kumpul",
+    short: "Cari tanggal yang cocok untuk semua.",
     url: urls.kapan,
   },
   {
     key: "sepakat",
     name: "Sepakat",
-    desc: "Voting cepat tanpa login. Tempat makan, tujuan liburan, atau apa pun yang perlu disepakati.",
-    uses: ["Tempat makan", "Liburan", "Kegiatan"],
+    job: "Voting Tempat",
+    short: "Pilih tempat makan, liburan, atau aktivitas bareng.",
     url: urls.sepakat,
   },
   {
     key: "titip",
     name: "Titip",
-    desc: "Daftar titipan belanja bersama. Semua tambah sendiri, yang belanja tinggal centang.",
-    uses: ["Anak kos", "Keluarga", "Kantor"],
+    job: "Titip Belanja",
+    short: "Kumpulkan daftar belanjaan dengan mudah.",
     url: urls.titip,
   },
 ];

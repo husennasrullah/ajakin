@@ -1,3 +1,5 @@
+import { PlusIcon } from "@bareng/ui";
+
 const questions = [
   {
     q: "Beneran gratis?",
@@ -19,15 +21,17 @@ const questions = [
 
 export function Faq() {
   return (
-    <section id="faq" className="mx-auto flex max-w-[1160px] scroll-mt-4 flex-wrap gap-10 px-6 pb-[88px]">
-      <h2 className="min-w-0 flex-[1_1_280px] font-display text-[clamp(34px,4.4vw,52px)] leading-[1.02] font-extrabold tracking-[-1.5px]">
-        Yang sering ditanya
-      </h2>
+    <section id="faq" className="mx-auto flex max-w-[1200px] scroll-mt-4 flex-wrap gap-10 px-6 py-20">
+      <div className="flex min-w-0 flex-[1_1_280px] flex-col gap-4">
+        <span className="soft-label">FAQ</span>
+        <h2 className="soft-h2">Yang sering ditanya</h2>
+      </div>
       <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-3">
         {questions.map((item, i) => (
-          <details key={item.q} open={i === 0} className="rounded-[20px] border-[2.5px] border-ink bg-white px-5 py-[18px]">
-            <summary className="cursor-pointer list-none font-display text-[19px] font-extrabold [&::-webkit-details-marker]:hidden">
+          <details key={item.q} open={i === 0} className="group rounded-[18px] border-[1.5px] border-line bg-white px-5 py-[18px] shadow-soft-sm open:shadow-soft">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-extrabold [&::-webkit-details-marker]:hidden">
               {item.q}
+              <PlusIcon size={18} className="shrink-0 text-primary transition-transform group-open:rotate-45" />
             </summary>
             <p className="mt-2.5 text-[15px] leading-[1.55] text-muted">{item.a}</p>
           </details>

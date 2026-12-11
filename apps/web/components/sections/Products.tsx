@@ -1,67 +1,65 @@
-import { BagIcon, BarsIcon, CalendarIcon } from "@bareng/ui";
+import { ArrowRight, CalendarIcon, CartIcon, UtensilsIcon } from "@bareng/ui";
+import { Swoosh } from "@/components/Swoosh";
 import { PRODUCTS, type Product, type ProductKey } from "@/lib/products";
 
-const HEAD: Record<ProductKey, { bg: string; icon: React.ReactNode }> = {
-  kapan: { bg: "bg-primary", icon: <CalendarIcon size={26} strokeWidth={2.4} /> },
-  sepakat: { bg: "bg-coral", icon: <BarsIcon size={26} strokeWidth={2.4} /> },
-  titip: { bg: "bg-mint", icon: <BagIcon size={26} strokeWidth={2.4} /> },
+const LOOK: Record<ProductKey, { card: string; badge: string; icon: React.ReactNode }> = {
+  kapan: { card: "bg-lilac-tint", badge: "bg-lilac-blob text-primary", icon: <CalendarIcon size={30} strokeWidth={2.2} /> },
+  sepakat: { card: "bg-peach-tint", badge: "bg-coral-soft text-coral-deep", icon: <UtensilsIcon size={30} strokeWidth={2.2} /> },
+  titip: { card: "bg-mint-tint", badge: "bg-mint-soft text-mint-text", icon: <CartIcon size={30} strokeWidth={2.2} /> },
 };
 
 function ProductCard({ product }: { product: Product }) {
-  const live = product.url !== null;
-  const head = HEAD[product.key];
-  return (
-    <li className="flex min-w-0 flex-[1_1_300px] flex-col overflow-hidden rounded-[26px] border-[2.5px] border-ink bg-white shadow-pop-lg">
-      <div className={`flex min-h-[92px] items-center justify-between border-b-[2.5px] border-ink px-6 py-[18px] ${head.bg}`}>
-        <span
-          aria-hidden="true"
-          className="flex size-[52px] items-center justify-center rounded-2xl border-[2.5px] border-ink bg-white"
-        >
-          {head.icon}
-        </span>
-        <span
-          className={`rounded-full border-2 border-ink px-[11px] py-[5px] text-xs font-extrabold tracking-[0.6px] uppercase ${
-            live ? "bg-lemon" : "bg-white"
-          }`}
-        >
-          {live ? "Sudah bisa dipakai" : "Segera hadir"}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col gap-3 px-6 pt-[22px] pb-6">
-        <h3 className="font-display text-[30px] font-extrabold tracking-[-0.8px]">{product.name}</h3>
-        <p className="text-base leading-normal text-muted">{product.desc}</p>
-        <ul className="mt-0.5 flex flex-wrap gap-2" aria-label="Cocok buat">
-          {product.uses.map((u) => (
-            <li key={u} className="rounded-full border-2 border-ink bg-ground px-[11px] py-[5px] text-[13px] font-semibold">
-              {u}
-            </li>
-          ))}
-        </ul>
-        {live && (
-          <a href={product.url!} className="pop-btn mt-auto h-[50px] rounded-2xl bg-primary text-[17px] text-on-primary shadow-pop-md">
-            Coba sekarang
-          </a>
+  const look = LOOK[product.key];
+  const body = (
+    <>
+      <span aria-hidden="true" className={`flex size-[60px] items-center justify-center rounded-full ${look.badge}`}>
+        {look.icon}
+      </span>
+      <h3 className="mt-2 font-display text-[22px] font-extrabold tracking-[-0.4px]">{product.job}</h3>
+      <p className="text-[15px] leading-normal text-muted">{product.short}</p>
+      <span className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-1 pt-2 text-sm font-bold">
+        <span className="whitespace-nowrap">{product.name}</span>
+        {product.url ? (
+          <ArrowRight size={16} strokeWidth={2.6} className="transition-transform group-hover:translate-x-0.5" />
+        ) : (
+          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-muted">Segera hadir</span>
         )}
-      </div>
+      </span>
+    </>
+  );
+  const cls = `group flex h-full min-w-0 flex-col gap-2 rounded-[22px] p-6 ${look.card}`;
+  return (
+    <li className="min-w-0 flex-[1_1_190px]">
+      {product.url ? (
+        <a href={product.url} className={`${cls} transition-shadow hover:shadow-soft`}>
+          {body}
+        </a>
+      ) : (
+        <div className={cls}>{body}</div>
+      )}
     </li>
   );
 }
 
 export function Products() {
   return (
-    <section id="produk" className="scroll-mt-4 border-y-[2.5px] border-ink bg-white">
-      <div className="mx-auto flex max-w-[1160px] flex-col gap-10 px-6 py-20">
-        <div className="flex max-w-[640px] flex-col gap-2.5">
-          <span className="text-[13px] font-bold tracking-[0.8px] text-muted uppercase">Produk</span>
-          <h2 className="font-display text-[clamp(34px,4.4vw,52px)] leading-[1.02] font-extrabold tracking-[-1.5px]">
-            Biar chat grup nggak muter-muter.
+    <section id="produk" className="scroll-mt-4 bg-white">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-12 gap-y-10 px-6 py-20">
+        <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-4 lg:max-w-[460px]">
+          <span className="soft-label">Produk</span>
+          <h2 className="soft-h2">
+            <span className="whitespace-nowrap">Biar chat grup</span> nggak{" "}
+            <span className="relative whitespace-nowrap">
+              muter-muter.
+              <Swoosh className="absolute -bottom-[0.14em] left-0 w-[95%]" />
+            </span>
           </h2>
-          <p className="text-[17px] leading-[1.55] text-muted">
+          <p className="max-w-[480px] text-[17px] leading-[1.6] text-muted">
             Tiga alat kecil buat urusan yang biasanya bikin grup ramai tapi nggak ada keputusannya. Caranya sama semua:
             buat, kirim link, beres.
           </p>
         </div>
-        <ul className="flex flex-wrap gap-6">
+        <ul className="flex min-w-0 flex-[1.5_1_600px] flex-wrap gap-4">
           {PRODUCTS.map((p) => (
             <ProductCard key={p.key} product={p} />
           ))}

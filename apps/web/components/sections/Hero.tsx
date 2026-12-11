@@ -1,99 +1,177 @@
-import { ArrowRight, Check } from "@bareng/ui";
+import Image from "next/image";
+import {
+  ArrowRight,
+  BoltIcon,
+  CalendarIcon,
+  CartIcon,
+  ChatIcon,
+  Check,
+  ClockIcon,
+  PlayIcon,
+  ShieldIcon,
+  UsersIcon,
+  UtensilsIcon,
+} from "@bareng/ui";
 import { MAIN_PRODUCT } from "@/lib/products";
+import { Swoosh } from "@/components/Swoosh";
+import people from "@/public/hero-people.webp";
 
-const chip = "self-start rounded-full px-2.5 py-1 text-[11px] font-extrabold tracking-[0.6px] uppercase";
-const card =
-  "absolute flex flex-col border-[2.5px] border-ink bg-white shadow-pop-lg rounded-[24px] max-sm:relative max-sm:inset-auto max-sm:w-auto";
+const perks = [
+  { icon: <BoltIcon size={16} />, tint: "bg-lemon-tint text-lemon-text", label: "Super mudah" },
+  { icon: <UsersIcon size={16} />, tint: "bg-lilac-tint text-primary", label: "Bisa banyak orang" },
+  { icon: <ShieldIcon size={16} />, tint: "bg-mint-tint text-mint-text", label: "Privasi terjaga" },
+];
 
-/** Decorative mini cards, one per product. Hidden from assistive tech: they only repeat the products below. */
+// Everything in the collage is sized in container units (cqw) so it scales as one picture.
+const card = "absolute flex flex-col rounded-[3cqw] bg-white p-[2.8cqw] shadow-soft-lg";
+const chip = "flex items-center gap-[1cqw] self-start rounded-[1.6cqw] px-[1.6cqw] py-[0.8cqw] text-[2.4cqw] font-bold";
+const icon = "size-[2.8cqw] shrink-0";
+
+/** Product mini cards around the illustration. Decorative: the products section below says the same in text. */
 function Collage() {
   return (
-    <div
-      aria-hidden="true"
-      className="relative min-h-[440px] min-w-0 flex-[1_1_380px] max-sm:flex max-sm:min-h-0 max-sm:flex-col max-sm:gap-[18px]"
-    >
-      <div className={`${card} top-2.5 left-[4%] w-[270px] -rotate-4 gap-1.5 bg-lemon p-[18px]`}>
-        <span className={`${chip} bg-primary text-white`}>Kapan Nih?</span>
-        <span className="font-display text-[30px] leading-none font-extrabold tracking-[-1px]">Sabtu, 16 Jan</span>
-        <span className="font-display text-lg font-extrabold">pukul 19.00</span>
-        <span className="text-[13px] font-bold">7 dari 9 orang bisa</span>
+    <div aria-hidden="true" className="@container relative aspect-[840/700] w-full min-w-0 select-none">
+      {/* Soft lilac blob behind everything. */}
+      <svg viewBox="0 0 840 700" className="absolute inset-0 size-full" preserveAspectRatio="none">
+        <path
+          d="M150 130C230 40 380 20 520 40s270 70 300 210-10 290-90 370-280 80-430 60S30 620 10 480 70 220 150 130z"
+          className="fill-lilac-blob/60"
+        />
+      </svg>
+
+      <Image
+        src={people}
+        alt=""
+        priority
+        sizes="(min-width: 1024px) 560px, 90vw"
+        className="absolute right-[-4%] bottom-[-2%] h-auto w-[86%]"
+      />
+
+      {/* Kapan Nih? */}
+      <div className={`${card} top-[5%] left-[3%] w-[40%] -rotate-[4deg] gap-[1.4cqw]`}>
+        <span className={`${chip} bg-lilac-tint text-primary`}>
+          <CalendarIcon className={icon} /> Kapan Nih?
+        </span>
+        <span className="font-display text-[5cqw] leading-none font-extrabold tracking-[-0.15cqw]">Sabtu, 16 Jan</span>
+        <span className="flex items-center gap-[1cqw] text-[2.4cqw] font-semibold">
+          <ClockIcon className={`${icon} text-faint`} /> Pukul 19.00
+        </span>
+        <span className="flex items-center gap-[1cqw] text-[2.4cqw] font-semibold">
+          <UsersIcon className={`${icon} text-primary`} /> 7 dari 9 orang bisa
+        </span>
       </div>
 
-      <div className={`${card} top-[120px] right-[2%] w-[260px] rotate-3 gap-2.5 p-4`}>
-        <span className={`${chip} border-2 border-ink bg-coral text-ink`}>Sepakat</span>
-        <span className="font-display text-[19px] font-extrabold">Makan di mana?</span>
-        <div className="flex flex-col gap-[7px] text-[13px] font-semibold">
-          <div className="flex justify-between">
-            <span>Bakso Pak Kumis</span>
-            <span>5</span>
-          </div>
-          <div className="h-2.5 overflow-hidden rounded-[5px] bg-ground">
-            <div className="h-full w-[71%] bg-coral" />
-          </div>
-          <div className="flex justify-between">
-            <span>Sate Taichan</span>
-            <span>2</span>
-          </div>
-          <div className="h-2.5 overflow-hidden rounded-[5px] bg-ground">
-            <div className="h-full w-[29%] bg-coral" />
-          </div>
-        </div>
-      </div>
-
-      <div className={`${card} top-[300px] left-[2%] w-[270px] -rotate-[1.5deg] gap-[9px] p-4`}>
-        <span className={`${chip} border-2 border-ink bg-mint text-ink`}>Titip</span>
-        <div className="flex items-center gap-2.5 text-sm font-semibold">
-          <span className="flex size-[22px] items-center justify-center rounded-[7px] border-2 border-ink bg-mint">
-            <Check size={14} strokeWidth={3.2} />
+      {/* Sepakat */}
+      <div className={`${card} top-[13%] left-[50%] w-[39%] rotate-[5deg] gap-[1.3cqw]`}>
+        <span className={`${chip} bg-peach-tint text-coral-deep`}>
+          <UtensilsIcon className={icon} /> Sepakat
+        </span>
+        <span className="font-display text-[3.8cqw] font-extrabold">Makan di mana?</span>
+        {[
+          ["Bakso Pak Kumis", 5, "w-[78%]"],
+          ["Sate Taichan", 2, "w-[32%]"],
+        ].map(([label, n, w]) => (
+          <span key={label} className="flex flex-col gap-[0.6cqw] text-[2.3cqw] font-semibold">
+            <span className="flex justify-between">
+              <span>{label}</span>
+              <span>{n}</span>
+            </span>
+            <span className="h-[1cqw] overflow-hidden rounded-full bg-peach-tint">
+              <span className={`block h-full rounded-full bg-coral ${w}`} />
+            </span>
           </span>
-          <span className="flex-1 text-faint line-through">Indomie goreng ×2</span>
-          <span className="text-xs text-faint">Sari</span>
-        </div>
-        <div className="flex items-center gap-2.5 text-sm font-semibold">
-          <span className="size-[22px] rounded-[7px] border-2 border-ink bg-white" />
-          <span className="flex-1">Susu UHT 1 L</span>
-          <span className="text-xs text-faint">Dimas</span>
-        </div>
+        ))}
       </div>
 
-      <div className="absolute right-[12%] bottom-1.5 size-[46px] rotate-[18deg] rounded-[14px] border-[2.5px] border-ink bg-primary max-sm:hidden" />
+      {/* Titip */}
+      <div className={`${card} top-[37%] left-[0%] w-[37%] -rotate-[3deg] gap-[1.2cqw]`}>
+        <span className={`${chip} bg-mint-tint text-mint-text`}>
+          <CartIcon className={icon} /> Titip
+        </span>
+        <span className="flex items-center gap-[1.2cqw] text-[2.3cqw] font-semibold">
+          <span className="flex size-[3.2cqw] shrink-0 items-center justify-center rounded-[0.8cqw] bg-mint-deep text-white">
+            <Check className="size-[2.2cqw]" strokeWidth={3.5} />
+          </span>
+          <span className="flex-1 whitespace-nowrap">Indomie goreng ×5</span>
+          <span className="text-[2cqw] text-faint">Sari</span>
+        </span>
+        <span className="h-px bg-line" />
+        <span className="flex items-center gap-[1.2cqw] text-[2.3cqw] font-semibold">
+          <span className="size-[3.2cqw] shrink-0 rounded-[0.8cqw] border-[0.3cqw] border-line bg-white" />
+          <span className="flex-1">Susu UHT 1 L</span>
+          <span className="text-[2cqw] text-faint">Dimas</span>
+        </span>
+      </div>
+
+      {/* "Sent to the group chat": dashed path into a chat bubble. */}
+      <svg viewBox="0 0 160 60" className="absolute top-[4%] left-[61%] w-[13%] text-ink/60" fill="none">
+        <path d="M2 55C30 20 70 10 95 30c10 8 2 20-6 12-10-10 20-38 66-34" stroke="currentColor" strokeWidth="2.5" strokeDasharray="6 7" strokeLinecap="round" />
+      </svg>
+      <span className="absolute top-[1%] left-[76%] flex size-[9.5cqw] items-center justify-center rounded-full bg-chat text-white shadow-soft">
+        <ChatIcon className="size-[5cqw]" strokeWidth={2.4} />
+      </span>
     </div>
   );
 }
 
 export function Hero() {
   return (
-    <section id="top" className="relative mx-auto flex max-w-[1160px] flex-wrap items-center gap-14 px-6 pt-10 pb-[88px]">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-[170px] -right-[140px] size-[460px] rounded-full bg-lemon" />
+    <section id="top" className="relative">
+      {/* Background washes: lilac haze top right, cream glow bottom left. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 right-[-10%] size-[640px] rounded-full bg-lilac-tint blur-3xl" />
+        <div className="absolute bottom-0 -left-40 size-[420px] rounded-full bg-cream blur-3xl" />
+      </div>
 
-      <div className="relative flex min-w-0 flex-[1_1_440px] flex-col gap-[22px]">
-        <span className="-rotate-2 self-start rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.6px] text-lemon uppercase">
-          Tanpa daftar · tanpa install
-        </span>
-        <h1 className="font-display text-[clamp(44px,5.4vw,72px)] leading-[0.98] font-extrabold tracking-[-2.5px]">
-          Urusan bareng,
-          <br />
-          tanpa ribet.
-        </h1>
-        <p className="max-w-[520px] text-lg leading-[1.55] text-muted">
-          Cari tanggal kumpul, voting tempat makan, sampai titip belanjaan. Kirim satu link ke grup WhatsApp, semua orang
-          langsung bisa ikut isi.
-        </p>
-        <div className="mt-1 flex flex-wrap gap-3.5">
-          <a
-            href={MAIN_PRODUCT.url ?? "#produk"}
-            className="pop-btn h-[58px] bg-primary px-[26px] text-lg text-on-primary"
-          >
-            Cari tanggal kumpul
-            <ArrowRight size={20} strokeWidth={2.6} />
-          </a>
-          <a href="#cara" className="pop-btn h-[58px] bg-white px-[22px] text-lg">
-            Gimana caranya?
-          </a>
+      <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-10 gap-y-8 px-6 pt-6 pb-6 lg:flex-nowrap lg:pb-16">
+        <div className="flex min-w-0 flex-[1.1_1_520px] flex-col gap-6">
+          <span className="flex items-center gap-2 self-start rounded-full bg-lemon-tint px-4 py-2 text-[15px] font-semibold">
+            <BoltIcon size={16} />
+            Tanpa Daftar · Tanpa Install
+          </span>
+          <h1 className="font-display text-[clamp(36px,5.2vw,76px)] min-[360px]:text-[clamp(44px,5.2vw,76px)] leading-[1] font-extrabold tracking-[-0.045em]">
+            <span className="whitespace-nowrap">Urusan bareng,</span>
+            <br />
+            <span className="relative text-primary">
+              tanpa ribet.
+              <Swoosh className="absolute -bottom-[0.16em] left-[0.05em] w-[2.9em]" />
+            </span>
+          </h1>
+          <p className="max-w-[520px] text-lg leading-[1.6] text-muted">
+            Cari tanggal kumpul, voting tempat makan, sampai atur belanjaan. Kirim satu link ke grup WhatsApp, semua
+            orang langsung bisa ikut tanpa install aplikasi.
+          </p>
+          <div className="flex flex-wrap gap-3.5">
+            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-[58px] px-7 text-[17px]">
+              Cari Tanggal Kumpul
+              <ArrowRight size={20} strokeWidth={2.6} />
+            </a>
+            <a href="#cara" className="soft-btn-outline h-[58px] px-6 text-[17px]">
+              <PlayIcon size={22} strokeWidth={2.2} />
+              Lihat Cara Kerjanya
+            </a>
+          </div>
+          <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-3">
+            {perks.map((p) => (
+              <li key={p.label} className="flex items-center gap-2.5 text-[15px] font-medium">
+                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full ${p.tint}`}>
+                  {p.icon}
+                </span>
+                {p.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="min-w-0 flex-[1_1_440px] lg:max-w-[620px]">
+          <Collage />
         </div>
       </div>
 
-      <Collage />
+      {/* Cream wave that closes the hero. */}
+      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" className="relative block h-12 w-full text-cream md:h-16">
+        <path d="M0 40C240 80 480 0 720 30s480 50 720 10v40H0z" fill="currentColor" />
+      </svg>
     </section>
   );
 }

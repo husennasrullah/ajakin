@@ -25,7 +25,7 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
 - Landing page (`apps/web`): static landing page with dynamic product links & status badges via `NEXT_PUBLIC_*_URL` env vars.
-- **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page, and theme samples for Sepakat and Titip. Style "Playful pop" is final.
+- **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page (`barengin.png`), and theme samples for Sepakat and Titip. Style "Playful pop" is final for the apps; the landing page has its own softer style (see §5).
 - Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
 
 ---
@@ -169,7 +169,7 @@ Same design language in every app; **each product has its own palette**. Shared 
 | Kapan Nih? | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | peach `#FFF1EB` | coral `#FF6B4A` (**ink** text: white fails contrast) | sky `#7CC6FF` |
 | Titip | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
-| Landing | warm cream `#FFF8EA` (deliberately not the design file's lilac) | violet, plus each product's primary on its own card | lemon |
+| Landing | near-white `#FDFCFF` with lilac/cream washes | violet, plus a light tint of each product's color on its card | lemon |
 
 Shared in all themes: ink `#1B1736` (text, borders, shadows), white cards, `muted`, `faint`. The table below lists Kapan Nih?'s current tokens.
 
@@ -245,7 +245,10 @@ No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-b
 - Short. Buttons are verbs ("Buat & bagikan link", "Simpan jawaban").
 - Glossary (keep consistent): acara (event) · tanggal · jam · pilihan (a date/time option) · Bisa / Mungkin / Nggak bisa · Fix-kan (finalize) · link admin · Hasil.
 
-### Other apps (Sepakat, Titip, landing)
+### Landing page exception (`apps/web` only)
+The landing page follows `docs/design/barengin.png`, a deliberately **softer** style than the apps: no ink borders, soft tinted shadows (`shadow-soft*`, `shadow-cta`), light color washes, blurred background blobs, and the hero illustration (`apps/web/public/hero-people.webp`, source in `docs/design/`). Its classes are `soft-btn-primary`, `soft-btn-outline`, `soft-card`, `soft-label`, `soft-h2` (Tailwind `@utility` in `apps/web/app/globals.css`), with its own tokens there. The "Don'ts" below (gradients, blurred shadows, illustrations) **do not apply to the landing page**; they still apply to every app. Never use `soft-*` or landing tokens in the apps, nor `.pop-*` on the landing page.
+
+### Other apps (Sepakat, Titip)
 Reuse the same components and tone with the app's own theme (above). Shared components live in `packages/ui`; an app needs `@source` pointing at `packages/ui/src` in its `globals.css` and `@bareng/ui` in `transpilePackages`. Sepakat's own tokens: `tomato`, `sky`, `peach`, `peach-deep`, `peach-soft` (primary text is **ink**, not white). Titip's own tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale` (primary text is white). Brand name "Barengin" lives in one place (`packages/ui/src/brand.ts`) so renaming stays a one-line change.
 
 ---

@@ -14,7 +14,9 @@ Rejected alternatives (B "Kalem & bersih", C "Malam neon") are intentionally not
 | `kapan/1-buat-acara.dc.html` | Kapan Nih?: create event (title + calendar) | `Main.dc.html` |
 | `kapan/2-isi-tanggal.dc.html` | Kapan Nih?: friend answers per date | `Room.dc.html` |
 | `kapan/3-hasil.dc.html` | Kapan Nih?: results, best date, finalize | `Hasil.dc.html` |
-| `landing/landing.dc.html` | Umbrella landing page (fluid: desktop 1280 and phone 390) | `Landing.dc.html` |
+| `barengin.png` | **Current** umbrella landing page (desktop mockup, softer style than the apps) | (image from the user) |
+| `Friends Sharing a Smartphone Moment.png` | Hero illustration source (transparent PNG) for the landing page | (image from the user) |
+| `landing/landing.dc.html` | Old landing page design, replaced by `barengin.png`; kept for reference | `Landing.dc.html` |
 | `themes/sepakat-voting.dc.html` | Sepakat theme sample: voting screen | `SepakatVote.dc.html` |
 | `themes/titip-daftar.dc.html` | Titip theme sample: shared list screen | `TitipList.dc.html` |
 
@@ -33,6 +35,6 @@ Same design language everywhere (ink borders, hard offset shadows, Bricolage Gro
 | Kapan Nih? | cheerful, organised | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | lively, energetic | peach `#FFF1EB` | coral `#FF6B4A` (**ink**, white fails contrast) | sky `#7CC6FF` |
 | Titip | fresh, practical | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
-| Landing (Barengin) | all three | warm cream `#FFF8EA` (the built page; `landing.dc.html` still shows lilac) | violet + each product's color on its card | lemon |
+| Landing (Barengin) | all three, softer | near-white with lilac/cream washes (`barengin.png`) | violet + a light tint of each product's color on its card | lemon |
 
 Shared everywhere: ink `#1B1736`, white cards, `muted #4A4566`, `faint #6B6585`, and Kapan Nih?'s answer colors (Bisa mint `#7FE0C2`, Mungkin lemon, Nggak coral `#FF7A59`).

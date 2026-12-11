@@ -1,53 +1,41 @@
+import { CheckIcon } from "@/components/CheckIcon";
+
 const steps = [
-  {
-    n: 1,
-    title: "Buat",
-    text: "Kasih judul dan pilihan: tanggal, opsi voting, atau daftar barang. Nggak perlu akun.",
-    style: "bg-lemon -rotate-4",
-  },
-  {
-    n: 2,
-    title: "Kirim link",
-    text: "Bagikan ke grup WhatsApp. Teman cukup buka link dan tulis nama.",
-    style: "bg-mint rotate-3",
-  },
-  {
-    n: 3,
-    title: "Beres bareng",
-    text: "Hasilnya langsung kelihatan semua orang. Yang bikin tinggal fix-kan.",
-    style: "bg-coral -rotate-2",
-  },
+  { n: 1, title: "Buat", text: "Kasih judul dan pilihan: tanggal, opsi voting, atau daftar barang. Nggak perlu akun.", tint: "bg-lemon-tint text-lemon-text" },
+  { n: 2, title: "Kirim link", text: "Bagikan ke grup WhatsApp. Teman cukup buka link dan tulis nama.", tint: "bg-mint-tint text-mint-text" },
+  { n: 3, title: "Beres bareng", text: "Hasilnya langsung kelihatan semua orang. Yang bikin tinggal fix-kan.", tint: "bg-lilac-tint text-primary" },
 ];
 
 const perks = ["Gratis", "Tanpa akun", "Tanpa install", "Enak dibuka di HP"];
 
 export function HowItWorks() {
   return (
-    <section id="cara" className="mx-auto flex max-w-[1160px] scroll-mt-4 flex-col gap-10 px-6 py-[88px]">
-      <h2 className="font-display text-[clamp(34px,4.4vw,52px)] leading-[1.02] font-extrabold tracking-[-1.5px]">
-        Tiga langkah, selesai.
-      </h2>
-      <ol className="flex flex-wrap gap-6">
-        {steps.map((s) => (
-          <li key={s.n} className="flex min-w-0 flex-[1_1_280px] flex-col gap-3">
-            <span
-              aria-hidden="true"
-              className={`flex size-16 items-center justify-center rounded-[20px] border-[2.5px] border-ink font-display text-[32px] font-extrabold shadow-pop-md ${s.style}`}
-            >
-              {s.n}
-            </span>
-            <h3 className="font-display text-2xl font-extrabold">{s.title}</h3>
-            <p className="text-base leading-normal text-muted">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-      <ul className="flex flex-wrap gap-2.5">
-        {perks.map((p) => (
-          <li key={p} className="rounded-full border-2 border-ink bg-white px-3.5 py-2 text-sm font-bold">
-            {p}
-          </li>
-        ))}
-      </ul>
+    <section id="cara" className="scroll-mt-4 bg-cream/50">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-20">
+        <div className="flex flex-col gap-4">
+          <span className="soft-label">Cara kerja</span>
+          <h2 className="soft-h2">Tiga langkah, selesai.</h2>
+        </div>
+        <ol className="flex flex-wrap gap-5">
+          {steps.map((s) => (
+            <li key={s.n} className="soft-card flex min-w-0 flex-[1_1_280px] flex-col gap-3 p-7">
+              <span aria-hidden="true" className={`flex size-12 items-center justify-center rounded-full font-display text-2xl font-extrabold ${s.tint}`}>
+                {s.n}
+              </span>
+              <h3 className="font-display text-[22px] font-extrabold">{s.title}</h3>
+              <p className="text-base leading-normal text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <ul className="flex flex-wrap gap-x-7 gap-y-3">
+          {perks.map((p) => (
+            <li key={p} className="flex items-center gap-2 text-[15px] font-semibold">
+              <CheckIcon />
+              {p}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
