@@ -5,7 +5,7 @@ No-login voting: create a poll, share a link, everyone votes, results update liv
 - **Status:** MVP built. Run with `pnpm dev:sepakat` (port 3001).
 - **Design:** `docs/design/themes/sepakat-voting.dc.html` (voting screen). Other screens follow Kapan Nih?'s patterns with this theme.
 - **Theme:** peach ground `#FFF1EB`, tomato primary `#FF6B4A` with **ink** text, sky accent `#7CC6FF` (see `app/globals.css`).
-- **URL:** `sepakat.<domain>`.
+- **URL:** `sepakat.barengin.web.id`.
 
 ## Data (shared database, no new tables, no migration)
 

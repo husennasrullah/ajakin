@@ -153,16 +153,16 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 4. **"Vote tempat sekalian?"**: setelah tanggal fix, tombol yang membuat room Sepakat terhubung (awal dari Fase 2).
 5. **Tanda "kamu sudah isi" + pengingat ringan**: tandai di halaman kalau device ini sudah menjawab; tombol share WA khusus untuk mengingatkan yang belum isi. Pengingat otomatis (email/WA) menyusul.
 
-6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/landing/`. Nama payung sementara "Barengan" (belum final, domain belum dibeli; satu konstanta di `packages/ui/src/brand.ts`). Struktur: `<domain>` untuk landing, lalu `kapan.`, `sepakat.`, `titip.` sebagai subdomain. Status tiap produk ("Sudah bisa dipakai" / "Segera hadir") ditentukan env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Tombol "Kabari saya" sudah dihapus (produk yang belum live cuma menampilkan badge "Segera hadir"). Tinggal: deploy dan isi URL produk.
+6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/landing/`. Nama payung "Barengin" (satu konstanta di `packages/ui/src/brand.ts`), domain `barengin.web.id`. Struktur: `barengin.web.id` untuk landing, lalu `kapan-nih.`, `sepakat.`, `titip.` sebagai subdomain. Status tiap produk ("Sudah bisa dipakai" / "Segera hadir") ditentukan env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Tombol "Kabari saya" sudah dihapus (produk yang belum live cuma menampilkan badge "Segera hadir"). Sudah live di `barengin.web.id`.
 
 **Keputusan deploy (11 Des 2026):** satu project Vercel **per app**, repo sama (bukan satu deploy dengan routing/multi-zones). Alasan: build dan rilis terpisah (Kapan bisa live duluan), satu app error tidak menjatuhkan yang lain, identitas localStorage memang per-origin, dan `packages/core` + `packages/ui` + Supabase tetap dipakai bersama.
 
-| Project | Root Directory | Domain nanti |
+| Project | Root Directory | Domain |
 |---|---|---|
-| kapan | `apps/kapan` | `kapan.<domain>` |
-| sepakat | `apps/sepakat` | `sepakat.<domain>` |
-| titip | `apps/titip` | `titip.<domain>` |
-| web | `apps/web` | `<domain>` |
+| kapan | `apps/kapan` | `kapan-nih.barengin.web.id` |
+| sepakat | `apps/sepakat` | `sepakat.barengin.web.id` |
+| titip | `apps/titip` | `titip.barengin.web.id` |
+| web | `apps/web` | `barengin.web.id` |
 
 - Aktifkan "Include source files outside of the Root Directory" (default aktif), supaya `packages/*` ikut ke build.
 - Env kapan/sepakat/titip: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL` (URL project itu sendiri). Env web: `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Kunci diisi sendiri di dashboard Vercel.

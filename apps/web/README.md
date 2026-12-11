@@ -1,13 +1,13 @@
-# apps/web: landing page (Barengan)
+# apps/web: landing page (Barengin)
 
 Umbrella landing page that introduces and links to every product.
 
-- **Status:** built and verified locally (390px and 1280px screenshots, build). Not deployed.
+- **Status:** built and verified locally (390px and 1280px screenshots, build). Live at https://barengin.web.id.
 - **Run:** `pnpm dev:web` → http://localhost:3003. Static page: no database, no secrets, no `.env.local` needed.
 - **Design:** `docs/design/landing/landing.dc.html` (fluid: desktop and phone). Follow it.
-- **URL:** root domain `<domain>` (until the domain is bought: its own `*.vercel.app` project).
+- **URL:** root domain `barengin.web.id`.
 - **Theme:** warm cream ground (`#FFF8EA`, a deliberate change from the lilac in the design file), violet primary, lemon accent; each product card uses that product's primary color (see `AGENTS.md` → Per-app themes).
-- **Brand name:** "Barengan" is a working name. It lives in `packages/ui/src/brand.ts` (`BRAND_NAME`); never hard-code it elsewhere in code (the Indonesian page copy doesn't mention it).
+- **Brand name:** "Barengin". It lives in `packages/ui/src/brand.ts` (`BRAND_NAME`); never hard-code it elsewhere in code (the Indonesian page copy doesn't mention it).
 
 ## Product links and status
 

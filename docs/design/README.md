@@ -1,6 +1,6 @@
 # Design references
 
-Final, approved designs for Bareng / Barengan. Copied from the private Claude design canvas
+Final, approved designs for Bareng / Barengin. Copied from the private Claude design canvas
 (https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC; only the owner's Claude account can open it) on 2026-12-11.
 
 **These files are the visual source of truth.** When building or restyling a screen, match them. If the canvas changes, re-copy the changed files here so every agent sees the same thing.
@@ -33,6 +33,6 @@ Same design language everywhere (ink borders, hard offset shadows, Bricolage Gro
 | Kapan Nih? | cheerful, organised | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | lively, energetic | peach `#FFF1EB` | coral `#FF6B4A` (**ink**, white fails contrast) | sky `#7CC6FF` |
 | Titip | fresh, practical | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
-| Landing (Barengan) | all three | warm cream `#FFF8EA` (the built page; `landing.dc.html` still shows lilac) | violet + each product's color on its card | lemon |
+| Landing (Barengin) | all three | warm cream `#FFF8EA` (the built page; `landing.dc.html` still shows lilac) | violet + each product's color on its card | lemon |
 
 Shared everywhere: ink `#1B1736`, white cards, `muted #4A4566`, `faint #6B6585`, and Kapan Nih?'s answer colors (Bisa mint `#7FE0C2`, Mungkin lemon, Nggak coral `#FF7A59`).

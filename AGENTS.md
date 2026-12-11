@@ -6,21 +6,21 @@ Rules for any AI coding agent (and human) working in this repo. Read this file a
 
 ## 1. What this is
 
-A monorepo of small, no-login "create → share a link → everyone fills it in" web apps for Indonesian users, under one umbrella brand. The umbrella name is **"Barengan" (working name, not final)**; the repo and packages use the code name `bareng`.
+A monorepo of small, no-login "create → share a link → everyone fills it in" web apps for Indonesian users, under one umbrella brand. The umbrella name is **"Barengin"** (domain `barengin.web.id`); the repo and packages use the code name `bareng`.
 
-| App | Status | Room type | Planned URL |
+| App | Status | Room type | URL |
 |---|---|---|---|
-| `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan.<domain>` |
-| `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.<domain>` |
-| `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.<domain>` |
-| `apps/web`: **landing page** linking to all three | built (static) | none | `<domain>` |
+| `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan-nih.barengin.web.id` |
+| `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.barengin.web.id` |
+| `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.barengin.web.id` |
+| `apps/web`: **landing page** linking to all three | built (static) | none | `barengin.web.id` |
 
-All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain. Web only (mobile-first PWA), no native app. Domain not bought yet: use `*.vercel.app` URLs until the name is final.
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain of `barengin.web.id` (all four are live). Web only (mobile-first PWA), no native app.
 
 ### Current state (handoff)
 
 - All three apps (`apps/kapan`, `apps/sepakat`, `apps/titip`), landing page (`apps/web`), shared UI (`packages/ui`), and room engine (`packages/core`) are built, unit-tested, type-checked, committed, and pushed to `main`.
-- Vercel deployment: each app is a separate Vercel project with **Root Directory** set to `apps/<app>` (e.g. `apps/sepakat`), Framework preset set to **Next.js**, and "Include source files outside of Root Directory" enabled.
+- Vercel deployment (live on `barengin.web.id`): each app is a separate Vercel project with **Root Directory** set to `apps/<app>` (e.g. `apps/sepakat`), Framework preset set to **Next.js**, and "Include source files outside of Root Directory" enabled.
 - Supabase project is connected via `.env.local` in each app folder. The initial migration covers all room types (`schedule`, `poll`, `list`).
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
@@ -246,7 +246,7 @@ No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-b
 - Glossary (keep consistent): acara (event) · tanggal · jam · pilihan (a date/time option) · Bisa / Mungkin / Nggak bisa · Fix-kan (finalize) · link admin · Hasil.
 
 ### Other apps (Sepakat, Titip, landing)
-Reuse the same components and tone with the app's own theme (above). Shared components live in `packages/ui`; an app needs `@source` pointing at `packages/ui/src` in its `globals.css` and `@bareng/ui` in `transpilePackages`. Sepakat's own tokens: `tomato`, `sky`, `peach`, `peach-deep`, `peach-soft` (primary text is **ink**, not white). Titip's own tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale` (primary text is white). Brand name "Barengan" is a working name: keep it in one place (a constant or config) so renaming is a one-line change.
+Reuse the same components and tone with the app's own theme (above). Shared components live in `packages/ui`; an app needs `@source` pointing at `packages/ui/src` in its `globals.css` and `@bareng/ui` in `transpilePackages`. Sepakat's own tokens: `tomato`, `sky`, `peach`, `peach-deep`, `peach-soft` (primary text is **ink**, not white). Titip's own tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale` (primary text is white). Brand name "Barengin" lives in one place (`packages/ui/src/brand.ts`) so renaming stays a one-line change.
 
 ---
 

@@ -5,7 +5,7 @@ Aplikasi web kecil tanpa login: buat, bagikan link, semua orang ikut isi.
 - **Kapan Nih?**: cari tanggal dan jam kumpul bareng (`apps/kapan`) — MVP sudah jadi
 - **Sepakat**: voting cepat (`apps/sepakat`) — direncanakan
 - **Titip**: daftar titipan belanja bersama (`apps/titip`) — direncanakan
-- **Landing page** payung "Barengan" (nama sementara) (`apps/web`) — desain sudah jadi
+- **Landing page** payung "Barengin" (`barengin.web.id`) (`apps/web`) — desain sudah jadi
 
 ## Struktur
 

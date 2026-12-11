@@ -6,7 +6,7 @@ A shared list for "titip belanja": everyone adds what they want, the shopper tic
 - **Run:** `pnpm dev:titip` → http://localhost:3002 (`apps/titip/.env.local` holds the same Supabase values as Kapan plus `NEXT_PUBLIC_SITE_URL=http://localhost:3002`; empty = in-memory store).
 - **Design:** `docs/design/themes/titip-daftar.dc.html` (list screen). Other screens follow Kapan Nih?'s patterns with this theme. Deviation from the design: the item owner's name sits under the item name instead of at the right edge, so long names fit at 320px.
 - **Theme:** mint-tint ground `#EAFBF3`, green primary `#0E7C55` with white text, pink accent `#FF9EC7`. Tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale`.
-- **URL:** `titip.<domain>`.
+- **URL:** `titip.barengin.web.id`.
 
 ## Data (shared database, no new tables)
 
