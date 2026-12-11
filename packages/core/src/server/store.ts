@@ -1,0 +1,47 @@
+import type { PublicEntry, PublicParticipant, PublicRoom, RoomStatus, RoomType } from "../types";
+
+/** A room row including its secret hash; never sent to the client. */
+export interface StoredRoom extends PublicRoom {
+  adminTokenHash: string;
+}
+
+export interface StoredParticipant extends PublicParticipant {
+  tokenHash: string;
+}
+
+export interface NewRoom {
+  slug: string;
+  type: RoomType;
+  title: string;
+  description: string | null;
+  config: Record<string, unknown>;
+  adminTokenHash: string;
+}
+
+export interface RoomPatch {
+  status?: RoomStatus;
+  final?: Record<string, unknown> | null;
+}
+
+export interface EntryInput {
+  key: string;
+  payload: Record<string, unknown>;
+}
+
+/**
+ * Persistence for rooms. Two adapters: Supabase (real) and in-memory (local
+ * development before Supabase is configured). Callers go through
+ * `rooms.ts`, which validates input and checks tokens.
+ */
+export interface RoomStore {
+  readonly name: "supabase" | "memory";
+  createRoom(input: NewRoom): Promise<StoredRoom>;
+  getRoomBySlug(slug: string): Promise<StoredRoom | null>;
+  listParticipants(roomId: string): Promise<StoredParticipant[]>;
+  listEntries(roomId: string): Promise<PublicEntry[]>;
+  /** Insert or rename the participant identified by `tokenHash` in the room. */
+  upsertParticipant(roomId: string, tokenHash: string, name: string): Promise<StoredParticipant>;
+  /** Replace every entry of `kind` for the participant with `entries`. */
+  replaceEntries(roomId: string, participantId: string, kind: string, entries: EntryInput[]): Promise<void>;
+  updateRoom(roomId: string, patch: RoomPatch): Promise<void>;
+}

@@ -1,0 +1,253 @@
+# AGENTS.md
+
+Rules for any AI coding agent (and human) working in this repo. Read this file and `PLAN.md` before changing anything. If a rule here conflicts with a direct instruction from the user, the user wins; if you change a convention, update this file in the same change.
+
+---
+
+## 1. What this is
+
+A monorepo of small, no-login "create → share a link → everyone fills it in" web apps for Indonesian users, under one umbrella brand. The umbrella name is **"Barengan" (working name, not final)**; the repo and packages use the code name `bareng`.
+
+| App | Status | Room type | Planned URL |
+|---|---|---|---|
+| `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan.<domain>` |
+| `apps/sepakat`: **Sepakat** (quick poll) | planned (Fase 2), theme designed | `poll` | `sepakat.<domain>` |
+| `apps/titip`: **Titip** (shared shopping list) | planned (Fase 3), theme designed | `list` | `titip.<domain>` |
+| `apps/web`: **landing page** linking to all three | designed, not built | none | `<domain>` |
+
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`, to be extracted when the second app starts) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain. Web only (mobile-first PWA), no native app. Domain not bought yet: use `*.vercel.app` URLs until the name is final.
+
+### Current state (handoff)
+
+- Kapan Nih? works end to end against Supabase: create event (dates + optional times), friends answer, results ranking, admin finalize/reopen, `.ics` export, WhatsApp share, OG image, PWA manifest.
+- Supabase project is connected via `apps/kapan/.env.local` (gitignored). The initial migration has been run in the Supabase SQL Editor.
+- **Nothing is committed yet.** The repo was `git init`-ed on `main` with no commits.
+- Prioritized backlog: `PLAN.md` → "Backlog fitur berikutnya". Next up: deploy to Vercel + test with real groups.
+- **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page, and theme samples for Sepakat and Titip. They are copies of a private Claude design canvas (https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC) that only Claude with the owner's account can open. Style "Playful pop" is final; the "Kalem" and "Malam neon" alternatives were rejected and must not be reused.
+- Landing page copy decided so far: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter." (the user rejected "Satu keluarga, tiga alat kecil": lead with the user's problem, not with us).
+
+---
+
+## 2. How to work
+
+### Before you start
+1. Read `AGENTS.md` (this file) and the relevant part of `PLAN.md`.
+2. Read the code you are about to change, and its tests. Don't guess at structure; it is small enough to read.
+3. For anything bigger than a small fix, state the plan in 3–6 bullets (what changes, which files, any trade-off) and pick a sensible default. Ask the user only when the decision is genuinely theirs (product behavior, naming, money, data deletion).
+
+### While working
+- **Keep changes scoped** to what was asked. Note other problems you see; don't fix them silently.
+- **Business rules live in `packages/core`**, with tests. UI and routes stay thin.
+- **Don't add dependencies** unless they clearly pay for themselves; say why when you add one.
+- **Don't refactor or rename** broadly unless asked.
+- Keep the user posted with a short line when a task takes many steps.
+
+### Definition of done
+A change is done only when all of these pass and you have actually run them:
+
+```bash
+pnpm test        # unit tests (packages/core)
+pnpm typecheck   # every package
+pnpm build       # only if no dev server is running in apps/kapan (see below)
+```
+
+Plus, for anything the user can see:
+- Run the app and check the affected screens **at 390px wide** (phone). Headless Chrome is available: `google-chrome --headless=new --screenshot=… --window-size=600,900 file://probe.html`, where `probe.html` wraps the page in a 390px-wide `<iframe>` (Chrome's minimum window width is larger than 390, so screenshot the iframe, not the window).
+- For data changes, exercise the API flow with `curl` (create → answer → edit → finalize).
+
+Then:
+- Update `PLAN.md`: tick checkboxes, move finished backlog items to "Sudah selesai".
+- Update this file if you added a convention, command, env var or known gap.
+- Report back honestly: what changed, what you verified and how, what you did **not** verify, and anything left over.
+
+### Testing against Supabase (real database)
+- Name test data so it is obviously disposable: title `TES <thing> - hapus`.
+- **Delete your test rooms afterwards** (participants and entries cascade). Never delete or modify rows you didn't create.
+- Never run destructive SQL (`drop`, `truncate`, mass `delete`/`update`) against the real project.
+
+### Processes
+- Next.js allows **one `next dev` per app folder**. The user often has `pnpm dev:kapan` running on port 3000: **use it, don't kill it.** Only stop processes you started yourself, by PID.
+- `next build` while their dev server runs can interfere; skip the build and say so, or ask.
+
+### Git
+- **Don't commit, push, or create branches unless the user asks.** When asked: small, focused commits; English imperative messages (`Add time slots to schedule rooms`).
+- Never commit `.env*` files (except `.env.example`), `node_modules`, `.next`.
+- `apps/kapan/AGENTS.md` is generated by `next dev` (Next.js 16 notes: read `node_modules/next/dist/docs/` before using Next APIs). Leave it alone; it is recreated if deleted, and fine to commit.
+- `docs/design/` must mirror the approved canvas. If the user changes a design in the canvas and asks you to build it, re-copy that file first (the README there maps file names).
+- `CLAUDE.md` only imports this file (Claude Code reads `CLAUDE.md`, other agents read `AGENTS.md`). Put rules here, not there.
+
+### Secrets
+- `apps/kapan/.env.local` holds the Supabase **service-role key** (full database access). **Never print, log, echo, screenshot, paste or commit it.** To check it is set, print only its presence/format/length.
+- Never ask the user to paste secrets into chat; have them write it into `.env.local` themselves.
+- The service-role client must only ever run on the server (see §4).
+
+### Talking to the user
+- The user writes casual Indonesian ("bro", "bre"). **Reply in casual Indonesian**, short and clear. Code, comments, commit messages and this file stay in English; user-facing app copy is Indonesian.
+- Give a recommendation, not a menu. Briefly say why.
+- Don't claim something works unless you ran it. If a step was skipped or failed, say so plainly.
+
+---
+
+## 3. Commands & environment
+
+pnpm comes from corepack (`packageManager` is pinned in `package.json`). Run `corepack enable pnpm` once so the `pnpm` binary exists (turbo needs it). Node 24 (`.nvmrc`).
+
+```bash
+pnpm install
+pnpm dev:kapan          # http://localhost:3000
+pnpm test               # vitest (packages/core)
+pnpm typecheck          # tsc in every package
+pnpm build
+```
+
+`apps/kapan/.env.local` (copy from `.env.example`):
+
+| Var | Purpose |
+|---|---|
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret key (`sb_secret_…`) or legacy `service_role` JWT. Server only. |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for metadata, share links, OG images |
+| `ALLOW_MEMORY_STORE` | `1` lets production run without Supabase (testing only) |
+
+With both Supabase vars empty the app uses the **in-memory store** (dev only, data lost on restart).
+
+---
+
+## 4. Architecture rules
+
+Planned folders (`apps/web`, `apps/sepakat`, `apps/titip`, `packages/ui`) hold only a README with the agreed plan: data shape, theme, design file, structure. **Read that README before starting one, and follow it.** Add a `package.json` only when building it (that is what puts it in the workspace), and update its README and this file as you go.
+
+```
+apps/web/                  (planned) Landing page for the umbrella brand: README only
+apps/sepakat/              (planned) Sepakat poll app: README only
+apps/titip/                (planned) Titip shared list app: README only
+packages/ui/               (planned) Shared components, theme tokens, brand config: README only
+apps/kapan/                Next.js 16 (App Router), React 19, Tailwind CSS 4
+  app/page.tsx             Create event (CreateEventForm.tsx)
+  app/r/[slug]/            Room page: answer + results + admin (RoomClient.tsx), OG image
+  app/api/rooms/...        Route handlers: create, snapshot (GET), answers, finalize, admin check
+  components/              UI pieces (Calendar, TimePicker, ShareSheet, Avatar, Logo, icons)
+  lib/                     api helpers, localStorage identity, .ics export, site URL
+packages/core/
+  src/                     Client-safe: types, dates (WIB, Indonesian names), slots, schedule ranking
+  src/server/              Server-only: RoomStore interface, memory + Supabase adapters,
+                           rooms.ts (validation + business rules), tokens, rate limiter
+supabase/migrations/       SQL schema (rooms, participants, entries) + functions
+docs/design/               Approved design files (visual source of truth) + README
+```
+
+- **Never import `@bareng/core/server` from a client component** (`"use client"` files, or anything they import). It contains the service-role client. Client code imports `@bareng/core` only.
+- **All writes go through `packages/core/src/server/rooms.ts`.** Route handlers only: rate limit → parse JSON (`readJson`) → call a `rooms.ts` function → map errors (`errorResponse`). Validation and rules go in `rooms.ts` and are tested in `rooms.test.ts`.
+- **Expected failures throw `RoomError(code, message)`** with an Indonesian message safe to show users. Unexpected errors are logged server-side and shown as a generic message.
+- **No accounts.** Identity = random token in localStorage (`lib/local.ts`). The DB stores only SHA-256 hashes (`tokens.ts`). Admin rights = holding the admin token from the admin link. Never send hashes or other people's tokens to the client (`getRoomSnapshot` strips them).
+- **Both storage adapters must behave identically.** Changing `RoomStore` means updating `memory-store.ts` and `supabase-store.ts`, plus a migration if the schema changes.
+- **One database for all apps.** A new app = a new `rooms.type` + its own `entries.kind` + its own `config` shape. Don't add per-app tables unless the shared shape truly can't hold it.
+- **Migrations are append-only.** New timestamped file in `supabase/migrations/`; never edit an applied one. The user applies migrations by pasting them into the Supabase SQL Editor; tell them exactly which file to run.
+- **RLS stays on with no anon policies.** The browser never talks to Supabase directly.
+- **Dates and times**: dates are ISO `YYYY-MM-DD`, handled in UTC; times are `HH:MM` in **WIB**; a slot key is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` (sorts chronologically as a string). "Today" = `todayWIB()`. Use helpers in `packages/core/src/dates.ts` and `slots.ts`; never `toLocaleDateString`/`Intl` for display (server and browser output differ → hydration bugs).
+- **Rendering**: pages that depend on "today" or room data are `force-dynamic`. Next 16: `params` is a `Promise`; await it.
+- **TypeScript is strict** (`noUncheckedIndexedAccess` on). No `any`; narrow `unknown` input explicitly.
+- **Comments explain why**, not what. Keep them short.
+
+---
+
+## 5. UI rules: "Playful pop"
+
+Every screen must look like it belongs to the same family. **Visual source of truth: `docs/design/`** (open the matching file before building or restyling a screen), then the existing code. When unsure, copy an existing screen's patterns.
+
+### Per-app themes
+Same design language in every app; **each product has its own palette**. Shared components must use role tokens (`ground`, `primary`, `on-primary`, `accent`), never product colors, so each app only sets its theme.
+
+| Product | Ground | Primary (text on it) | Accent |
+|---|---|---|---|
+| Kapan Nih? | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
+| Sepakat | peach `#FFF1EB` | coral `#FF6B4A` (**ink** text: white fails contrast) | sky `#7CC6FF` |
+| Titip | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
+| Landing | lilac `#F1EDFF` | violet, plus each product's primary on its own card | lemon |
+
+Shared in all themes: ink `#1B1736` (text, borders, shadows), white cards, `muted`, `faint`. The table below lists Kapan Nih?'s current tokens.
+
+### Tokens (Kapan Nih?; only these)
+Defined in `apps/kapan/app/globals.css` under `@theme`. **Never hard-code a new color**; if a new one is truly needed, add it as a token there first.
+
+| Token | Hex | Use |
+|---|---|---|
+| `lilac` | `#F1EDFF` | Page background, inactive chips/buttons |
+| `lilac-deep` | `#E4DDFF` | Group headers (e.g. date header in answer form) |
+| `ink` | `#1B1736` | Text, all borders, hard shadows |
+| `violet` | `#5B3DF5` | Primary action (create, finalize), event card |
+| `violet-soft` | `#DCD3FF` | Small text on violet |
+| `lemon` | `#FFD23F` | Highlight: best/final slot, secondary CTA, selected dates |
+| `lemon-soft` | `#FFE680` | Decorative circle on lemon cards |
+| `coral` | `#FF7A59` | "Nggak bisa", error backgrounds (`coral/25`), decoration |
+| `mint` | `#7FE0C2` | "Bisa", WhatsApp/share actions |
+| `mint-deep` | `#2BB98A` | "Bisa" bars in results |
+| `muted` | `#4A4566` | Secondary text |
+| `faint` | `#6B6585` | Tertiary text, weekday labels |
+
+Answer colors are fixed: **Bisa = mint, Mungkin = lemon, Nggak bisa = coral.** Don't reassign them.
+
+### Shape & depth
+- Borders are **ink, 2–2.5px**. Cards: `.pop-card` (22px radius, 2.5px border, `shadow-pop`).
+- Shadows are **hard offset only**: `shadow-pop-sm` (2px), `shadow-pop-md` (3px), `shadow-pop` (4px), `shadow-pop-lg` (5px, hero cards). No blurred/soft shadows.
+- Radii: inputs/small buttons 10–14px, buttons 14–18px, cards 20–26px, chips fully rounded.
+- Decorative shapes (a lemon circle, a tilted coral square) are allowed sparingly: max one or two per screen, `aria-hidden`, `pointer-events-none`, never covering text (add right padding to text that sits near one).
+
+### Typography
+- Display: **Bricolage Grotesque** via `font-display`, weight 800, tight tracking (negative letter-spacing). Body: **Inter** (`font-sans`).
+- Scale in use: page hero `36px` · hero result `40px` · final/date headline `34px` · event title `28px` · section heading `20–22px` · body `14–15px` · secondary `13px` · small `12px`. Line height ~1–1.05 for display, 1.45 for paragraphs.
+- Labels: `.pop-label` (12px, bold, uppercase, 0.8px tracking, `muted`).
+- Times display Indonesian style `19.00` (`formatTime`), dates like `Sabtu, 16 Jan` (`formatDateLong`).
+
+### Components (reuse before creating)
+- Buttons: `.pop-btn` + a background (`bg-violet text-white` primary, `bg-lemon` secondary, `bg-mint` share, `bg-white` neutral). Primary CTA height 56–58px; inline buttons ≥ 44px. They press into their shadow on `:active`.
+- Inputs: `.pop-input` with a `<label>` (`.pop-label`) above.
+- Toggle groups: buttons with `aria-pressed`; selected = filled color + ink border; unselected = `bg-lilac` + transparent border + `#8d87a8` icon.
+- Switch: `role="switch"` + `aria-checked` (see `TimePicker`).
+- Tabs: segmented control, selected = `bg-ink text-white`.
+- Errors: `<p role="alert">` with `rounded-xl border-2 border-ink bg-coral/25`.
+- Badges/stickers: small pill `bg-ink text-lemon`, uppercase, slightly rotated (`-rotate-2`/`-rotate-3`).
+- Avatars: `AvatarStack` (initials on token colors).
+- Modals: native `<dialog>` like `ShareSheet` (bottom sheet on mobile).
+- Icons: inline stroke SVG from `components/icons.tsx` (`currentColor`, stroke 2.4–3). Add new icons there in the same style. **Never emoji in the UI.**
+
+### Layout
+- Mobile-first, single column, `max-w-md`, `px-5`, vertical gap 14–18px.
+- The main action sits at the bottom (`mt-auto`); long forms make it `sticky bottom-4`.
+- Must work from 320px to desktop. On desktop the column stays centered; nothing should stretch.
+- Text must never overflow: use `truncate`, `min-w-0`, `break-words` where names/titles are user-provided.
+
+### States
+- Every async action shows progress in the button label ("Bentar ya…", "Menyimpan…") and disables the button.
+- Empty states are friendly and suggest the next step ("Belum ada yang isi. Jadi yang pertama!" + share button).
+- Errors are human and actionable, in Indonesian, never raw technical messages.
+
+### Motion
+- Only small, fast feedback: press (`active:translate` into shadow), `active:scale-90/95` on small toggles, 100–150ms transitions. No page transitions, bouncing, or looping animations.
+
+### Accessibility (required)
+- Real `<button>`, `<a href>`, `<label htmlFor>`; never clickable `<div>`s.
+- `aria-label` on icon-only buttons; `aria-pressed` on toggles; decorative SVG/shapes `aria-hidden`.
+- Touch targets ≥ 44px. Text contrast ≥ 4.5:1 (don't put `muted`/`faint` text on violet or ink).
+- Don't rely on color alone: answer buttons carry icons (✓ ? ✕) and labels.
+
+### Don'ts
+No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-border accent cards, new fonts, or new colors outside the tokens. Don't make screens denser than the existing ones.
+
+### Copy & tone
+- Indonesian, casual and warm, like talking to friends: "Mau kumpul kapan, gengs?", "Fix-kan", "Colek via WA", "Bentar ya…". Use "kamu", never "Anda".
+- Short. Buttons are verbs ("Buat & bagikan link", "Simpan jawaban").
+- Glossary (keep consistent): acara (event) · tanggal · jam · pilihan (a date/time option) · Bisa / Mungkin / Nggak bisa · Fix-kan (finalize) · link admin · Hasil.
+
+### Other apps (Sepakat, Titip, landing)
+Reuse the same components and tone with the app's own theme (above). When the second app starts, move shared components into `packages/ui` and split `@theme` into shared tokens + per-app role tokens instead of copying them. Brand name "Barengan" is a working name: keep it in one place (a constant or config) so renaming is a one-line change.
+
+---
+
+## 6. Known gaps
+
+- Live updates poll every 5s (`RoomClient.tsx`). Moving to Supabase Realtime needs read policies or a broadcast channel (RLS currently denies the anon key everything).
+- The rate limiter is in-process memory: fine for one server, not for serverless scale. Move it to a shared store before launch.
+- The OG image uses the default font; load Bricolage Grotesque in `opengraph-image.tsx` for on-brand previews.
+- Admin can't edit an event yet (title/dates/times). See `PLAN.md` backlog.
+- Expired-room cleanup function exists (`purge_expired_rooms`) but isn't scheduled; see the comment in the migration for the pg_cron command.

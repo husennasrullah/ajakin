@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Barengan — landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1B1736}a:hover{color:#5B3DF5}
+.lp summary{list-style:none;cursor:pointer}
+.lp summary::-webkit-details-marker{display:none}
+@media (max-width: 640px){.lp-collage{min-height:0 !important;display:flex;flex-direction:column;gap:18px}.lp-collage > div{position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;width:auto !important}.lp-collage > .lp-deco{display:none}}
+</style>
+</helmet>
+<div class="lp" style="background: #F1EDFF; color: #1B1736; font-family: Inter, system-ui, sans-serif; overflow: hidden; position: relative">
+
+  <!-- NAV -->
+  <div style="max-width: 1160px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; position: relative; z-index: 2">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+      <span aria-hidden="true" style="position: relative; width: 44px; height: 36px; display: block">
+        <span style="position: absolute; left: 0; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: #5B3DF5; border: 2.5px solid #1B1736"></span>
+        <span style="position: absolute; left: 10px; top: 0; width: 26px; height: 26px; border-radius: 50%; background: #FF7A59; border: 2.5px solid #1B1736"></span>
+        <span style="position: absolute; left: 18px; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: #7FE0C2; border: 2.5px solid #1B1736"></span>
+      </span>
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.6px">Barengan</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+      <a href="#produk" style="padding: 10px 12px; font-size: 15px; font-weight: 600; text-decoration: none">Produk</a>
+      <a href="#cara" style="padding: 10px 12px; font-size: 15px; font-weight: 600; text-decoration: none">Cara kerja</a>
+      <a href="#faq" style="padding: 10px 12px; font-size: 15px; font-weight: 600; text-decoration: none">FAQ</a>
+      <a href="#produk" style="margin-left: 6px; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; border-radius: 14px; border: 2.5px solid #1B1736; background: #fff; box-shadow: 3px 3px 0 #1B1736; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; text-decoration: none; color: #1B1736">Mulai gratis</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="top" style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 88px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; position: relative">
+    <div aria-hidden="true" style="position: absolute; right: -140px; top: -170px; width: 460px; height: 460px; border-radius: 50%; background: #FFD23F"></div>
+    <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; position: relative">
+      <span style="align-self: flex-start; background: #1B1736; color: #FFD23F; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; transform: rotate(-2deg)">Tanpa daftar · tanpa install</span>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 80px); line-height: 0.98; letter-spacing: -2.5px">Urusan bareng,<br>tanpa ribet.</h1>
+      <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #4A4566">Cari tanggal kumpul, voting tempat makan, sampai titip belanjaan. Kirim satu link ke grup WhatsApp, semua orang langsung bisa ikut isi.</p>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px">
+        <a href="#produk" style="height: 58px; padding: 0 26px; display: inline-flex; align-items: center; gap: 10px; border-radius: 18px; border: 2.5px solid #1B1736; background: #5B3DF5; color: #fff; box-shadow: 4px 4px 0 #1B1736; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; text-decoration: none">
+          Cari tanggal kumpul
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href="#cara" style="height: 58px; padding: 0 22px; display: inline-flex; align-items: center; border-radius: 18px; border: 2.5px solid #1B1736; background: #fff; box-shadow: 4px 4px 0 #1B1736; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px; text-decoration: none; color: #1B1736">Gimana caranya?</a>
+      </div>
+    </div>
+
+    <!-- hero collage: one mini card per product -->
+    <div aria-hidden="true" class="lp-collage" style="flex: 1 1 380px; min-width: 0; min-height: 440px; position: relative">
+      <div style="position: absolute; left: 4%; top: 10px; width: 270px; background: #FFD23F; border: 2.5px solid #1B1736; border-radius: 24px; box-shadow: 5px 5px 0 #1B1736; padding: 18px; transform: rotate(-4deg); display: flex; flex-direction: column; gap: 6px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; background: #5B3DF5; color: #fff; border-radius: 999px; padding: 4px 10px">Kapan Nih?</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -1px; line-height: 1">Sabtu, 16 Jan</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 18px">pukul 19.00</span>
+        <span style="font-size: 13px; font-weight: 700">7 dari 9 orang bisa</span>
+      </div>
+      <div style="position: absolute; right: 2%; top: 120px; width: 260px; background: #fff; border: 2.5px solid #1B1736; border-radius: 24px; box-shadow: 5px 5px 0 #1B1736; padding: 16px; transform: rotate(3deg); display: flex; flex-direction: column; gap: 10px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; background: #FF7A59; color: #1B1736; border-radius: 999px; padding: 4px 10px; border: 2px solid #1B1736">Sepakat</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">Makan di mana?</span>
+        <div style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 600">
+          <div style="display: flex; justify-content: space-between"><span>Bakso Pak Kumis</span><span>5</span></div>
+          <div style="height: 10px; border-radius: 5px; background: #F1EDFF; overflow: hidden"><div style="width: 71%; height: 100%; background: #FF7A59"></div></div>
+          <div style="display: flex; justify-content: space-between"><span>Sate Taichan</span><span>2</span></div>
+          <div style="height: 10px; border-radius: 5px; background: #F1EDFF; overflow: hidden"><div style="width: 29%; height: 100%; background: #FF7A59"></div></div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 2%; top: 300px; width: 270px; background: #fff; border: 2.5px solid #1B1736; border-radius: 24px; box-shadow: 5px 5px 0 #1B1736; padding: 16px; transform: rotate(-1.5deg); display: flex; flex-direction: column; gap: 9px">
+        <span style="align-self: flex-start; font-size: 11px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; background: #7FE0C2; color: #1B1736; border-radius: 999px; padding: 4px 10px; border: 2px solid #1B1736">Titip</span>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">
+          <span style="width: 22px; height: 22px; border-radius: 7px; border: 2px solid #1B1736; background: #7FE0C2; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1B1736" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <span style="flex: 1; text-decoration: line-through; color: #6B6585">Indomie goreng ×2</span><span style="font-size: 12px; color: #6B6585">Sari</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600">
+          <span style="width: 22px; height: 22px; border-radius: 7px; border: 2px solid #1B1736; background: #fff"></span>
+          <span style="flex: 1">Susu UHT 1 L</span><span style="font-size: 12px; color: #6B6585">Dimas</span>
+        </div>
+      </div>
+      <div class="lp-deco" style="position: absolute; right: 12%; bottom: 6px; width: 46px; height: 46px; border-radius: 14px; background: #5B3DF5; border: 2.5px solid #1B1736; transform: rotate(18deg)"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="produk" style="background: #fff; border-top: 2.5px solid #1B1736; border-bottom: 2.5px solid #1B1736">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: #4A4566">Produk</span>
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -1.5px">Biar chat grup nggak muter-muter.</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A4566">Tiga alat kecil buat urusan yang biasanya bikin grup ramai tapi nggak ada keputusannya. Caranya sama semua: buat, kirim link, beres.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px">
+        <sc-for list="{{products}}" as="p" hint-placeholder-count="3">
+          <div style="flex: 1 1 300px; min-width: 0; border: 2.5px solid #1B1736; border-radius: 26px; background: #fff; box-shadow: 5px 5px 0 #1B1736; overflow: hidden; display: flex; flex-direction: column">
+            <div style="{{p.headStyle}}">
+              <span style="width: 52px; height: 52px; border-radius: 16px; background: #fff; border: 2.5px solid #1B1736; display: flex; align-items: center; justify-content: center">
+                <sc-if value="{{p.isKapan}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B1736" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></sc-if>
+                <sc-if value="{{p.isSepakat}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B1736" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></sc-if>
+                <sc-if value="{{p.isTitip}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B1736" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg></sc-if>
+              </span>
+              <span style="{{p.badgeStyle}}">{{p.status}}</span>
+            </div>
+            <div style="padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.8px">{{p.name}}</span>
+              <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4566">{{p.desc}}</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px">
+                <sc-for list="{{p.uses}}" as="u" hint-placeholder-count="3">
+                  <span style="font-size: 13px; font-weight: 600; border: 2px solid #1B1736; border-radius: 999px; padding: 5px 11px; background: #F1EDFF">{{u}}</span>
+                </sc-for>
+              </div>
+              <a href="#top" style="{{p.ctaStyle}}">{{p.cta}}</a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="cara" style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+    <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -1.5px">Tiga langkah, selesai.</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px">
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <span style="width: 64px; height: 64px; border-radius: 20px; background: #FFD23F; border: 2.5px solid #1B1736; box-shadow: 3px 3px 0 #1B1736; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; transform: rotate(-4deg)">1</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Buat</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4566">Kasih judul dan pilihan: tanggal, opsi voting, atau daftar barang. Nggak perlu akun.</p>
+      </div>
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <span style="width: 64px; height: 64px; border-radius: 20px; background: #7FE0C2; border: 2.5px solid #1B1736; box-shadow: 3px 3px 0 #1B1736; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; transform: rotate(3deg)">2</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Kirim link</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4566">Bagikan ke grup WhatsApp. Teman cukup buka link dan tulis nama.</p>
+      </div>
+      <div style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <span style="width: 64px; height: 64px; border-radius: 20px; background: #FF7A59; border: 2.5px solid #1B1736; box-shadow: 3px 3px 0 #1B1736; display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; transform: rotate(-2deg)">3</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Beres bareng</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A4566">Hasilnya langsung kelihatan semua orang. Yang bikin tinggal fix-kan.</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <span style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B1736; border-radius: 999px; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 700">Gratis</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B1736; border-radius: 999px; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 700">Tanpa akun</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B1736; border-radius: 999px; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 700">Tanpa install</span>
+      <span style="display: inline-flex; align-items: center; gap: 8px; border: 2px solid #1B1736; border-radius: 999px; background: #fff; padding: 8px 14px; font-size: 14px; font-weight: 700">Enak dibuka di HP</span>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 88px; display: flex; flex-wrap: wrap; gap: 40px">
+    <h2 style="flex: 1 1 280px; margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -1.5px">Yang sering ditanya</h2>
+    <div style="flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <details style="background: #fff; border: 2.5px solid #1B1736; border-radius: 20px; padding: 18px 20px" open>
+        <summary style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">Beneran gratis?</summary>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4566">Iya. Buat acara, voting, dan daftar titipan sebanyak yang kamu mau.</p>
+      </details>
+      <details style="background: #fff; border: 2.5px solid #1B1736; border-radius: 20px; padding: 18px 20px">
+        <summary style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">Teman-teman harus daftar atau install aplikasi?</summary>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4566">Nggak. Cukup buka link dari WhatsApp di browser HP, tulis nama, lalu isi.</p>
+      </details>
+      <details style="background: #fff; border: 2.5px solid #1B1736; border-radius: 20px; padding: 18px 20px">
+        <summary style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">Siapa yang bisa ngubah atau nutup acaranya?</summary>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4566">Cuma yang pegang link admin. Link itu muncul sekali waktu kamu membuat acara, jadi simpan baik-baik.</p>
+      </details>
+      <details style="background: #fff; border: 2.5px solid #1B1736; border-radius: 20px; padding: 18px 20px">
+        <summary style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px">Datanya disimpan berapa lama?</summary>
+        <p style="margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: #4A4566">Acara otomatis dihapus 90 hari setelah dibuat.</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div style="max-width: 1160px; margin: 0 auto; padding: 0 24px 72px">
+    <div style="position: relative; overflow: hidden; background: #5B3DF5; color: #fff; border: 2.5px solid #1B1736; border-radius: 32px; box-shadow: 6px 6px 0 #1B1736; padding: 56px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
+      <div aria-hidden="true" style="position: absolute; right: -60px; bottom: -90px; width: 240px; height: 240px; border-radius: 50%; background: #FFD23F; border: 2.5px solid #1B1736"></div>
+      <div style="position: relative; display: flex; flex-direction: column; gap: 10px; flex: 1 1 360px; min-width: 0">
+        <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -1.5px">Jadi, kapan nih kumpulnya?</h2>
+        <p style="margin: 0; font-size: 17px; color: #DCD3FF">Bikin acara pertamamu, cuma butuh semenit.</p>
+      </div>
+      <a href="#top" style="position: relative; height: 60px; padding: 0 28px; display: inline-flex; align-items: center; gap: 10px; border-radius: 18px; border: 2.5px solid #1B1736; background: #FFD23F; color: #1B1736; box-shadow: 4px 4px 0 #1B1736; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 19px; text-decoration: none">
+        Buat acara sekarang
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top: 2.5px solid #1B1736; background: #fff">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: #4A4566">
+      <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #1B1736">Barengan</span>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap">
+        <a href="#produk" style="text-decoration: none; font-weight: 600">Kapan Nih?</a>
+        <a href="#produk" style="text-decoration: none; font-weight: 600">Sepakat</a>
+        <a href="#produk" style="text-decoration: none; font-weight: 600">Titip</a>
+      </div>
+      <span>Dibuat di Indonesia</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const head = (bg) => 'background: ' + bg + '; border-bottom: 2.5px solid #1B1736; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; min-height: 92px; box-sizing: border-box';
+    const badge = (live) => 'font-size: 12px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase; border-radius: 999px; padding: 5px 11px; border: 2px solid #1B1736; ' + (live ? 'background: #FFD23F; color: #1B1736' : 'background: #fff; color: #1B1736');
+    const cta = (live) => 'margin-top: auto; height: 50px; border-radius: 16px; border: 2.5px solid #1B1736; display: flex; align-items: center; justify-content: center; font-family: Bricolage Grotesque, sans-serif; font-weight: 800; font-size: 17px; text-decoration: none; ' + (live ? 'background: #5B3DF5; color: #fff; box-shadow: 3px 3px 0 #1B1736' : 'background: #F1EDFF; color: #4A4566; border-style: dashed');
+    const products = [
+      { name: 'Kapan Nih?', isKapan: true, isSepakat: false, isTitip: false, status: 'Sudah bisa dipakai', desc: 'Cari tanggal dan jam kumpul yang paling banyak bisa. Tanggal terbaik langsung ketahuan.', uses: ['Bukber', 'Reuni', 'Rapat'], cta: 'Coba sekarang', headStyle: head('#5B3DF5'), badgeStyle: badge(true), ctaStyle: cta(true) },
+      { name: 'Sepakat', isKapan: false, isSepakat: true, isTitip: false, status: 'Segera hadir', desc: 'Voting cepat tanpa login. Tempat makan, tujuan liburan, atau apa pun yang perlu disepakati.', uses: ['Tempat makan', 'Liburan', 'Kegiatan'], cta: 'Kabari saya', headStyle: head('#FF7A59'), badgeStyle: badge(false), ctaStyle: cta(false) },
+      { name: 'Titip', isKapan: false, isSepakat: false, isTitip: true, status: 'Segera hadir', desc: 'Daftar titipan belanja bersama. Semua tambah sendiri, yang belanja tinggal centang.', uses: ['Anak kos', 'Keluarga', 'Kantor'], cta: 'Kabari saya', headStyle: head('#7FE0C2'), badgeStyle: badge(false), ctaStyle: cta(false) }
+    ];
+    return { products };
+  }
+}
+</script>
+</body>
+</html>

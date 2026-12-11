@@ -1,0 +1,38 @@
+# Design references
+
+Final, approved designs for Bareng / Barengan. Copied from the private Claude design canvas
+(https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC; only the owner's Claude account can open it) on 2026-12-11.
+
+**These files are the visual source of truth.** When building or restyling a screen, match them. If the canvas changes, re-copy the changed files here so every agent sees the same thing.
+
+Rejected alternatives (B "Kalem & bersih", C "Malam neon") are intentionally not kept.
+
+## Files
+
+| File | What | Canvas name |
+|---|---|---|
+| `kapan/1-buat-acara.dc.html` | Kapan Nih?: create event (title + calendar) | `Main.dc.html` |
+| `kapan/2-isi-tanggal.dc.html` | Kapan Nih?: friend answers per date | `Room.dc.html` |
+| `kapan/3-hasil.dc.html` | Kapan Nih?: results, best date, finalize | `Hasil.dc.html` |
+| `landing/landing.dc.html` | Umbrella landing page (fluid: desktop 1280 and phone 390) | `Landing.dc.html` |
+| `themes/sepakat-voting.dc.html` | Sepakat theme sample: voting screen | `SepakatVote.dc.html` |
+| `themes/titip-daftar.dc.html` | Titip theme sample: shared list screen | `TitipList.dc.html` |
+
+The built app (`apps/kapan`) has moved past the mockups in a few places (time slots, share sheet, tabs, admin controls); for those, the code is the reference and must follow the same style.
+
+## Reading the files
+
+They are HTML in the canvas's "Design Component" format: markup inside `<x-dc>`, all styling **inline** (`style="…"`), a `<helmet>` with fonts, and a small `class Component extends DCLogic` script for demo state. They don't render on their own in a browser (they need the canvas runtime, `support.js`), but they are easy to read: take colors, sizes, radii, spacing and copy straight from the inline styles. `{{…}}` are template holes filled by the script at the bottom. Links like `Hasil.dc.html` point to the canvas names in the table above.
+
+## Per-app themes
+
+Same design language everywhere (ink borders, hard offset shadows, Bricolage Grotesque + Inter, rounded cards, pressable buttons); each product has its own palette:
+
+| Product | Mood | Ground | Primary (text on it) | Accent |
+|---|---|---|---|---|
+| Kapan Nih? | cheerful, organised | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
+| Sepakat | lively, energetic | peach `#FFF1EB` | coral `#FF6B4A` (**ink**, white fails contrast) | sky `#7CC6FF` |
+| Titip | fresh, practical | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
+| Landing (Barengan) | all three | lilac `#F1EDFF` | violet + each product's color on its card | lemon |
+
+Shared everywhere: ink `#1B1736`, white cards, `muted #4A4566`, `faint #6B6585`, and Kapan Nih?'s answer colors (Bisa mint `#7FE0C2`, Mungkin lemon, Nggak coral `#FF7A59`).

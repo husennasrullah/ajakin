@@ -1,0 +1,54 @@
+/**
+ * Shared room model for every Bareng app (Kapan Nih?, Sepakat, Titip).
+ * One room = one event / poll / list, reachable by a short public slug.
+ */
+
+export type RoomType = "schedule" | "poll" | "list";
+export type RoomStatus = "open" | "closed";
+
+/** Kapan Nih?: a participant's answer for one candidate date. */
+export type Availability = "yes" | "maybe" | "no";
+
+export interface ScheduleConfig {
+  /** Candidate dates, ISO `YYYY-MM-DD`, sorted ascending. */
+  dates: string[];
+  /** Optional times `HH:MM` (WIB), sorted, offered on every date. */
+  times?: string[];
+}
+
+export interface ScheduleFinal {
+  /** The chosen slot key (date, or date + time). */
+  slot: string;
+}
+
+/** Room as the client may see it: no token hashes. */
+export interface PublicRoom {
+  id: string;
+  slug: string;
+  type: RoomType;
+  title: string;
+  description: string | null;
+  config: ScheduleConfig | Record<string, unknown>;
+  status: RoomStatus;
+  final: ScheduleFinal | Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export interface PublicParticipant {
+  id: string;
+  name: string;
+}
+
+export interface PublicEntry {
+  participantId: string;
+  kind: string;
+  /** Identifies the entry within a participant + kind, e.g. the date. */
+  key: string;
+  payload: Record<string, unknown>;
+}
+
+export interface RoomSnapshot {
+  room: PublicRoom;
+  participants: PublicParticipant[];
+  entries: PublicEntry[];
+}
