@@ -153,7 +153,24 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 4. **"Vote tempat sekalian?"**: setelah tanggal fix, tombol yang membuat room Sepakat terhubung (awal dari Fase 2).
 5. **Tanda "kamu sudah isi" + pengingat ringan**: tandai di halaman kalau device ini sudah menjawab; tombol share WA khusus untuk mengingatkan yang belum isi. Pengingat otomatis (email/WA) menyusul.
 
-6. **Landing page payung (`apps/web`)**: desain final ada di `docs/design/landing/`. Nama payung sementara "Barengan" (belum final, domain belum dibeli). Struktur: `<domain>` untuk landing, lalu `kapan.`, `sepakat.`, `titip.` sebagai subdomain. Dibangun setelah Kapan Nih? diuji ke grup sungguhan, atau lebih awal dengan Sepakat/Titip berlabel "Segera hadir".
+6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/landing/`. Nama payung sementara "Barengan" (belum final, domain belum dibeli; satu konstanta di `packages/ui/src/brand.ts`). Struktur: `<domain>` untuk landing, lalu `kapan.`, `sepakat.`, `titip.` sebagai subdomain. Status tiap produk ("Sudah bisa dipakai" / "Segera hadir") ditentukan env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Tombol "Kabari saya" sudah dihapus (produk yang belum live cuma menampilkan badge "Segera hadir"). Tinggal: deploy dan isi URL produk.
+
+**Keputusan deploy (11 Des 2026):** satu project Vercel **per app**, repo sama (bukan satu deploy dengan routing/multi-zones). Alasan: build dan rilis terpisah (Kapan bisa live duluan), satu app error tidak menjatuhkan yang lain, identitas localStorage memang per-origin, dan `packages/core` + `packages/ui` + Supabase tetap dipakai bersama.
+
+| Project | Root Directory | Domain nanti |
+|---|---|---|
+| kapan | `apps/kapan` | `kapan.<domain>` |
+| sepakat | `apps/sepakat` | `sepakat.<domain>` |
+| titip | `apps/titip` | `titip.<domain>` |
+| web | `apps/web` | `<domain>` |
+
+- Aktifkan "Include source files outside of the Root Directory" (default aktif), supaya `packages/*` ikut ke build.
+- Env kapan/sepakat/titip: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL` (URL project itu sendiri). Env web: `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Kunci diisi sendiri di dashboard Vercel.
+- Urutan: deploy `kapan` + uji grup nyata → deploy `web` (isi `NEXT_PUBLIC_KAPAN_URL`) → `sepakat` dan `titip` setelah dites → isi URL-nya di `web`, redeploy.
+- Nanti: "Ignored Build Step" (`npx turbo-ignore`) agar tiap push tidak membangun keempat project. Rate limiter di memori perlu dipindah ke store bersama sebelum launch. Vercel Hobby hanya untuk non-komersial.
+- Belum ada commit; Vercel butuh repo di GitHub, jadi commit pertama + push dibutuhkan lebih dulu.
+
+
 
 Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, rate limiter bersama (bukan di memori), font Bricolage di OG image (lihat `AGENTS.md`).
 
@@ -166,25 +183,47 @@ Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, rate 
 
 ## 6. Fase 2: Sepakat
 
-Pakai ulang ~80% dari fase 1 (room, peserta, share, realtime).
+Pakai ulang ~80% dari fase 1 (room, peserta, share, polling). Komponen bersama sudah diekstrak ke `packages/ui`.
 
-Yang baru:
-- Buat pilihan (teks, opsional link Google Maps untuk tempat)
-- Mode: satu pilihan / boleh banyak pilihan
-- Opsional: peserta boleh menambah pilihan sendiri
-- Opsional: hasil disembunyikan sampai voting ditutup
+Sudah jadi (`apps/sepakat`, jalan dengan `pnpm dev:sepakat`):
+- [x] Buat voting: pertanyaan + 2–12 pilihan
+- [x] Mode: satu pilihan / boleh banyak pilihan
+- [x] Peserta boleh menambah pilihan (opsional)
+- [x] Vote, ubah suara, hasil live (polling 5 detik)
+- [x] Admin: tutup voting (pemenang = suara terbanyak) dan buka lagi
+- [x] Logika inti + 14 unit test di `packages/core` (`polls.ts`)
+
+Sudah ada di core, belum di UI:
+- [ ] Link per pilihan (mis. Google Maps untuk tempat)
+- [ ] Sembunyikan hasil sampai voting ditutup
+- [ ] Admin memilih pemenang manual saat seri
+- [ ] OG image + PWA manifest
+- [ ] Uji terhadap Supabase sungguhan dan deploy (butuh `apps/sepakat/.env.local`)
+
+Belum:
 - **Integrasi:** dari Kapan Nih?, setelah tanggal fix → "Vote tempat sekalian?"
 
 ---
 
 ## 7. Fase 3: Titip
 
-Yang baru:
-- Item list: nama barang, jumlah, catatan, siapa yang nitip
-- Penanggung jawab belanja centang "sudah dibeli"
-- Opsional: harga per item → total per orang (siapa harus bayar berapa)
-- Room bisa "dipakai ulang" (misal grup kos yang titip tiap minggu)
-- Di sini notifikasi lebih penting → evaluasi Web Push (PWA)
+Sudah jadi (`apps/titip`, jalan dengan `pnpm dev:titip`, port 3002):
+- [x] Buat daftar: judul, pembeli (opsional), tempat belanja (opsional)
+- [x] Siapa saja yang punya link menambah barang (nama, jumlah)
+- [x] Pembeli (admin) centang "sudah dibeli", hapus barang apa pun, tutup/buka daftar
+- [x] Peserta menghapus titipannya sendiri selama belum dibeli
+- [x] Live update (polling 5 detik)
+- [x] Logika inti + 11 unit test di `packages/core` (`lists.ts`)
+
+Belum:
+- [x] Uji alur API terhadap Supabase sungguhan (`apps/titip/.env.local` sudah ada)
+- [ ] Deploy
+- [ ] Catatan per barang di UI (core sudah menerima `note`)
+- [ ] Harga per item → total per orang (siapa harus bayar berapa)
+- [ ] Room bisa "dipakai ulang" (misal grup kos yang titip tiap minggu)
+- [ ] Edit nama/jumlah barang
+- [ ] OG image + PWA manifest
+- [ ] Di sini notifikasi lebih penting → evaluasi Web Push (PWA)
 
 ---
 

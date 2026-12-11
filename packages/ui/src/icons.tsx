@@ -26,6 +26,17 @@ export const CalendarIcon = (p: P) => (
     <path d="M3 10h18M8 3v4M16 3v4" />
   </Svg>
 );
+export const BarsIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </Svg>
+);
+export const BagIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" />
+    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+  </Svg>
+);
 export const ArrowRight = (p: P) => (
   <Svg {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -54,6 +65,16 @@ export const Question = (p: P) => (
 export const Cross = (p: P) => (
   <Svg strokeWidth={3} {...p}>
     <path d="M7 7l10 10M17 7L7 17" />
+  </Svg>
+);
+export const PlusIcon = (p: P) => (
+  <Svg strokeWidth={3} {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Svg>
+);
+export const LinkIcon = (p: P) => (
+  <Svg {...p}>
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
   </Svg>
 );
 export const ShareIcon = (p: P) => (

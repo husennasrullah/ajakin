@@ -1,4 +1,5 @@
 import { isISODate, todayWIB } from "../dates";
+import { resultsHidden } from "../poll";
 import { AVAILABILITY_KIND, MAX_DATES, isAvailability } from "../schedule";
 import { MAX_SLOTS, MAX_TIMES, isTime, scheduleSlots } from "../slots";
 import type { Availability, RoomSnapshot, ScheduleConfig, ScheduleFinal } from "../types";
@@ -25,7 +26,7 @@ export class RoomError extends Error {
   }
 }
 
-function cleanText(value: unknown, max: number, field: string, required: boolean): string | null {
+export function cleanText(value: unknown, max: number, field: string, required: boolean): string | null {
   if (value === undefined || value === null || value === "") {
     if (required) throw new RoomError("invalid", `${field} wajib diisi.`);
     return null;
@@ -40,7 +41,7 @@ function cleanText(value: unknown, max: number, field: string, required: boolean
   return text;
 }
 
-async function requireRoom(store: RoomStore, slug: string): Promise<StoredRoom> {
+export async function requireRoom(store: RoomStore, slug: string): Promise<StoredRoom> {
   const room = await store.getRoomBySlug(slug);
   if (!room) throw new RoomError("not_found", "Acara tidak ditemukan atau sudah kedaluwarsa.");
   return room;
@@ -115,10 +116,26 @@ export async function createScheduleRoom(
   throw new Error("Could not allocate a unique slug");
 }
 
-export async function getRoomSnapshot(store: RoomStore, slug: string): Promise<RoomSnapshot | null> {
+/**
+ * `viewerToken` is the caller's participant token, if any. While a poll hides
+ * its results, the viewer still gets their own entries so they can edit them.
+ */
+export async function getRoomSnapshot(
+  store: RoomStore,
+  slug: string,
+  viewerToken?: unknown,
+): Promise<RoomSnapshot | null> {
   const room = await store.getRoomBySlug(slug);
   if (!room) return null;
-  const [participants, entries] = await Promise.all([store.listParticipants(room.id), store.listEntries(room.id)]);
+  const [participants, allEntries] = await Promise.all([store.listParticipants(room.id), store.listEntries(room.id)]);
+  let entries = allEntries;
+  if (resultsHidden(room)) {
+    const viewer =
+      typeof viewerToken === "string" && viewerToken
+        ? participants.find((p) => tokenMatches(viewerToken, p.tokenHash))
+        : undefined;
+    entries = viewer ? allEntries.filter((e) => e.participantId === viewer.id) : [];
+  }
   const { adminTokenHash: _, ...publicRoom } = room;
   return {
     room: publicRoom,

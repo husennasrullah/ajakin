@@ -1,21 +1,31 @@
-# packages/ui: shared UI and brand
+# packages/ui: shared UI
 
-Shared React components, theme tokens and brand config for every app.
+Shared React components and styles for every app. Extracted from `apps/kapan` when Sepakat started.
 
-- **Status:** empty on purpose. Extract into here **when the second app (Sepakat) starts**, not before. No `package.json` yet.
+## What's here
 
-## What moves here (from `apps/kapan`)
-
-| From | To |
+| File | What |
 |---|---|
-| `app/globals.css` `.pop-*` classes and shared tokens (ink, muted, faint, shadows, fonts) | `src/styles/base.css` |
-| per-app colors | role tokens `--color-ground`, `--color-primary`, `--color-on-primary`, `--color-accent`, set by each app in its own `globals.css` |
-| `components/icons.tsx`, `Avatar.tsx`, `ShareSheet.tsx` | `src/components/` |
-| `components/Logo.tsx` | a `ProductLogo` taking icon + name + color |
-| (new) | `src/brand.ts`: umbrella name ("Barengan", working name), product names, URLs and status. Single place to rename. |
+| `src/styles/base.css` | `.pop-card/.pop-btn/.pop-input/.pop-label`, shared tokens (ink, muted, faint, lemon, coral, mint, mint-deep, fonts, shadows) |
+| `src/icons.tsx` | Stroke icons (`currentColor`). Add new ones here, same style |
+| `src/Avatar.tsx` | `AvatarStack` |
+| `src/ShareSheet.tsx` | Bottom sheet: link, WhatsApp, native share, admin link. Copy comes in as props |
+| `src/ProductLogo.tsx` | Mark + wordmark; each app wraps it in its own `components/Logo.tsx` |
+| `src/Switch.tsx` | `role="switch"` row |
+
+## Using it in an app
+
+1. `@bareng/ui` in `dependencies` and in `transpilePackages`.
+2. In `app/globals.css`, after `@import "tailwindcss"`:
+   ```css
+   @import "../../../packages/ui/src/styles/base.css";
+   @source "../../../packages/ui/src";
+   ```
+3. Under the app's own `@theme`, set the role tokens: `--color-ground`, `--color-ground-deep`, `--color-primary`, `--color-on-primary`, `--color-accent`, `--color-focus`.
 
 ## Rules
 
-- Components use **role tokens only**, never a product color, so each app themes them by setting its tokens (`AGENTS.md` → Per-app themes).
+- Components use **role tokens only**, never a product color.
 - Client-safe only: never import `@bareng/core/server` here.
-- Export TypeScript sources directly (like `packages/core`); apps list it in `transpilePackages`.
+- Export TypeScript sources directly (like `packages/core`).
+- Not extracted yet: the brand config (`brand.ts`, umbrella name), and `lib/{api,local,site}.ts`, which Sepakat copied from Kapan.

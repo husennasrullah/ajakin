@@ -20,6 +20,7 @@ export interface NewRoom {
 
 export interface RoomPatch {
   status?: RoomStatus;
+  config?: Record<string, unknown>;
   final?: Record<string, unknown> | null;
 }
 
@@ -43,5 +44,13 @@ export interface RoomStore {
   upsertParticipant(roomId: string, tokenHash: string, name: string): Promise<StoredParticipant>;
   /** Replace every entry of `kind` for the participant with `entries`. */
   replaceEntries(roomId: string, participantId: string, kind: string, entries: EntryInput[]): Promise<void>;
+  /**
+   * Single-entry writes for lists that many people edit at once (replacing a
+   * whole set would let two writers overwrite each other).
+   */
+  putEntry(roomId: string, participantId: string, kind: string, entry: EntryInput): Promise<void>;
+  /** Overwrite the payload of the entry found by `kind` + `key`, whoever owns it. */
+  updateEntryPayload(roomId: string, kind: string, key: string, payload: Record<string, unknown>): Promise<void>;
+  deleteEntry(roomId: string, kind: string, key: string): Promise<void>;
   updateRoom(roomId: string, patch: RoomPatch): Promise<void>;
 }

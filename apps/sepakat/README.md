@@ -1,23 +1,31 @@
 # apps/sepakat: Sepakat (quick poll)
 
-No-login voting: create a poll, share a link, everyone votes, results update live.
+No-login voting: create a poll, share a link, everyone votes, results update live (5s polling).
 
-- **Status:** planned (PLAN.md → Fase 2), theme designed. No `package.json` yet.
+- **Status:** MVP built. Run with `pnpm dev:sepakat` (port 3001).
 - **Design:** `docs/design/themes/sepakat-voting.dc.html` (voting screen). Other screens follow Kapan Nih?'s patterns with this theme.
-- **Theme:** peach ground `#FFF1EB`, coral primary `#FF6B4A` with **ink** text, sky accent `#7CC6FF`.
+- **Theme:** peach ground `#FFF1EB`, tomato primary `#FF6B4A` with **ink** text, sky accent `#7CC6FF` (see `app/globals.css`).
 - **URL:** `sepakat.<domain>`.
 
-## Data (shared database, no new tables)
+## Data (shared database, no new tables, no migration)
 
 - `rooms.type = 'poll'`
-- `rooms.config`: `{ options: { id, label, url? }[], multi: boolean, allowAdd: boolean, hideResultsUntilClosed: boolean }`
+- `rooms.config`: `{ options: { id, label, url? }[], multi, allowAdd, hideResultsUntilClosed }`
 - `entries.kind = 'vote'`, `entries.key = <option id>`, `payload = {}`
 - `rooms.final`: `{ optionId }`
-- Rules and validation go in `packages/core/src/server/` (a `polls.ts` next to `rooms.ts`), with tests.
+- Rules and validation: `packages/core/src/server/polls.ts` (tests in `polls.test.ts`); client-safe tally in `packages/core/src/poll.ts`.
 
-## Planned structure
+## What the UI does
 
-Mirror `apps/kapan`: `app/page.tsx` (create poll), `app/r/[slug]/` (vote + results + admin), `app/api/rooms/...`, shared components from `packages/ui`.
+Create (question, 2-12 options, "pilih lebih dari satu", "teman boleh nambah pilihan"), vote / change vote, add option (if allowed or admin), admin closes with the leading option or reopens.
+
+## Not in the UI yet (core already supports it)
+
+Per-option links, hiding results until close, picking a winner manually on ties, OG image, PWA manifest.
+
+## Env
+
+`apps/sepakat/.env.local` with the same Supabase values as Kapan, and `NEXT_PUBLIC_SITE_URL=http://localhost:3001`. Empty = in-memory store (dev only).
 
 ## Cross-link
 

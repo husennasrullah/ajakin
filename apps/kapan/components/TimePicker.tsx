@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MAX_TIMES, formatTime, isTime } from "@bareng/core";
+import { Switch } from "@bareng/ui";
 
 const PRESETS = [
   { time: "10:00", label: "Pagi" },
@@ -46,26 +47,12 @@ export function TimePicker({
 
   return (
     <div className="flex flex-col gap-3">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={enabled}
-        onClick={() => setEnabled(!enabled)}
-        className="flex min-h-11 items-center justify-between gap-3 rounded-[14px] border-2 border-ink bg-white px-4 py-2 text-left"
-      >
-        <span>
-          <span className="block text-[15px] font-bold">Tambah pilihan jam</span>
-          <span className="block text-xs text-muted">Opsional. Jamnya berlaku untuk semua tanggal.</span>
-        </span>
-        <span
-          aria-hidden="true"
-          className={`flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-ink p-0.5 transition-colors ${enabled ? "bg-violet" : "bg-lilac"}`}
-        >
-          <span
-            className={`size-5 rounded-full border-2 border-ink bg-white transition-transform ${enabled ? "translate-x-5" : ""}`}
-          />
-        </span>
-      </button>
+      <Switch
+        checked={enabled}
+        onChange={setEnabled}
+        label="Tambah pilihan jam"
+        hint="Opsional. Jamnya berlaku untuk semua tanggal."
+      />
 
       {enabled && (
         <div className="flex flex-col gap-3">

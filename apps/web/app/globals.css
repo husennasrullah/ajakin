@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+
+/* Classes used by shared components live outside this app's folder. */
+@source "../../../packages/ui/src";
+
+/* "Playful pop", landing palette: warm cream ground, violet primary, lemon accent.
+   Each product card uses that product's own color (coral and mint come from base.css). */
+@theme {
+  --color-violet-soft: #dcd3ff;
+
+  /* Role tokens used by @bareng/ui components. */
+  --color-ground: #fff8ea;
+  --color-ground-deep: #ffeecf;
+  --color-primary: #5b3df5;
+  --color-on-primary: #ffffff;
+  --color-accent: #ffd23f;
+  --color-focus: #5b3df5;
+}

@@ -33,6 +33,6 @@ Same design language everywhere (ink borders, hard offset shadows, Bricolage Gro
 | Kapan Nih? | cheerful, organised | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | lively, energetic | peach `#FFF1EB` | coral `#FF6B4A` (**ink**, white fails contrast) | sky `#7CC6FF` |
 | Titip | fresh, practical | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
-| Landing (Barengan) | all three | lilac `#F1EDFF` | violet + each product's color on its card | lemon |
+| Landing (Barengan) | all three | warm cream `#FFF8EA` (the built page; `landing.dc.html` still shows lilac) | violet + each product's color on its card | lemon |
 
 Shared everywhere: ink `#1B1736`, white cards, `muted #4A4566`, `faint #6B6585`, and Kapan Nih?'s answer colors (Bisa mint `#7FE0C2`, Mungkin lemon, Nggak coral `#FF7A59`).

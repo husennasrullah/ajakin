@@ -15,7 +15,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
     }
   }
   return (
-    <div className="flex items-center gap-2 rounded-[14px] border-2 border-ink bg-lilac p-1.5 pl-3">
+    <div className="flex items-center gap-2 rounded-[14px] border-2 border-ink bg-ground p-1.5 pl-3">
       <span className="min-w-0 flex-1 truncate text-sm font-semibold select-all" title={value}>
         {value}
       </span>
@@ -32,6 +32,7 @@ function CopyRow({ label, value }: { label: string; value: string }) {
   );
 }
 
+/** Bottom sheet with the public link, WhatsApp/share buttons and (for the owner) the secret admin link. */
 export function ShareSheet({
   open,
   onClose,
@@ -39,13 +40,26 @@ export function ShareSheet({
   link,
   adminLink,
   isNew,
+  message,
+  readyLabel,
+  linkLabel,
+  adminNote,
 }: {
   open: boolean;
   onClose: () => void;
+  /** Passed to the native share dialog. */
   title: string;
   link: string;
   adminLink: string | null;
   isNew: boolean;
+  /** Text sent via WhatsApp / native share; include the link. */
+  message: string;
+  /** Sticker shown right after creating, e.g. "Acara siap!". */
+  readyLabel: string;
+  /** What the public link is called, e.g. "link acara". */
+  linkLabel: string;
+  /** Explains what the admin link is for. */
+  adminNote: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [canShare, setCanShare] = useState(false);
@@ -57,8 +71,6 @@ export function ShareSheet({
     if (open && !d.open) d.showModal();
     if (!open && d.open) d.close();
   }, [open]);
-
-  const message = `Ayo pilih tanggal buat "${title}" di sini 👉 ${link}`;
 
   return (
     <dialog
@@ -72,8 +84,8 @@ export function ShareSheet({
         <div className="flex items-start justify-between gap-3">
           <div>
             {isNew && (
-              <span className="mb-2 inline-block -rotate-2 rounded-full bg-ink px-3 py-1 text-xs font-extrabold tracking-[0.6px] text-lemon uppercase">
-                Acara siap!
+              <span className="mb-2 inline-block -rotate-2 rounded-full bg-ink px-3 py-1 text-xs font-extrabold tracking-[0.6px] text-accent uppercase">
+                {readyLabel}
               </span>
             )}
             <h2 id="share-title" className="font-display text-2xl font-extrabold tracking-[-0.6px]">
@@ -84,13 +96,13 @@ export function ShareSheet({
             type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="flex size-11 items-center justify-center rounded-[14px] border-2 border-ink bg-lilac"
+            className="flex size-11 items-center justify-center rounded-[14px] border-2 border-ink bg-ground"
           >
             <Cross size={18} />
           </button>
         </div>
 
-        <CopyRow label="link acara" value={link} />
+        <CopyRow label={linkLabel} value={link} />
 
         <div className="flex gap-2.5">
           <a
@@ -114,13 +126,11 @@ export function ShareSheet({
         </div>
 
         {adminLink && (
-          <div className="flex flex-col gap-2 rounded-[18px] border-2 border-dashed border-ink bg-lemon/30 p-3.5">
+          <div className="flex flex-col gap-2 rounded-[18px] border-2 border-dashed border-ink bg-accent/30 p-3.5">
             <div className="flex items-center gap-2 text-sm font-bold">
               <LockIcon size={16} /> Link admin (rahasia)
             </div>
-            <p className="text-[13px] leading-snug text-muted">
-              Simpan link ini buat ngatur acara dari HP lain. Jangan dikirim ke grup ya.
-            </p>
+            <p className="text-[13px] leading-snug text-muted">{adminNote}</p>
             <CopyRow label="link admin" value={adminLink} />
           </div>
         )}

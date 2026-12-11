@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getRoomSnapshot, getStore } from "@bareng/core/server";
+import { PollClient } from "./PollClient";
+
+export const dynamic = "force-dynamic";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const snap = await getRoomSnapshot(getStore(), slug);
+  if (!snap) return { title: "Voting tidak ditemukan" };
+  return {
+    title: snap.room.title,
+    description: `Kasih suaramu buat "${snap.room.title}". Tanpa daftar, langsung vote.`,
+    // Polls are private-by-link: keep them out of search engines.
+    robots: { index: false, follow: false },
+  };
+}
+
+export default async function RoomPage({ params }: Props) {
+  const { slug } = await params;
+  const snap = await getRoomSnapshot(getStore(), slug);
+  if (!snap || snap.room.type !== "poll") notFound();
+  return <PollClient initial={snap} />;
+}

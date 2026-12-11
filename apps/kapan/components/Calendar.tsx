@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MONTHS_LONG, dayOfMonth, formatDateLong, monthGrid, parseISODate } from "@bareng/core";
-import { ChevronLeft, ChevronRight } from "./icons";
+import { ChevronLeft, ChevronRight } from "@bareng/ui";
 
 const HEAD = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 

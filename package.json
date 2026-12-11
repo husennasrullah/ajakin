@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "turbo run dev",
     "dev:kapan": "turbo run dev --filter=@bareng/kapan",
+    "dev:sepakat": "turbo run dev --filter=@bareng/sepakat",
+    "dev:titip": "turbo run dev --filter=@bareng/titip",
+    "dev:web": "turbo run dev --filter=@bareng/web",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test"

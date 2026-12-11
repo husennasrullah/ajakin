@@ -79,10 +79,25 @@ export function createMemoryStore(): RoomStore {
       }
     },
 
+    async putEntry(roomId, participantId, kind, entry: EntryInput) {
+      data.entries = data.entries.filter((e) => !(e.participantId === participantId && e.kind === kind && e.key === entry.key));
+      data.entries.push({ roomId, participantId, kind, key: entry.key, payload: structuredClone(entry.payload) });
+    },
+
+    async updateEntryPayload(roomId, kind, key, payload) {
+      const e = data.entries.find((x) => x.roomId === roomId && x.kind === kind && x.key === key);
+      if (e) e.payload = structuredClone(payload);
+    },
+
+    async deleteEntry(roomId, kind, key) {
+      data.entries = data.entries.filter((e) => !(e.roomId === roomId && e.kind === kind && e.key === key));
+    },
+
     async updateRoom(roomId, patch: RoomPatch) {
       const room = data.rooms.get(roomId);
       if (!room) throw new Error("room_not_found");
       if (patch.status !== undefined) room.status = patch.status;
+      if (patch.config !== undefined) room.config = structuredClone(patch.config);
       if (patch.final !== undefined) room.final = patch.final;
     },
   };

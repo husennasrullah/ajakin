@@ -19,10 +19,8 @@ import {
   type ScheduleConfig,
   type ScheduleFinal,
 } from "@bareng/core";
-import { AvatarStack } from "@/components/Avatar";
+import { ArrowRight, AvatarStack, CalendarIcon, Check, Cross, Question, ShareIcon, ShareSheet } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
-import { ShareSheet } from "@/components/ShareSheet";
-import { ArrowRight, CalendarIcon, Check, Cross, Question, ShareIcon } from "@/components/icons";
 import { buildIcs } from "@/lib/ics";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
@@ -291,6 +289,10 @@ export function RoomClient({ initial }: { initial: RoomSnapshot }) {
         title={room.title}
         link={link}
         adminLink={adminToken ? `${link}?admin=${adminToken}` : null}
+        message={`Ayo pilih tanggal buat "${room.title}" di sini 👉 ${link}`}
+        readyLabel="Acara siap!"
+        linkLabel="link acara"
+        adminNote="Simpan link ini buat ngatur acara dari HP lain. Jangan dikirim ke grup ya."
       />
     </main>
   );

@@ -3,10 +3,10 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MAX_DATES, MAX_SLOTS } from "@bareng/core";
+import { ArrowRight } from "@bareng/ui";
 import { Calendar } from "@/components/Calendar";
 import { TimePicker } from "@/components/TimePicker";
 import { Logo } from "@/components/Logo";
-import { ArrowRight } from "@/components/icons";
 import { saveAdminToken } from "@/lib/local";
 
 export function CreateEventForm({ today }: { today: string }) {

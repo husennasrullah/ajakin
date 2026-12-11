@@ -1,0 +1,22 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+
+/* Classes used by shared components live outside this app's folder. */
+@source "../../../packages/ui/src";
+
+/* "Playful pop", Sepakat palette: peach ground, tomato primary (ink text), sky accent. */
+@theme {
+  --color-tomato: #ff6b4a;
+  --color-sky: #7cc6ff;
+  --color-peach: #fff1eb;
+  --color-peach-deep: #ffe3d8;
+  --color-peach-soft: #fff8f5;
+
+  /* Role tokens used by @bareng/ui components. */
+  --color-ground: #fff1eb;
+  --color-ground-deep: #ffe3d8;
+  --color-primary: #ff6b4a;
+  --color-on-primary: #1b1736; /* white on tomato fails contrast */
+  --color-accent: #7cc6ff;
+  --color-focus: #1b1736;
+}

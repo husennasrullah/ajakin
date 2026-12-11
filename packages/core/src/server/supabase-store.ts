@@ -84,10 +84,13 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): RoomSt
     },
 
     async listEntries(roomId) {
+      // Oldest first, so lists keep the order items were added in. Updates below
+      // never touch updated_at for that reason.
       const { data, error } = await db
         .from("entries")
         .select("participant_id, kind, key, payload")
-        .eq("room_id", roomId);
+        .eq("room_id", roomId)
+        .order("updated_at");
       if (error) throw new Error(error.message);
       return data.map(
         (e): PublicEntry => ({ participantId: e.participant_id, kind: e.kind, key: e.key, payload: e.payload }),
@@ -112,6 +115,26 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): RoomSt
         p_kind: kind,
         p_entries: entries,
       });
+      if (error) throw new Error(error.message);
+    },
+
+    async putEntry(roomId, participantId, kind, entry: EntryInput) {
+      const { error } = await db
+        .from("entries")
+        .upsert(
+          { room_id: roomId, participant_id: participantId, kind, key: entry.key, payload: entry.payload },
+          { onConflict: "participant_id,kind,key" },
+        );
+      if (error) throw new Error(error.message);
+    },
+
+    async updateEntryPayload(roomId, kind, key, payload) {
+      const { error } = await db.from("entries").update({ payload }).eq("room_id", roomId).eq("kind", kind).eq("key", key);
+      if (error) throw new Error(error.message);
+    },
+
+    async deleteEntry(roomId, kind, key) {
+      const { error } = await db.from("entries").delete().eq("room_id", roomId).eq("kind", kind).eq("key", key);
       if (error) throw new Error(error.message);
     },
 

@@ -1,0 +1,20 @@
+import { BrandName } from "@/components/BrandMark";
+import { PRODUCTS } from "@/lib/products";
+
+export function Footer() {
+  return (
+    <footer className="border-t-[2.5px] border-ink bg-white">
+      <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-4 px-6 py-7 text-sm text-muted">
+        <BrandName className="text-xl text-ink" />
+        <nav aria-label="Produk" className="flex flex-wrap gap-x-[18px]">
+          {PRODUCTS.map((p) => (
+            <a key={p.key} href={p.url ?? "#produk"} className="inline-flex h-11 items-center font-semibold hover:text-primary">
+              {p.name}
+            </a>
+          ))}
+        </nav>
+        <span>Dibuat di Indonesia</span>
+      </div>
+    </footer>
+  );
+}

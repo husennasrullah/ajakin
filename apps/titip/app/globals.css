@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+
+/* Classes used by shared components live outside this app's folder. */
+@source "../../../packages/ui/src";
+
+/* "Playful pop", Titip palette: mint-tint ground, green primary (white text), pink accent. */
+@theme {
+  --color-forest: #0e7c55;
+  --color-pink: #ff9ec7;
+  --color-pink-soft: #ffd6e8;
+  --color-mint-tint: #eafbf3;
+  --color-mint-line: #bfe9d6;
+  --color-mint-pale: #c9f2e2;
+
+  /* Role tokens used by @bareng/ui components. */
+  --color-ground: #eafbf3;
+  --color-ground-deep: #d3f3e4;
+  --color-primary: #0e7c55;
+  --color-on-primary: #ffffff;
+  --color-accent: #ff9ec7;
+  --color-focus: #1b1736;
+}

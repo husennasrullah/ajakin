@@ -11,11 +11,11 @@ A monorepo of small, no-login "create → share a link → everyone fills it in"
 | App | Status | Room type | Planned URL |
 |---|---|---|---|
 | `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan.<domain>` |
-| `apps/sepakat`: **Sepakat** (quick poll) | planned (Fase 2), theme designed | `poll` | `sepakat.<domain>` |
-| `apps/titip`: **Titip** (shared shopping list) | planned (Fase 3), theme designed | `list` | `titip.<domain>` |
-| `apps/web`: **landing page** linking to all three | designed, not built | none | `<domain>` |
+| `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.<domain>` |
+| `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.<domain>` |
+| `apps/web`: **landing page** linking to all three | built (static) | none | `<domain>` |
 
-All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`, to be extracted when the second app starts) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain. Web only (mobile-first PWA), no native app. Domain not bought yet: use `*.vercel.app` URLs until the name is final.
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain. Web only (mobile-first PWA), no native app. Domain not bought yet: use `*.vercel.app` URLs until the name is final.
 
 ### Current state (handoff)
 
@@ -23,6 +23,9 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Supabase project is connected via `apps/kapan/.env.local` (gitignored). The initial migration has been run in the Supabase SQL Editor.
 - **Nothing is committed yet.** The repo was `git init`-ed on `main` with no commits.
 - Prioritized backlog: `PLAN.md` → "Backlog fitur berikutnya". Next up: deploy to Vercel + test with real groups.
+- Sepakat (`apps/sepakat`) is built and verified locally (API flow with curl, 390px screenshots, build) against the in-memory store only; not yet tried against Supabase or deployed. Shared UI now lives in `packages/ui`.
+- Titip (`apps/titip`) is built the same way; its API flow was also verified against the real Supabase (test room deleted afterwards), but it is not deployed. See `apps/titip/README.md` for rules and what is missing.
+- The landing page (`apps/web`) is built and verified locally, not deployed. Product links and "Sudah bisa dipakai / Segera hadir" status come from `NEXT_PUBLIC_*_URL` env vars (see `apps/web/README.md`).
 - **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page, and theme samples for Sepakat and Titip. They are copies of a private Claude design canvas (https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC) that only Claude with the owner's account can open. Style "Playful pop" is final; the "Kalem" and "Malam neon" alternatives were rejected and must not be reused.
 - Landing page copy decided so far: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter." (the user rejected "Satu keluarga, tiga alat kecil": lead with the user's problem, not with us).
 
@@ -95,6 +98,9 @@ pnpm comes from corepack (`packageManager` is pinned in `package.json`). Run `co
 ```bash
 pnpm install
 pnpm dev:kapan          # http://localhost:3000
+pnpm dev:sepakat        # http://localhost:3001
+pnpm dev:titip          # http://localhost:3002
+pnpm dev:web            # http://localhost:3003
 pnpm test               # vitest (packages/core)
 pnpm typecheck          # tsc in every package
 pnpm build
@@ -115,13 +121,14 @@ With both Supabase vars empty the app uses the **in-memory store** (dev only, da
 
 ## 4. Architecture rules
 
-Planned folders (`apps/web`, `apps/sepakat`, `apps/titip`, `packages/ui`) hold only a README with the agreed plan: data shape, theme, design file, structure. **Read that README before starting one, and follow it.** Add a `package.json` only when building it (that is what puts it in the workspace), and update its README and this file as you go.
+Any new app folder starts with a README holding the agreed plan (data shape, theme, design file, structure): read it before building, and follow it. A `package.json` is what puts an app in the workspace; update the README and this file as you go.
 
 ```
-apps/web/                  (planned) Landing page for the umbrella brand: README only
-apps/sepakat/              (planned) Sepakat poll app: README only
-apps/titip/                (planned) Titip shared list app: README only
-packages/ui/               (planned) Shared components, theme tokens, brand config: README only
+apps/web/                  Static landing page for the umbrella brand (app/, components/sections/, lib/products.ts). No core, no database.
+apps/titip/                Shared list app, same layout as sepakat (app/, api/rooms/..., components/Logo, lib/)
+apps/sepakat/              Poll app, same layout as kapan (app/, api/rooms/..., components/Logo, lib/)
+packages/ui/               Shared UI: styles/base.css (.pop-* + shared tokens), icons, Avatar,
+                           ShareSheet, ProductLogo, Switch, brand.ts (BRAND_NAME). Role tokens only, client-safe.
 apps/kapan/                Next.js 16 (App Router), React 19, Tailwind CSS 4
   app/page.tsx             Create event (CreateEventForm.tsx)
   app/r/[slug]/            Room page: answer + results + admin (RoomClient.tsx), OG image
@@ -163,12 +170,12 @@ Same design language in every app; **each product has its own palette**. Shared 
 | Kapan Nih? | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | peach `#FFF1EB` | coral `#FF6B4A` (**ink** text: white fails contrast) | sky `#7CC6FF` |
 | Titip | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
-| Landing | lilac `#F1EDFF` | violet, plus each product's primary on its own card | lemon |
+| Landing | warm cream `#FFF8EA` (deliberately not the design file's lilac) | violet, plus each product's primary on its own card | lemon |
 
 Shared in all themes: ink `#1B1736` (text, borders, shadows), white cards, `muted`, `faint`. The table below lists Kapan Nih?'s current tokens.
 
 ### Tokens (Kapan Nih?; only these)
-Defined in `apps/kapan/app/globals.css` under `@theme`. **Never hard-code a new color**; if a new one is truly needed, add it as a token there first.
+Shared tokens (ink, muted, faint, lemon, coral, mint, mint-deep, fonts, shadows) and the `.pop-*` classes live in `packages/ui/src/styles/base.css`. Each app's `app/globals.css` imports it and sets its own palette plus the role tokens `ground`, `ground-deep`, `primary`, `on-primary`, `accent`, `focus` under `@theme`; shared components use only role tokens. The table below lists Kapan Nih?'s own tokens. **Never hard-code a new color**; if a new one is truly needed, add it as a token first.
 
 | Token | Hex | Use |
 |---|---|---|
@@ -240,7 +247,7 @@ No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-b
 - Glossary (keep consistent): acara (event) · tanggal · jam · pilihan (a date/time option) · Bisa / Mungkin / Nggak bisa · Fix-kan (finalize) · link admin · Hasil.
 
 ### Other apps (Sepakat, Titip, landing)
-Reuse the same components and tone with the app's own theme (above). When the second app starts, move shared components into `packages/ui` and split `@theme` into shared tokens + per-app role tokens instead of copying them. Brand name "Barengan" is a working name: keep it in one place (a constant or config) so renaming is a one-line change.
+Reuse the same components and tone with the app's own theme (above). Shared components live in `packages/ui`; an app needs `@source` pointing at `packages/ui/src` in its `globals.css` and `@bareng/ui` in `transpilePackages`. Sepakat's own tokens: `tomato`, `sky`, `peach`, `peach-deep`, `peach-soft` (primary text is **ink**, not white). Titip's own tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale` (primary text is white). Brand name "Barengan" is a working name: keep it in one place (a constant or config) so renaming is a one-line change.
 
 ---
 
@@ -250,4 +257,8 @@ Reuse the same components and tone with the app's own theme (above). When the se
 - The rate limiter is in-process memory: fine for one server, not for serverless scale. Move it to a shared store before launch.
 - The OG image uses the default font; load Bricolage Grotesque in `opengraph-image.tsx` for on-brand previews.
 - Admin can't edit an event yet (title/dates/times). See `PLAN.md` backlog.
+- Sepakat: core supports per-option links (`url`), hiding results until close (`hideResultsUntilClosed`, with `getRoomSnapshot(…, viewerToken)`), and closing with an explicit winner, but the UI and routes don't expose them yet. It also has no OG image or PWA manifest. Adding an option is read-modify-write on `rooms.config`, so two adds in the same instant can drop one.
+- `apps/{sepakat,titip}/lib/{api,local,site}.ts` are copies of Kapan's. Titip is the third app, so extracting them is now due (needs a decision on where: a new package or `packages/core`); not done yet to keep Titip's change scoped.
+- Titip needs its own `apps/titip/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3002`). No migration needed: `rooms.type` already allows `list`. Only the admin (shopper) can tick items; "price per item", item notes in the UI, reusable lists, OG image and PWA manifest are not built. Titip's list rows put the owner name under the item name, a small deviation from `titip-daftar.dc.html`.
+- Sepakat needs its own `apps/sepakat/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3001`). No migration needed: `rooms.type` already allows `poll`.
 - Expired-room cleanup function exists (`purge_expired_rooms`) but isn't scheduled; see the comment in the migration for the pg_cron command.

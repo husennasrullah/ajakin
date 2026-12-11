@@ -1,4 +1,4 @@
-const COLORS = ["bg-coral", "bg-mint", "bg-lemon", "bg-violet-soft", "bg-white"];
+const COLORS = ["bg-coral", "bg-mint", "bg-lemon", "bg-ground-deep", "bg-white"];
 
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/);

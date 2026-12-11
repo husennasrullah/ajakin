@@ -21,6 +21,37 @@ export interface ScheduleFinal {
   slot: string;
 }
 
+/** Sepakat: one choice in a poll. */
+export interface PollOption {
+  /** Stable short id; votes refer to it. */
+  id: string;
+  label: string;
+  /** Optional http(s) link, e.g. Google Maps for a place. */
+  url?: string;
+}
+
+export interface PollConfig {
+  options: PollOption[];
+  /** Voters may pick several options instead of exactly one. */
+  multi: boolean;
+  /** Any visitor may add an option (the admin always may). */
+  allowAdd: boolean;
+  /** Votes stay private until the admin closes the poll. */
+  hideResultsUntilClosed: boolean;
+}
+
+export interface PollFinal {
+  optionId: string;
+}
+
+/** Titip: a shared shopping list. The admin is the shopper. */
+export interface ListConfig {
+  /** Where the shopper is going, e.g. "Indomaret". */
+  store?: string;
+  /** Name of the person shopping, shown in the header. */
+  shopper?: string;
+}
+
 /** Room as the client may see it: no token hashes. */
 export interface PublicRoom {
   id: string;
@@ -28,9 +59,9 @@ export interface PublicRoom {
   type: RoomType;
   title: string;
   description: string | null;
-  config: ScheduleConfig | Record<string, unknown>;
+  config: ScheduleConfig | PollConfig | Record<string, unknown>;
   status: RoomStatus;
-  final: ScheduleFinal | Record<string, unknown> | null;
+  final: ScheduleFinal | PollFinal | Record<string, unknown> | null;
   createdAt: string;
 }
 
