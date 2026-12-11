@@ -1,6 +1,5 @@
-import { ArrowRight, BRAND_NAME } from "@bareng/ui";
+import { ArrowDown, BRAND_NAME } from "@bareng/ui";
 import { BrandMark, BrandName } from "@/components/BrandMark";
-import { MAIN_PRODUCT } from "@/lib/products";
 
 const links = [
   { href: "#produk", label: "Produk" },
@@ -22,9 +21,9 @@ export function Nav() {
           </a>
         ))}
       </nav>
-      <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-11 shrink-0 px-4 text-sm whitespace-nowrap sm:px-5 sm:text-[15px]">
-        Mulai Gratis
-        <ArrowRight size={18} strokeWidth={2.6} className="max-[360px]:hidden" />
+      <a href="#produk" className="soft-btn-primary h-11 shrink-0 px-4 text-sm whitespace-nowrap sm:px-5 sm:text-[15px]">
+        Pilih Aplikasi
+        <ArrowDown size={18} strokeWidth={2.6} className="max-[360px]:hidden" />
       </a>
     </header>
   );

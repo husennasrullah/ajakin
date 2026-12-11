@@ -12,11 +12,13 @@
   --color-lilac-tint: #f3efff;
   --color-lilac-blob: #e6defe;
   --color-peach-tint: #fff1eb;
-  --color-coral-deep: #e5532f;
+  --color-coral-deep: #c0401c;
   --color-mint-tint: #e6f8f0;
   --color-mint-soft: #c4f0e1;
   --color-coral-soft: #ffd8cc;
   --color-mint-text: #0e7c55;
+  --color-forest: #0e7c55;
+  --color-forest-deep: #0a6343;
   --color-lemon-tint: #fff3c4;
   --color-lemon-text: #8a6500;
   --color-cream: #fff6e2;
@@ -27,6 +29,8 @@
   --shadow-soft: 0 12px 32px -8px rgb(76 56 170 / 0.18);
   --shadow-soft-lg: 0 24px 48px -12px rgb(76 56 170 / 0.24);
   --shadow-cta: 0 10px 22px -6px rgb(91 61 245 / 0.5);
+  --shadow-cta-coral: 0 10px 22px -6px rgb(255 122 89 / 0.55);
+  --shadow-cta-forest: 0 10px 22px -6px rgb(14 124 85 / 0.5);
 
   /* Role tokens used by @bareng/ui components. */
   --color-ground: #fdfcff;

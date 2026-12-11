@@ -143,3 +143,8 @@ export const CartIcon = (p: P) => (
     <circle cx="17" cy="19.5" r="1.5" />
   </Svg>
 );
+export const ArrowDown = (p: P) => (
+  <Svg {...p}>
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </Svg>
+);

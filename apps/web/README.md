@@ -14,10 +14,11 @@ Umbrella landing page that introduces and links to every product.
 
 `lib/products.ts` holds each product's copy and URL. The URL comes from `NEXT_PUBLIC_KAPAN_URL`, `NEXT_PUBLIC_SEPAKAT_URL`, `NEXT_PUBLIC_TITIP_URL` (inlined at build time):
 
-- URL set → the whole card links to the product ("Kapan Nih? →").
-- URL not set → small "Segera hadir" pill and no link (a "Kabari saya" capture was removed on purpose; add it back only with a real email/WA collection flow).
+- URL set → header badge "Siap dipakai" and a "Buka <app>" button in that app's color.
+- URL not set → badge "Segera hadir" and a grey "Segera hadir" block instead of the button (a "Kabari saya" capture was removed on purpose; add it back only with a real email/WA collection flow).
 - In development an unset URL falls back to the local dev port, so every product looks live locally. In production nothing is live until the env vars are set on the Vercel project.
-- The hero and final CTA lead with Kapan Nih? (`MAIN_PRODUCT`); without its URL they scroll to the products section.
+- The nav button ("Pilih Aplikasi") scrolls to the products section, so the page doesn't read as Kapan-only. The hero's main button and the final CTA still lead with Kapan Nih? (`MAIN_PRODUCT`); without its URL they scroll to the products section.
+- Product cards use each app's own primary color (violet, coral, forest green) so the three read as separate apps.
 
 ## Structure
 
