@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+@source "../../../packages/ui/src";
+
+@theme {
+  --color-cream: #fff8dc;
+  --color-cream-deep: #ffefb0;
+  --color-honey: #ffb31a;
+  --color-lavender: #b9a5ff;
+  --color-ground: #fff8dc;
+  --color-ground-deep: #ffefb0;
+  --color-primary: #ffb31a;
+  --color-on-primary: #1b1736;
+  --color-accent: #b9a5ff;
+  --color-focus: #1b1736;
+}

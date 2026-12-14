@@ -1,4 +1,4 @@
-export type ProductKey = "kapan" | "sepakat" | "titip" | "acakin";
+export type ProductKey = "kapan" | "sepakat" | "titip" | "acakin" | "patungan" | "ikutan";
 
 export interface Product {
   key: ProductKey;
@@ -23,6 +23,8 @@ const urls: Record<ProductKey, string | null> = {
   sepakat: process.env.NEXT_PUBLIC_SEPAKAT_URL || (dev ? "http://localhost:3001" : null),
   titip: process.env.NEXT_PUBLIC_TITIP_URL || (dev ? "http://localhost:3002" : null),
   acakin: process.env.NEXT_PUBLIC_ACAKIN_URL || (dev ? "http://localhost:3004" : null),
+  patungan: process.env.NEXT_PUBLIC_PATUNGAN_URL || (dev ? "http://localhost:3005" : null),
+  ikutan: process.env.NEXT_PUBLIC_IKUTAN_URL || (dev ? "http://localhost:3006" : null),
 };
 
 export const PRODUCTS: Product[] = [
@@ -61,6 +63,24 @@ export const PRODUCTS: Product[] = [
     desc: "Putar roda, bagi kelompok, atau tukar kado. Hasil kocokan tercatat dan bisa dibagikan ke grup.",
     uses: ["Arisan", "Bagi tim", "Tukar kado"],
     url: urls.acakin,
+  },
+  {
+    key: "patungan",
+    name: "Patungan",
+    job: "Bayar Bareng",
+    short: "Bagi tagihan dan pantau siapa yang sudah bayar.",
+    desc: "Bagi rata, split bill, atau urunan lewat satu link. Tiap orang tahu nominal dan status bayarnya.",
+    uses: ["Makan bareng", "Sewa lapangan", "Urunan kado"],
+    url: urls.patungan,
+  },
+  {
+    key: "ikutan",
+    name: "Ikutan",
+    job: "Daftar Ikut",
+    short: "Daftar kegiatan dengan kuota dan cadangan otomatis.",
+    desc: "Buka pendaftaran lewat satu link. Kuota dan antrean cadangan tertata otomatis, tanpa daftar yang saling timpa.",
+    uses: ["Futsal", "Trip", "Kelas"],
+    url: urls.ikutan,
   },
 ];
 

@@ -22,6 +22,12 @@
   --color-magenta: #c2186b;
   --color-magenta-deep: #a01359;
   --color-pink-tint: #ffeef6;
+  --color-honey: #ffb31a;
+  --color-honey-deep: #e39a0d;
+  --color-cream-tint: #fff8dc;
+  --color-ikutan-blue: #1d5fd1;
+  --color-ikutan-blue-deep: #174caa;
+  --color-blue-tint: #eaf4ff;
   --color-lemon-tint: #fff3c4;
   --color-lemon-text: #8a6500;
   --color-cream: #fff6e2;
@@ -35,6 +41,8 @@
   --shadow-cta-coral: 0 10px 22px -6px rgb(255 122 89 / 0.55);
   --shadow-cta-forest: 0 10px 22px -6px rgb(14 124 85 / 0.5);
   --shadow-cta-magenta: 0 10px 22px -6px rgb(194 24 107 / 0.48);
+  --shadow-cta-honey: 0 10px 22px -6px rgb(255 179 26 / 0.48);
+  --shadow-cta-ikutan: 0 10px 22px -6px rgb(29 95 209 / 0.48);
 
   /* Role tokens used by @bareng/ui components. */
   --color-ground: #fdfcff;
@@ -62,7 +70,7 @@
   @apply text-[13px] font-extrabold tracking-[1px] text-primary uppercase;
 }
 @utility soft-h2 {
-  @apply font-display text-[clamp(32px,4vw,40px)] leading-[1.05] font-extrabold tracking-[-1.2px];
+  @apply font-display text-[clamp(28px,3.4vw,34px)] leading-[1.05] font-extrabold tracking-[-1px];
 }
 
 @media (prefers-reduced-motion: reduce) {

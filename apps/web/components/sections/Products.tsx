@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarIcon, CartIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
+import { ArrowRight, BagIcon, CalendarIcon, CartIcon, UsersIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
 import { Swoosh } from "@/components/Swoosh";
 import { PRODUCTS, type Product, type ProductKey } from "@/lib/products";
 
@@ -39,46 +39,62 @@ const LOOK: Record<
     cta: "bg-magenta text-white shadow-cta-magenta hover:bg-magenta-deep",
     icon: <WheelIcon size={28} strokeWidth={2.3} />,
   },
+  patungan: {
+    head: "bg-honey",
+    onHead: "text-ink",
+    iconTile: "text-ink",
+    chip: "bg-cream-tint text-ink",
+    cta: "bg-honey text-ink shadow-cta-honey hover:bg-honey-deep",
+    icon: <BagIcon size={28} strokeWidth={2.3} />,
+  },
+  ikutan: {
+    head: "bg-ikutan-blue",
+    onHead: "text-white",
+    iconTile: "text-ikutan-blue",
+    chip: "bg-blue-tint text-ikutan-blue",
+    cta: "bg-ikutan-blue text-white shadow-cta-ikutan hover:bg-ikutan-blue-deep",
+    icon: <UsersIcon size={28} strokeWidth={2.3} />,
+  },
 };
 
-function ProductCard({ product }: { product: Product }) {
+function ProductCard({ product, centered }: { product: Product; centered: boolean }) {
   const look = LOOK[product.key];
   const live = product.url !== null;
   return (
-    <li className="flex min-w-0 flex-col overflow-hidden rounded-[28px] bg-white shadow-soft-lg">
-      <div className={`relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2 overflow-hidden px-6 py-5 ${look.head} ${look.onHead}`}>
+    <li className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
+      <div className={`relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 overflow-hidden px-5 py-4 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
-        <span className="relative flex min-w-0 items-center gap-3">
-          <span aria-hidden="true" className={`flex size-14 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft-sm ${look.iconTile}`}>
+        <span className="relative flex min-w-0 items-center gap-2.5">
+          <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft-sm min-[360px]:size-12 ${look.iconTile}`}>
             {look.icon}
           </span>
-          <span className="text-[15px] font-bold whitespace-nowrap">{product.job}</span>
+          <span className="text-[13px] font-bold whitespace-nowrap min-[360px]:text-sm">{product.job}</span>
         </span>
-        <span className="relative rounded-full bg-white px-3 py-1 text-xs font-bold whitespace-nowrap text-ink">
+        <span className="relative rounded-full bg-white px-2 py-1 text-[10px] font-bold whitespace-nowrap text-ink min-[360px]:px-2.5 min-[360px]:text-[11px]">
           {live ? "Siap dipakai" : "Segera hadir"}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 px-6 pt-6 pb-6">
-        <h3 className="font-display text-[32px] leading-none font-extrabold tracking-[-0.8px]">{product.name}</h3>
-        <p className="text-base leading-normal text-muted">{product.desc}</p>
+      <div className="flex flex-1 flex-col gap-2.5 px-5 pt-5 pb-5">
+        <h3 className="font-display text-[27px] leading-none font-extrabold tracking-[-0.8px]">{product.name}</h3>
+        <p className="text-sm leading-normal text-muted">{product.desc}</p>
         <div className="mt-1 flex flex-col gap-2">
           <span className="text-xs font-bold tracking-[0.8px] text-faint uppercase">Cocok buat</span>
           <ul className="flex flex-wrap gap-2">
             {product.uses.map((u) => (
-              <li key={u} className={`rounded-full px-3 py-1 text-[13px] font-semibold ${look.chip}`}>
+              <li key={u} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${look.chip}`}>
                 {u}
               </li>
             ))}
           </ul>
         </div>
         {live ? (
-          <a href={product.url!} className={`soft-btn mt-auto h-[52px] text-base ${look.cta}`}>
+          <a href={product.url!} className={`soft-btn mt-auto h-12 text-sm ${look.cta}`}>
             Buka {product.name}
             <ArrowRight size={18} strokeWidth={2.6} />
           </a>
         ) : (
-          <span className="mt-auto flex h-[52px] items-center justify-center rounded-[14px] bg-ground-deep text-base font-bold text-muted">
+          <span className="mt-auto flex h-12 items-center justify-center rounded-[14px] bg-ground-deep text-sm font-bold text-muted">
             Segera hadir
           </span>
         )}
@@ -90,7 +106,7 @@ function ProductCard({ product }: { product: Product }) {
 export function Products() {
   return (
     <section id="produk" className="scroll-mt-4 bg-white">
-      <div className="mx-auto flex max-w-[968px] flex-col gap-10 px-6 py-20">
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-8 px-5 py-14 lg:py-16">
         <div className="flex max-w-[680px] flex-col gap-4">
           <span className="soft-label">Produk</span>
           <h2 className="soft-h2">
@@ -100,14 +116,14 @@ export function Products() {
               <Swoosh className="absolute -bottom-[0.14em] left-0 w-[95%]" />
             </span>
           </h2>
-          <p className="text-base leading-[1.55] text-muted">
-            Jadwal, pilihan tempat, titipan, dan hasil acakan mudah tercecer di chat. Pilih aplikasi yang pas supaya
+          <p className="text-sm leading-[1.55] text-muted">
+            Jadwal, peserta, pilihan tempat, titipan, acakan, dan tagihan mudah tercecer di chat. Pilih aplikasi yang pas supaya
             tiap urusan punya halaman sendiri.
           </p>
         </div>
-        <ul className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
-          {PRODUCTS.map((p) => (
-            <ProductCard key={p.key} product={p} />
+        <ul className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {PRODUCTS.map((p, index) => (
+            <ProductCard key={p.key} product={p} centered={PRODUCTS.length % 2 === 1 && index === PRODUCTS.length - 1} />
           ))}
         </ul>
       </div>

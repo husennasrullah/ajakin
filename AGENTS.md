@@ -14,9 +14,11 @@ A monorepo of small, no-login "create → share a link → everyone fills it in"
 | `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.barengin.web.id` |
 | `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.barengin.web.id` |
 | `apps/acakin`: **Acakin** (wheel, groups, secret gift exchange) | MVP built locally; migration/deployment pending | `draw` | planned `acakin.barengin.web.id` |
-| `apps/web`: **landing page** for the three live apps and Acakin | built (static) | none | `barengin.web.id` |
+| `apps/patungan`: **Patungan** (equal shares, split bill, fundraising) | MVP built locally; migration/deployment pending | `bill` | planned `patungan.barengin.web.id` |
+| `apps/ikutan`: **Ikutan** (signup list with quota and reserve queue) | MVP built locally; migration/deployment pending | `signup` | planned `ikutan.barengin.web.id` |
+| `apps/web`: **landing page** for all six apps | built (static) | none | `barengin.web.id` |
 
-All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. The three existing apps and landing are live as separate Vercel projects; Acakin is local only. Web only, no native app.
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Kapan Nih?, Sepakat, Titip, and landing are live as separate Vercel projects; Acakin, Patungan, and Ikutan are local only. Web only, no native app.
 
 ### Current state (handoff)
 
@@ -26,7 +28,9 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
 - Acakin (`apps/acakin`): local MVP for wheel, balanced groups, and secret gift exchange. `supabase/migrations/20261214000000_add_new_room_types.sql` must be applied before using Supabase; it also adds atomic room entry replacement for gift assignments. Acakin is not deployed.
-- Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars. Acakin's card shows "Segera hadir" until `NEXT_PUBLIC_ACAKIN_URL` is set at build time after deployment; in development it links to port 3004.
+- Patungan (`apps/patungan`): local MVP for equal shares, split bill, and fundraising. The same migration must be applied before using Supabase; the app is not deployed. Locking a bill and joining are separate writes until an atomic database operation is added.
+- Ikutan (`apps/ikutan`): local MVP for signup, a quota, an automatic reserve queue, and admin controls. The same migration must be applied before using Supabase; the app is not deployed. Seat status is derived from entry order, with the key breaking equal-timestamp ties.
+- Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars. Acakin, Patungan, and Ikutan show "Segera hadir" until their URLs are set at build time after deployment; in development they link to ports 3004, 3005, and 3006.
 - **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page (`barengin.png`), and theme samples for Sepakat and Titip. Style "Playful pop" is final for the apps; the landing page has its own softer style (see §5).
 - Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
 
@@ -102,13 +106,15 @@ pnpm dev:kapan          # http://localhost:3000
 pnpm dev:sepakat        # http://localhost:3001
 pnpm dev:titip          # http://localhost:3002
 pnpm dev:acakin         # http://localhost:3004 (memory store until migration is applied)
+pnpm dev:patungan       # http://localhost:3005 (memory store until migration is applied)
+pnpm dev:ikutan         # http://localhost:3006 (memory store until migration is applied)
 pnpm dev:web            # http://localhost:3003
 pnpm test               # vitest (packages/core)
 pnpm typecheck          # tsc in every package
 pnpm build
 ```
 
-The landing page reads `NEXT_PUBLIC_ACAKIN_URL` at build time. Leave it unset in production until Acakin is deployed; the card then shows "Segera hadir". The other product URLs work the same way (see `apps/web/.env.example`).
+The landing page reads `NEXT_PUBLIC_ACAKIN_URL`, `NEXT_PUBLIC_PATUNGAN_URL`, and `NEXT_PUBLIC_IKUTAN_URL` at build time. Leave them unset in production until those apps are deployed; the cards then show "Segera hadir". The other product URLs work the same way (see `apps/web/.env.example`).
 
 `apps/kapan/.env.local` (copy from `.env.example`):
 
@@ -131,6 +137,8 @@ Any new app folder starts with a README holding the agreed plan (data shape, the
 apps/web/                  Static landing page for the umbrella brand (app/, components/sections/, lib/products.ts). No core, no database.
 apps/titip/                Shared list app, same layout as sepakat (app/, api/rooms/..., components/Logo, lib/)
 apps/acakin/               Wheel, groups, and gift exchange app (app/, api/rooms/..., components/, lib/)
+apps/patungan/             Equal shares, split bill, and fundraising app (app/, api/rooms/..., components/, lib/)
+apps/ikutan/               Signup and reserve queue app (app/, api/rooms/..., components/, lib/)
 apps/sepakat/              Poll app, same layout as kapan (app/, api/rooms/..., components/Logo, lib/)
 packages/ui/               Shared UI: styles/base.css (.pop-* + shared tokens), icons, Avatar,
                            ShareSheet, ProductLogo, Switch, brand.ts (BRAND_NAME). Role tokens only, client-safe.
@@ -152,6 +160,7 @@ docs/design/               Approved design files (visual source of truth) + READ
 - **Never import `@bareng/core/server` from a client component** (`"use client"` files, or anything they import). It contains the service-role client. Client code imports `@bareng/core` only.
 - **Use `@bareng/app-kit/local` for browser identity, `@bareng/app-kit/site` for URLs, and `@bareng/app-kit/server` for route helpers.** Keep each app's existing localStorage namespace when migrating it.
 - **All writes go through `packages/core/src/server/` business modules** (`rooms.ts`, `polls.ts`, `lists.ts`, `draws.ts`). Route handlers only: rate limit → parse JSON (`readJson`) → call core → map errors (`errorResponse`). Validation and rules live in core and are tested there.
+- Ikutan derives confirmed/reserve status from `seat` entry order. Do not persist a seat status; keep the Supabase entry query ordered by `updated_at` and `key` so equal timestamps are deterministic.
 - **Every room snapshot and admin check must pass its expected room type.** A room from another app is treated as missing. Private entry kinds (currently `gift`) are filtered from all snapshots, even for admins; expose them only through a dedicated token-checked endpoint.
 - **Expected failures throw `RoomError(code, message)`** with an Indonesian message safe to show users. Unexpected errors are logged server-side and shown as a generic message.
 - **No accounts.** Identity = random token in localStorage (`lib/local.ts`). The DB stores only SHA-256 hashes (`tokens.ts`). Admin rights = holding the admin token from the admin link. Never send hashes or other people's tokens to the client (`getRoomSnapshot` strips them).
@@ -180,6 +189,8 @@ Same design language in every app; **each product has its own palette**. Shared 
 | Sepakat | peach `#FFF1EB` | coral `#FF6B4A` (**ink** text: white fails contrast) | sky `#7CC6FF` |
 | Titip | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
 | Acakin | pink tint `#FFEEF6` | magenta `#C2186B` (white) | lime `#B8F04A` |
+| Patungan | cream `#FFF8DC` | honey `#FFB31A` (ink) | lavender `#B9A5FF` |
+| Ikutan | blue tint `#EAF4FF` | blue `#1D5FD1` (white) | orange `#FFA24C` |
 | Landing | near-white `#FDFCFF` with lilac/cream washes | violet, plus a light tint of each product's color on its card | lemon |
 
 Shared in all themes: ink `#1B1736` (text, borders, shadows), white cards, `muted`, `faint`. The table below lists Kapan Nih?'s current tokens.
@@ -259,6 +270,7 @@ No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-b
 
 ### Landing page exception (`apps/web` only)
 The landing page follows `docs/design/barengin.png`, a deliberately **softer** style than the apps: no ink borders, soft tinted shadows (`shadow-soft*`, `shadow-cta`), light color washes, blurred background blobs, and the hero illustration (`apps/web/public/hero-people.webp`, source in `docs/design/`). Its classes are `soft-btn-primary`, `soft-btn-outline`, `soft-card`, `soft-label`, `soft-h2` (Tailwind `@utility` in `apps/web/app/globals.css`), with its own tokens there. The "Don'ts" below (gradients, blurred shadows, illustrations) **do not apply to the landing page**; they still apply to every app. Never use `soft-*` or landing tokens in the apps, nor `.pop-*` on the landing page.
+Keep the landing's desktop product grid at three columns and its typography compact on desktop and phones. Do not apply CSS zoom to shrink it; action targets remain at least 44px tall.
 
 ### Other apps (Sepakat, Titip)
 Reuse the same components and tone with the app's own theme (above). Shared components live in `packages/ui`; an app needs `@source` pointing at `packages/ui/src` in its `globals.css` and `@bareng/ui` in `transpilePackages`. Sepakat's own tokens: `tomato`, `sky`, `peach`, `peach-deep`, `peach-soft` (primary text is **ink**, not white). Titip's own tokens: `forest`, `pink`, `pink-soft`, `mint-tint`, `mint-line`, `mint-pale` (primary text is white). Brand name "Barengin" lives in one place (`packages/ui/src/brand.ts`) so renaming stays a one-line change.

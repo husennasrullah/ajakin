@@ -11,25 +11,25 @@ const perks = ["Gratis", "Tanpa akun", "Buka di browser", "Bagikan via WhatsApp"
 export function HowItWorks() {
   return (
     <section id="cara" className="scroll-mt-4 bg-cream/50">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 py-16">
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-7 px-5 py-12">
         <div className="flex flex-col gap-4">
           <span className="soft-label">Cara kerja</span>
           <h2 className="soft-h2">Tiga langkah, selesai.</h2>
         </div>
-        <ol className="flex flex-wrap gap-5">
+        <ol className="flex flex-wrap gap-4">
           {steps.map((s) => (
-            <li key={s.n} className="soft-card flex min-w-0 flex-[1_1_280px] flex-col gap-3 p-7">
-              <span aria-hidden="true" className={`flex size-12 items-center justify-center rounded-full font-display text-2xl font-extrabold ${s.tint}`}>
+            <li key={s.n} className="soft-card flex min-w-0 flex-[1_1_260px] flex-col gap-2.5 p-5">
+              <span aria-hidden="true" className={`flex size-11 items-center justify-center rounded-full font-display text-xl font-extrabold ${s.tint}`}>
                 {s.n}
               </span>
-              <h3 className="font-display text-[20px] font-extrabold">{s.title}</h3>
-              <p className="text-base leading-normal text-muted">{s.text}</p>
+              <h3 className="font-display text-lg font-extrabold">{s.title}</h3>
+              <p className="text-sm leading-normal text-muted">{s.text}</p>
             </li>
           ))}
         </ol>
         <ul className="flex flex-wrap gap-x-7 gap-y-3">
           {perks.map((p) => (
-            <li key={p} className="flex items-center gap-2 text-[15px] font-semibold">
+            <li key={p} className="flex items-center gap-2 text-sm font-semibold">
               <CheckIcon />
               {p}
             </li>

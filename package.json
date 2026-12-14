@@ -8,6 +8,8 @@
     "dev:sepakat": "turbo run dev --filter=@bareng/sepakat",
     "dev:titip": "turbo run dev --filter=@bareng/titip",
     "dev:acakin": "turbo run dev --filter=@bareng/acakin",
+    "dev:patungan": "turbo run dev --filter=@bareng/patungan",
+    "dev:ikutan": "turbo run dev --filter=@bareng/ikutan",
     "dev:web": "turbo run dev --filter=@bareng/web",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",

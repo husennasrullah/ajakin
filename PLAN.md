@@ -153,10 +153,11 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 4. **"Vote tempat sekalian?"**: setelah tanggal fix, tombol yang membuat room Sepakat terhubung (awal dari Fase 2).
 5. **Tanda "kamu sudah isi" + pengingat ringan**: tandai di halaman kalau device ini sudah menjawab; tombol share WA khusus untuk mengingatkan yang belum isi. Pengingat otomatis (email/WA) menyusul.
 
-6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/barengin.png`. Nama payung "Barengin" (satu konstanta di `packages/ui/src/brand.ts`), domain `barengin.web.id`. Struktur: `barengin.web.id` untuk landing, lalu `kapan-nih.`, `sepakat.`, `titip.`, dan nantinya `acakin.` sebagai subdomain. Badge status dan tombol pada kartu produk mengikuti env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP,ACAKIN}_URL`; jika belum terisi di produksi, kartu menampilkan "Segera hadir". Tombol "Kabari saya" sudah dihapus. Sudah live di `barengin.web.id`. Desain ulang (11 Des 2026) mengikuti `docs/design/barengin.png`: gaya lebih lembut khusus landing, dengan ilustrasi hero. Kartu Acakin ditambahkan pada 14 Des 2026.
+6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/barengin.png`. Nama payung "Barengin" (satu konstanta di `packages/ui/src/brand.ts`), domain `barengin.web.id`. Struktur: `barengin.web.id` untuk landing dan subdomain per app. Badge status dan tombol pada keenam kartu produk mengikuti env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP,ACAKIN,PATUNGAN,IKUTAN}_URL`; jika belum terisi di produksi, kartu menampilkan "Segera hadir". Tombol "Kabari saya" sudah dihapus. Landing sudah live di `barengin.web.id`; tiga app baru masih lokal. Desain ulang (11 Des 2026) mengikuti `docs/design/barengin.png`: gaya lebih lembut khusus landing, dengan ilustrasi hero.
 
    - ✅ Perapihan UI (14 Des 2026): hero HP lebih ringkas dan navigasi keyboard lebih jelas; kartu produk detail dengan header berwarna, badge, dan tombol dipertahankan.
    - ✅ Copy landing (14 Des 2026): kalimat lebih ringkas dan spesifik, klaim FAQ disesuaikan dengan perilaku aplikasi, footer menjelaskan kegunaan produk, dan skala desktop diperkecil.
+   - ✅ Skala landing (14 Des 2026): hero, kartu, dan jarak bagian diperkecil untuk desktop dan HP; enam kartu menjadi tiga kolom di desktop, tombol tetap minimal 44px.
 
 **Keputusan deploy (11 Des 2026):** satu project Vercel **per app**, repo sama (bukan satu deploy dengan routing/multi-zones). Alasan: build dan rilis terpisah (Kapan bisa live duluan), satu app error tidak menjatuhkan yang lain, identitas localStorage memang per-origin, dan `packages/core` + `packages/ui` + Supabase tetap dipakai bersama.
 
@@ -266,7 +267,7 @@ Belum:
 
 ## 10. Fase 4–6: tiga app baru (RENCANA)
 
-> Ditulis 14 Des 2026. Belum ada kode. Ketiga app sudah dipilih (Acakin, Patungan, Ikutan); urutan dan warna masih bisa diubah.
+> Ditulis 14 Des 2026. Acakin, Patungan, dan Ikutan sudah punya MVP lokal. Migrasi dan deployment app baru belum dilakukan.
 
 | App | Fungsi | `rooms.type` | Port | Subdomain |
 |---|---|---|---|---|
@@ -285,7 +286,7 @@ Keenam app jadi satu alur: Kapan Nih? (tanggal) → Sepakat (tempat) → Ikutan 
 - [x] **Keluarkan salinan `lib/{api,local,site}.ts`** ke `packages/app-kit`. Kunci localStorage lama (`titip:me:…` dst.) tetap sama supaya identitas pengguna tidak hilang.
 - [x] **Satu helper pembuat room** di core (slug unik + token admin), dipakai jadwal, voting, dan daftar.
 - [x] **Samakan urutan entry di kedua store.** `putEntry` di store memori sekarang mempertahankan posisi entry saat diperbarui, seperti Supabase. Ini penting untuk antrean Ikutan.
-- [ ] **Konsep "anggota"** (entry `member`): nama yang ditambah admin atau orangnya sendiri. Dipakai ketiga app, dan bisa dihapus tanpa menulis ulang `config`.
+- [x] **Konsep anggota**: Acakin dan Patungan memakai entry `member`; Ikutan memakai `seat` karena setiap nama butuh posisi antrean. Nama bisa dihapus tanpa menulis ulang `config`.
 
 Fondasi lokal: migrasi untuk tiga tipe baru dan penggantian entry rahasia secara atomik sudah disiapkan di `supabase/migrations/20261214000000_add_new_room_types.sql`, tetapi belum diterapkan ke database live. Rancangan Acakin disetujui dan berada di `docs/design/acakin.html`; app lokalnya ada di `apps/acakin/`.
 
@@ -340,6 +341,16 @@ MVP Acakin sudah dibuat dan diuji dengan store memori, tetapi belum diuji terhad
 
 ### 10.3 Patungan
 
+MVP lokal ada di `apps/patungan/`, dengan referensi tiga layar di `docs/design/patungan.html`. Kartu landing sudah ditambahkan dengan status "Segera hadir" sampai URL produksi diisi. Belum diuji terhadap Supabase atau dipasang di Vercel.
+
+- [x] Bagi rata dengan pembulatan rupiah yang jumlahnya tetap persis.
+- [x] Split bill: pesanan dapat dipilih bersama, pajak/servis/diskon dibagi proporsional.
+- [x] Urunan: target, nominal bebas atau tetap, dan progres pembayaran diterima.
+- [x] Info rekening opsional, tanda transfer peserta, konfirmasi admin, dan pengingat WA.
+- [x] Logika inti dan unit test di `packages/core`.
+- [ ] Uji terhadap Supabase dan pasang di Vercel setelah migrasi diterapkan.
+- [ ] Kunci tagihan secara atomik terhadap pendaftaran serentak sebelum dibuka untuk publik.
+
 Semua mode MVP punya **satu penerima uang** (admin), sehingga layar hasilnya sama: daftar orang × nominal × status bayar.
 
 | Mode | Contoh | Cara hitung |
@@ -351,9 +362,9 @@ Semua mode MVP punya **satu penerima uang** (admin), sehingga layar hasilnya sam
 | **Kas rutin** (ide) | Kas kelas, iuran kos | Tagihan per bulan; butuh room lebih lama dari 90 hari |
 
 **Fitur MVP lain**
-- [ ] Info rekening / e-wallet penerima + tombol salin (opsional).
-- [ ] Peserta menandai "Sudah transfer" → admin menandai "Sudah diterima".
-- [ ] Tombol "Colek via WA" berisi daftar yang belum bayar.
+- [x] Info rekening / e-wallet penerima + tombol salin (opsional).
+- [x] Peserta menandai "Sudah transfer" → admin menandai "Sudah diterima".
+- [x] Tombol "Colek via WA" berisi daftar yang belum bayar.
 
 **Aturan**
 - Uang disimpan sebagai rupiah bulat. Sisa pembagian disebar Rp1-an supaya jumlahnya **selalu persis sama** dengan total.
@@ -367,6 +378,8 @@ Semua mode MVP punya **satu penerima uang** (admin), sehingga layar hasilnya sam
 
 ### 10.4 Ikutan
 
+MVP lokal ada di `apps/ikutan/`, dengan referensi tiga layar di `docs/design/ikutan.html`. Kartu landing sudah ditambahkan dengan status "Segera hadir" sampai URL produksi diisi. Belum diuji terhadap Supabase atau dipasang di Vercel.
+
 Dipilih 14 Des 2026 dari beberapa ide berikut; sisanya disimpan sebagai cadangan.
 
 | Ide | Isi | Penilaian |
@@ -377,11 +390,12 @@ Dipilih 14 Des 2026 dari beberapa ide berikut; sisanya disimpan sebagai cadangan
 | **Tebak Siapa** | Kuis "seberapa kenal kamu sama aku?" | Seru dan viral, tapi sekali pakai dan melenceng dari "urusan bareng". |
 
 **MVP Ikutan**
-- [ ] Buat daftar: judul, kuota, dan opsional tanggal, jam, tempat, biaya per orang.
-- [ ] Satu tombol "Ikut"; boleh mendaftarkan teman (+1).
-- [ ] Kuota penuh → otomatis masuk **cadangan**. Ada yang batal → cadangan teratas naik.
-- [ ] Admin bisa hapus nama, ubah kuota, tutup pendaftaran.
-- [ ] "Salin sebagai teks": daftar bernomor siap tempel ke WA.
+- [x] Buat daftar: judul, kuota, dan opsional tanggal, jam, tempat, biaya per orang.
+- [x] Satu tombol "Ikut"; boleh mendaftarkan teman (+1).
+- [x] Kuota penuh → otomatis masuk **cadangan**. Ada yang batal → cadangan teratas naik.
+- [x] Admin bisa hapus nama, ubah kuota, tutup pendaftaran.
+- [x] "Salin sebagai teks": daftar bernomor siap tempel ke WA.
+- [ ] Uji terhadap Supabase dan pasang di Vercel setelah migrasi diterapkan.
 
 **Aturan**: status inti/cadangan **dihitung dari urutan daftar**, tidak disimpan. Jadi dua orang yang daftar bersamaan tidak bisa membuat kuota jebol.
 

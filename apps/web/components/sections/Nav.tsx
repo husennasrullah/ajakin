@@ -9,14 +9,14 @@ const links = [
 
 export function Nav() {
   return (
-    <header className="relative z-20 mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-6 py-4 xl:px-10">
+    <header className="relative z-20 mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-5 py-3">
       <a href="#top" className="flex items-center gap-2.5" aria-label={`${BRAND_NAME}, ke atas`}>
         <BrandMark />
-        <BrandName className="text-[22px] tracking-[-0.6px] sm:text-[26px]" />
+        <BrandName className="text-[20px] tracking-[-0.6px] sm:text-[24px]" />
       </a>
       <nav aria-label="Menu utama" className="flex items-center gap-1 max-md:hidden">
         {links.map((l) => (
-          <a key={l.href} href={l.href} className="rounded-xl px-4 py-2.5 text-base font-semibold hover:text-primary">
+          <a key={l.href} href={l.href} className="rounded-xl px-4 py-2.5 text-sm font-semibold hover:text-primary">
             {l.label}
           </a>
         ))}

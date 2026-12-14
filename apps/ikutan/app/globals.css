@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+@source "../../../packages/ui/src";
+@theme {
+  --color-blue-tint: #eaf4ff;
+  --color-blue-deep: #d2e6ff;
+  --color-ikutan-blue: #1d5fd1;
+  --color-orange: #ffa24c;
+  --color-ground: #eaf4ff;
+  --color-ground-deep: #d2e6ff;
+  --color-primary: #1d5fd1;
+  --color-on-primary: #ffffff;
+  --color-accent: #ffa24c;
+  --color-focus: #1b1736;
+}

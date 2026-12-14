@@ -4,4 +4,6 @@ export * from "./schedule";
 export * from "./poll";
 export * from "./list";
 export * from "./draw";
+export * from "./bill";
+export * from "./signup";
 export * from "./slots";

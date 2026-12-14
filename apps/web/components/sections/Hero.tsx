@@ -123,13 +123,13 @@ export function Hero() {
         <div className="absolute bottom-0 -left-40 size-[420px] rounded-full bg-cream blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-5 px-6 pt-10 pb-4 lg:flex-nowrap lg:gap-x-2 lg:pb-6 xl:px-10">
-        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5 lg:gap-6">
-          <span className="flex items-center gap-2 self-start rounded-full bg-lemon-tint px-4 py-2 text-sm font-semibold">
+      <div className="relative mx-auto flex max-w-[1120px] flex-wrap items-center gap-x-5 gap-y-4 px-5 pt-8 pb-4 lg:flex-nowrap lg:gap-x-2 lg:pb-5">
+        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-4 lg:gap-5">
+          <span className="flex items-center gap-2 self-start rounded-full bg-lemon-tint px-4 py-2 text-xs font-semibold">
             <BoltIcon size={16} />
             Langsung pakai di browser
           </span>
-          <h1 className="font-display text-[clamp(36px,5.2vw,64px)] min-[360px]:text-[clamp(44px,5.2vw,64px)] leading-[1] font-extrabold tracking-[-0.045em]">
+          <h1 className="font-display text-[clamp(32px,4.3vw,52px)] min-[360px]:text-[clamp(36px,4.3vw,52px)] leading-[1] font-extrabold tracking-[-0.045em]">
             <span className="whitespace-nowrap">Urusan bareng,</span>
             <br />
             <span className="relative text-primary">
@@ -137,16 +137,16 @@ export function Hero() {
               <Swoosh className="absolute -bottom-[0.16em] left-[0.05em] w-[2.9em]" />
             </span>
           </h1>
-          <p className="max-w-[520px] text-base leading-[1.55] text-muted">
-            Atur jadwal, voting, titipan, atau acakan. Bagikan link ke grup WhatsApp, lalu teman-teman bisa ikut di
-            halaman yang sama.
+          <p className="max-w-[440px] text-sm leading-[1.55] text-muted">
+            Dari atur jadwal sampai urusan patungan, semua bisa lewat satu link. Bagikan ke grup WhatsApp supaya
+            teman-teman bisa ikut mengisi.
           </p>
           <div className="flex flex-wrap gap-3 sm:gap-3.5">
-            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-[54px] w-full px-6 text-base sm:w-auto sm:px-7">
+            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-12 w-full px-6 text-sm sm:w-auto sm:px-7">
               Buat jadwal kumpul
               <ArrowRight size={20} strokeWidth={2.6} />
             </a>
-            <a href="#cara" className="soft-btn-outline h-[54px] w-full px-6 text-base sm:w-auto">
+            <a href="#cara" className="soft-btn-outline h-12 w-full px-6 text-sm sm:w-auto">
               <PlayIcon size={22} strokeWidth={2.2} />
               Lihat cara kerja
             </a>
@@ -163,7 +163,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="min-w-0 flex-[1_1_440px] lg:-my-8 lg:max-w-[600px]">
+        <div className="mx-auto w-[90%] min-w-0 flex-[1_1_420px] lg:-my-7 lg:w-full lg:max-w-[500px]">
           <Collage />
         </div>
       </div>

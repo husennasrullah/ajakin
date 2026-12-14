@@ -2,7 +2,7 @@
 
 Umbrella landing page that introduces and links to every product.
 
-- **Status:** redesigned to `docs/design/barengin.png` (verified at 320, 390, 1024 and 1440px). Live at https://barengin.web.id.
+- **Status:** redesigned to `docs/design/barengin.png` with a compact scale for desktop and phones (verified at 320, 390 and 1200px). Live at https://barengin.web.id.
 - **Run:** `pnpm dev:web` → http://localhost:3003. Static page: no database, no secrets, no `.env.local` needed.
 - **Design:** `docs/design/barengin.png` (desktop). The phone layout stacks the hero and scales the collage as one picture. Softer than the apps' "Playful pop": see `AGENTS.md` → Landing page exception. (`landing/landing.dc.html` is the old, replaced design.)
 - **URL:** root domain `barengin.web.id`.
@@ -12,13 +12,13 @@ Umbrella landing page that introduces and links to every product.
 
 ## Product links and status
 
-`lib/products.ts` holds each product's copy and URL. The URL comes from `NEXT_PUBLIC_KAPAN_URL`, `NEXT_PUBLIC_SEPAKAT_URL`, `NEXT_PUBLIC_TITIP_URL` (inlined at build time):
+`lib/products.ts` holds each product's copy and URL. The URL comes from `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP,ACAKIN,PATUNGAN,IKUTAN}_URL` (inlined at build time):
 
 - URL set → header badge "Siap dipakai" and a "Buka <app>" button in that app's color.
 - URL not set → badge "Segera hadir" and a grey "Segera hadir" block instead of the button (a "Kabari saya" capture was removed on purpose; add it back only with a real email/WA collection flow).
 - In development an unset URL falls back to the local dev port, so every product looks live locally. In production nothing is live until the env vars are set on the Vercel project.
 - The nav button ("Pilih aplikasi") scrolls to the products section. The hero's main button and the final CTA lead with Kapan Nih? (`MAIN_PRODUCT`); without its URL they scroll to the products section.
-- Product cards use each app's own primary color (violet, coral, forest green) so the three read as separate apps.
+- Product cards use each app's own primary color. The current six cards form three columns on desktop and one on phones; an odd last card is centered at medium widths.
 
 ## Structure
 

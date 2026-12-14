@@ -90,7 +90,8 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): RoomSt
         .from("entries")
         .select("participant_id, kind, key, payload")
         .eq("room_id", roomId)
-        .order("updated_at");
+        .order("updated_at")
+        .order("key");
       if (error) throw new Error(error.message);
       return data.map(
         (e): PublicEntry => ({ participantId: e.participant_id, kind: e.kind, key: e.key, payload: e.payload }),

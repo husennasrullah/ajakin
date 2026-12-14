@@ -1,0 +1,19 @@
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { siteUrl } from "@/lib/site";
+import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "800"], variable: "--font-bricolage" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
+  title: { default: "Patungan — urusan bayar bareng jadi jelas", template: "%s · Patungan" },
+  description: "Bagi rata, split bill, atau urunan lewat satu link. Setiap orang tahu nominal dan status bayarnya.",
+  applicationName: "Patungan",
+};
+export const viewport: Viewport = { themeColor: "#fff8dc", width: "device-width", initialScale: 1 };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="id" className={`${bricolage.variable} ${inter.variable}`}><body className="min-h-dvh overflow-x-clip font-sans antialiased"><div className="relative mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-5 pb-6">{children}</div></body></html>;
+}
