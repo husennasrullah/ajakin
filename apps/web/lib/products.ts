@@ -16,15 +16,25 @@ export interface Product {
 
 const dev = process.env.NODE_ENV !== "production";
 
+/** Ensure URLs have protocol (https:// or http://) so browser doesn't treat them as relative paths. */
+function normalizeUrl(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (trimmed.startsWith("localhost")) return `http://${trimmed}`;
+  return `https://${trimmed}`;
+}
+
 // Each NEXT_PUBLIC_* var is read literally so Next.js can inline it at build time.
 // In development an unset URL falls back to the local dev port.
 const urls: Record<ProductKey, string | null> = {
-  kapan: process.env.NEXT_PUBLIC_KAPAN_URL || (dev ? "http://localhost:3000" : "https://kapan-nih.barengin.web.id"),
-  sepakat: process.env.NEXT_PUBLIC_SEPAKAT_URL || (dev ? "http://localhost:3001" : "https://sepakat.barengin.web.id"),
-  titip: process.env.NEXT_PUBLIC_TITIP_URL || (dev ? "http://localhost:3002" : "https://titip.barengin.web.id"),
-  acakin: process.env.NEXT_PUBLIC_ACAKIN_URL || (dev ? "http://localhost:3004" : "https://acakin.barengin.web.id"),
-  patungan: process.env.NEXT_PUBLIC_PATUNGAN_URL || (dev ? "http://localhost:3005" : "https://patungan.barengin.web.id"),
-  ikutan: process.env.NEXT_PUBLIC_IKUTAN_URL || (dev ? "http://localhost:3006" : "https://ikutan.barengin.web.id"),
+  kapan: normalizeUrl(process.env.NEXT_PUBLIC_KAPAN_URL || (dev ? "http://localhost:3000" : "https://kapan-nih.barengin.web.id")),
+  sepakat: normalizeUrl(process.env.NEXT_PUBLIC_SEPAKAT_URL || (dev ? "http://localhost:3001" : "https://sepakat.barengin.web.id")),
+  titip: normalizeUrl(process.env.NEXT_PUBLIC_TITIP_URL || (dev ? "http://localhost:3002" : "https://titip.barengin.web.id")),
+  acakin: normalizeUrl(process.env.NEXT_PUBLIC_ACAKIN_URL || (dev ? "http://localhost:3004" : "https://acakin.barengin.web.id")),
+  patungan: normalizeUrl(process.env.NEXT_PUBLIC_PATUNGAN_URL || (dev ? "http://localhost:3005" : "https://patungan.barengin.web.id")),
+  ikutan: normalizeUrl(process.env.NEXT_PUBLIC_IKUTAN_URL || (dev ? "http://localhost:3006" : "https://ikutan.barengin.web.id")),
 };
 
 export const PRODUCTS: Product[] = [
