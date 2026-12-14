@@ -1,7 +1,7 @@
 # Design references
 
-Final, approved designs for Bareng / Barengin. Copied from the private Claude design canvas
-(https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC; only the owner's Claude account can open it) on 2026-12-11.
+Final, approved designs for Bareng / Barengin. The original files were copied from the private Claude design canvas
+(https://claude.ai/artifact/Wz4aCxDHxrjsFLEC1MTahC; only the owner's Claude account can open it) on 2026-12-11. Acakin was approved from a local HTML proposal on 2026-12-14.
 
 **These files are the visual source of truth.** When building or restyling a screen, match them. If the canvas changes, re-copy the changed files here so every agent sees the same thing.
 
@@ -19,6 +19,7 @@ Rejected alternatives (B "Kalem & bersih", C "Malam neon") are intentionally not
 | `landing/landing.dc.html` | Old landing page design, replaced by `barengin.png`; kept for reference | `Landing.dc.html` |
 | `themes/sepakat-voting.dc.html` | Sepakat theme sample: voting screen | `SepakatVote.dc.html` |
 | `themes/titip-daftar.dc.html` | Titip theme sample: shared list screen | `TitipList.dc.html` |
+| `acakin.html` | Acakin create, join, and result screens | User-approved local proposal |
 
 The built app (`apps/kapan`) has moved past the mockups in a few places (time slots, share sheet, tabs, admin controls); for those, the code is the reference and must follow the same style.
 
@@ -35,6 +36,7 @@ Same design language everywhere (ink borders, hard offset shadows, Bricolage Gro
 | Kapan Nih? | cheerful, organised | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | lively, energetic | peach `#FFF1EB` | coral `#FF6B4A` (**ink**, white fails contrast) | sky `#7CC6FF` |
 | Titip | fresh, practical | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
+| Acakin | fair, playful | pink tint `#FFEEF6` | magenta `#C2186B` (white) | lime `#B8F04A` |
 | Landing (Barengin) | all three, softer | near-white with lilac/cream washes (`barengin.png`) | violet + a light tint of each product's color on its card | lemon |
 
 Shared everywhere: ink `#1B1736`, white cards, `muted #4A4566`, `faint #6B6585`, and Kapan Nih?'s answer colors (Bisa mint `#7FE0C2`, Mungkin lemon, Nggak coral `#FF7A59`).

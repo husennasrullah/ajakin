@@ -153,7 +153,7 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 4. **"Vote tempat sekalian?"**: setelah tanggal fix, tombol yang membuat room Sepakat terhubung (awal dari Fase 2).
 5. **Tanda "kamu sudah isi" + pengingat ringan**: tandai di halaman kalau device ini sudah menjawab; tombol share WA khusus untuk mengingatkan yang belum isi. Pengingat otomatis (email/WA) menyusul.
 
-6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/barengin.png`. Nama payung "Barengin" (satu konstanta di `packages/ui/src/brand.ts`), domain `barengin.web.id`. Struktur: `barengin.web.id` untuk landing, lalu `kapan-nih.`, `sepakat.`, `titip.` sebagai subdomain. Badge status dan tombol pada kartu produk mengikuti env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`; jika belum terisi, kartu menampilkan "Segera hadir". Tombol "Kabari saya" sudah dihapus. Sudah live di `barengin.web.id`. Desain ulang (11 Des 2026) mengikuti `docs/design/barengin.png`: gaya lebih lembut khusus landing, dengan ilustrasi hero.
+6. **Landing page payung (`apps/web`)**: ✅ sudah dibangun (statis, `pnpm dev:web`, port 3003), sesuai desain di `docs/design/barengin.png`. Nama payung "Barengin" (satu konstanta di `packages/ui/src/brand.ts`), domain `barengin.web.id`. Struktur: `barengin.web.id` untuk landing, lalu `kapan-nih.`, `sepakat.`, `titip.`, dan nantinya `acakin.` sebagai subdomain. Badge status dan tombol pada kartu produk mengikuti env `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP,ACAKIN}_URL`; jika belum terisi di produksi, kartu menampilkan "Segera hadir". Tombol "Kabari saya" sudah dihapus. Sudah live di `barengin.web.id`. Desain ulang (11 Des 2026) mengikuti `docs/design/barengin.png`: gaya lebih lembut khusus landing, dengan ilustrasi hero. Kartu Acakin ditambahkan pada 14 Des 2026.
 
    - ✅ Perapihan UI (14 Des 2026): hero HP lebih ringkas dan navigasi keyboard lebih jelas; kartu produk detail dengan header berwarna, badge, dan tombol dipertahankan.
    - ✅ Copy landing (14 Des 2026): kalimat lebih ringkas dan spesifik, klaim FAQ disesuaikan dengan perilaku aplikasi, footer menjelaskan kegunaan produk, dan skala desktop diperkecil.
@@ -282,16 +282,18 @@ Keenam app jadi satu alur: Kapan Nih? (tanggal) → Sepakat (tempat) → Ikutan 
 
 - [ ] **Migrasi baru** (satu file untuk ketiga app, dijalankan di Supabase SQL Editor): izinkan tipe `draw`, `bill`, `signup` di `rooms.type`. Tidak perlu tabel baru.
 - [ ] **Perbaiki API room lintas app** (wajib sebelum tukar kado live): lihat rinciannya di 10.1a.
-- [ ] **Keluarkan salinan `lib/{api,local,site}.ts`** ke satu package bersama sebelum salinannya jadi enam. Kunci localStorage lama (`titip:me:…` dst.) harus tetap sama supaya identitas pengguna tidak hilang.
-- [ ] **Satu helper pembuat room** di core (slug unik + token admin), sekarang kodenya berulang di jadwal, voting, dan daftar.
-- [ ] **Samakan urutan entry di kedua store.** Saat entry diubah lewat `putEntry`, store memori memindahkannya ke akhir, sedangkan Supabase mempertahankan posisinya. Ini penting untuk antrean Ikutan.
+- [x] **Keluarkan salinan `lib/{api,local,site}.ts`** ke `packages/app-kit`. Kunci localStorage lama (`titip:me:…` dst.) tetap sama supaya identitas pengguna tidak hilang.
+- [x] **Satu helper pembuat room** di core (slug unik + token admin), dipakai jadwal, voting, dan daftar.
+- [x] **Samakan urutan entry di kedua store.** `putEntry` di store memori sekarang mempertahankan posisi entry saat diperbarui, seperti Supabase. Ini penting untuk antrean Ikutan.
 - [ ] **Konsep "anggota"** (entry `member`): nama yang ditambah admin atau orangnya sendiri. Dipakai ketiga app, dan bisa dihapus tanpa menulis ulang `config`.
+
+Fondasi lokal: migrasi untuk tiga tipe baru dan penggantian entry rahasia secara atomik sudah disiapkan di `supabase/migrations/20261214000000_add_new_room_types.sql`, tetapi belum diterapkan ke database live. Rancangan Acakin disetujui dan berada di `docs/design/acakin.html`; app lokalnya ada di `apps/acakin/`.
 
 ### 10.1a Perbaikan: API room tidak memeriksa tipe
 
 **Masalah.** Semua app memakai database yang sama, tapi sebagian kode core tidak memeriksa `rooms.type`. Siapa pun yang punya slug bisa membaca room Titip lewat API Kapan Nih?. Dampaknya sekarang kecil, karena slug itu memang sudah membuka isi yang sama di app asalnya. Dampaknya jadi serius begitu ada data rahasia seperti hasil tukar kado.
 
-| Titik | Sekarang |
+| Titik | Sebelum perbaikan |
 |---|---|
 | `getRoomSnapshot` → `GET /api/rooms/[slug]` (kapan, sepakat, titip) | Mengembalikan room tipe apa pun |
 | `getRoomSnapshot` → `opengraph-image.tsx` (kapan) | Tidak memeriksa tipe sebelum membuat gambar preview |
@@ -301,12 +303,12 @@ Keenam app jadi satu alur: Kapan Nih? (tanggal) → Sepakat (tempat) → Ikutan 
 Yang sudah aman: halaman `/r/[slug]`, kirim jawaban jadwal, dan semua fungsi tulis voting dan daftar.
 
 **Perbaikan**
-- [ ] `getRoomSnapshot` dan `isRoomAdmin` menerima tipe room sebagai parameter **wajib**, supaya TypeScript menolak pemanggil yang lupa. Tipe tidak cocok = dianggap tidak ditemukan (404 / bukan admin).
-- [ ] `finalizeSchedule` menolak room selain `schedule`.
-- [ ] Sesuaikan semua pemanggil: route, halaman, dan gambar OG di ketiga app.
-- [ ] Siapkan daftar jenis entry rahasia di core (mis. `gift`) yang selalu dibuang dari snapshot, termasuk untuk admin.
-- [ ] Unit test: tiap tipe room dibaca dengan tipe yang salah → ditolak; entry rahasia tidak pernah muncul di snapshot.
-- [ ] Uji `curl`: buat room Titip, buka lewat API Kapan Nih? dan Sepakat → 404; lewat Titip tetap normal.
+- [x] `getRoomSnapshot` dan `isRoomAdmin` menerima tipe room sebagai parameter **wajib**, supaya TypeScript menolak pemanggil yang lupa. Tipe tidak cocok = dianggap tidak ditemukan (404 / bukan admin).
+- [x] `finalizeSchedule` menolak room selain `schedule`.
+- [x] Sesuaikan semua pemanggil: route, halaman, dan gambar OG di ketiga app.
+- [x] Siapkan daftar jenis entry rahasia di core (mis. `gift`) yang selalu dibuang dari snapshot, termasuk untuk admin.
+- [x] Unit test: tiap tipe room dibaca dengan tipe yang salah → ditolak; entry rahasia tidak pernah muncul di snapshot.
+- [x] Uji `curl`: buat room Titip, buka lewat API Kapan Nih? dan Sepakat → 404; lewat Titip tetap normal. Room tes dihapus setelahnya.
 - [ ] **Deploy ulang kapan, sepakat, dan titip.** Selama salah satunya masih memakai kode lama, celahnya masih terbuka. Tukar kado baru boleh live setelah ini.
 
 Tidak butuh migrasi, dan link yang sudah tersebar tetap jalan.
@@ -316,10 +318,12 @@ Tidak butuh migrasi, dan link yang sudah tersebar tetap jalan.
 Pembeda dari situs roda biasa: **hasil diacak di server dan tercatat**, jadi satu grup melihat hasil yang sama, dan kocok ulang ketahuan ("Kocokan ke-3").
 
 **MVP**
-- [ ] **Roda**: isi nama/pilihan, putar, satu hasil. Opsi "keluarkan yang sudah kena" (cocok untuk kocok arisan).
-- [ ] **Bagi kelompok**: tentukan jumlah kelompok *atau* orang per kelompok; sisa dibagi serata mungkin.
-- [ ] **Tukar kado**: peserta gabung sendiri lewat link, isi nama + wishlist; admin isi budget + tanggal, lalu kocok. Minimal 3 orang.
-- [ ] Riwayat kocokan + share hasil ke WA (roda dan kelompok saja).
+- [x] **Roda (lokal)**: isi nama/pilihan, putar, satu hasil. Opsi "keluarkan yang sudah kena" (cocok untuk kocok arisan).
+- [x] **Bagi kelompok (lokal)**: tentukan jumlah kelompok *atau* orang per kelompok; sisa dibagi serata mungkin.
+- [x] **Tukar kado (lokal)**: peserta gabung sendiri lewat link, isi nama + wishlist; admin isi budget + tanggal, lalu kocok. Minimal 3 orang.
+- [x] Riwayat kocokan + share hasil ke WA (roda dan kelompok saja).
+
+MVP Acakin sudah dibuat dan diuji dengan store memori, tetapi belum diuji terhadap Supabase karena migrasi belum diterapkan. Kartu Acakin sudah ada di landing dengan status "Segera hadir" sampai URL live dikonfigurasi. Belum ada project Vercel atau subdomain untuk Acakin.
 
 **Menyusul**
 - Urutan/giliran (piket, presentasi), pasangan yang tidak boleh saling dapat, pemisahan kapten/skill di kelompok.
@@ -407,4 +411,4 @@ Kontras teks sudah dihitung, semuanya di atas 4,5:1.
 ### 10.7 Yang perlu diputuskan
 
 - [x] App ketiga: **Ikutan**.
-- [ ] Urutan: **Acakin dulu** (rekomendasi) atau Patungan dulu?
+- [x] Urutan: **Acakin dulu**. Desain Acakin disetujui dan MVP lokal dikerjakan lebih dulu.

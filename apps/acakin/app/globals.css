@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "../../../packages/ui/src/styles/base.css";
+
+@source "../../../packages/ui/src";
+
+@theme {
+  --color-pink-tint: #ffeef6;
+  --color-pink-deep: #ffd4e6;
+  --color-magenta: #c2186b;
+  --color-lime: #b8f04a;
+
+  --color-ground: #ffeef6;
+  --color-ground-deep: #ffd4e6;
+  --color-primary: #c2186b;
+  --color-on-primary: #ffffff;
+  --color-accent: #b8f04a;
+  --color-focus: #1b1736;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel-spin { animation-duration: 0.01ms !important; }
+}
+
+@keyframes wheel-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(1440deg); }
+}
+
+.wheel-spin { animation: wheel-turn 3s cubic-bezier(.13,.7,.17,1) both; }

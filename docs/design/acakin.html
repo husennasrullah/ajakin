@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acakin — rancangan layar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ground:#FFEEF6; --pink:#C2186B; --lime:#B8F04A; --ink:#1B1736; --muted:#4A4566; --white:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#e8e5e9; color:var(--ink); font:14px/1.45 Inter,system-ui,sans-serif; }
+    .gallery { display:flex; flex-wrap:wrap; gap:30px; justify-content:center; padding:28px; }
+    .screen { width:390px; max-width:100%; min-height:844px; display:flex; flex-direction:column; padding:25px 20px 22px; background:var(--ground); overflow:hidden; }
+    .top { display:flex; align-items:center; justify-content:space-between; margin-bottom:25px; }
+    .logo { display:flex; align-items:center; gap:9px; font:800 22px/1 'Bricolage Grotesque',system-ui; }
+    .logo-mark { display:grid; place-items:center; width:36px; height:36px; border:2.5px solid var(--ink); border-radius:12px; background:var(--pink); color:var(--white); box-shadow:3px 3px 0 var(--ink); font-size:22px; }
+    .link { color:var(--ink); font-size:13px; font-weight:700; text-decoration:none; }
+    h1,h2,h3,p { margin:0; }
+    h1,h2,h3 { font-family:'Bricolage Grotesque',system-ui; font-weight:800; letter-spacing:-.05em; }
+    h1 { font-size:37px; line-height:1.03; }
+    h2 { font-size:24px; line-height:1.06; }
+    h3 { font-size:20px; line-height:1.1; }
+    .intro { margin:9px 0 20px; color:var(--muted); }
+    .label { display:block; margin:0 0 9px; color:var(--muted); font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .modes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-bottom:22px; }
+    .mode { min-height:104px; display:flex; flex-direction:column; justify-content:space-between; padding:12px 10px; border:2.5px solid var(--ink); border-radius:18px; background:var(--white); color:var(--ink); box-shadow:3px 3px 0 var(--ink); font:800 13px/1.15 Inter,system-ui; text-align:left; }
+    .mode span { font-size:28px; line-height:1; }
+    .mode.active { background:var(--pink); color:var(--white); }
+    .field { margin-bottom:15px; }
+    input,textarea { display:block; width:100%; padding:13px 14px; border:2.5px solid var(--ink); border-radius:13px; outline:none; background:var(--white); color:var(--ink); font:600 14px/1.4 Inter,system-ui; box-shadow:3px 3px 0 var(--ink); }
+    textarea { min-height:108px; resize:vertical; }
+    input:focus,textarea:focus,button:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+    .hint { display:block; margin:9px 0 0; color:var(--muted); font-size:12px; }
+    .spacer { flex:1; min-height:12px; }
+    .button { width:100%; min-height:56px; padding:13px 18px; border:2.5px solid var(--ink); border-radius:17px; background:var(--pink); color:var(--white); box-shadow:4px 4px 0 var(--ink); font:800 15px/1.2 Inter,system-ui; cursor:pointer; }
+    .button.secondary { background:var(--lime); color:var(--ink); }
+    .button:active { transform:translate(4px,4px); box-shadow:none; }
+    .card { border:2.5px solid var(--ink); border-radius:23px; background:var(--white); box-shadow:4px 4px 0 var(--ink); }
+    .event { padding:20px; margin-bottom:22px; background:var(--pink); color:var(--white); }
+    .event h1 { font-size:32px; }
+    .event p { margin-top:8px; color:var(--white); font-size:13px; }
+    .event .sticker { display:inline-block; margin-bottom:12px; padding:5px 10px; border-radius:99px; background:var(--lime); color:var(--ink); font-size:11px; font-weight:800; transform:rotate(-2deg); }
+    .fact { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid #ddd6e2; }
+    .fact:last-child { border:0; }
+    .fact b { text-align:right; }
+    .details { padding:4px 18px; margin-bottom:22px; }
+    .privacy { display:flex; gap:9px; align-items:flex-start; margin:3px 0 15px; color:var(--muted); font-size:12px; }
+    .privacy strong { color:var(--ink); }
+    .wheel { width:224px; height:224px; display:block; margin:13px auto 18px; filter:drop-shadow(4px 4px 0 var(--ink)); }
+    .result { padding:20px; margin-bottom:17px; background:var(--pink); color:var(--white); text-align:center; }
+    .result small { display:inline-block; margin-bottom:9px; padding:5px 10px; border-radius:99px; background:var(--lime); color:var(--ink); font-size:11px; font-weight:800; }
+    .result h1 { font-size:48px; }
+    .history { padding:17px; }
+    .history h3 { margin-bottom:12px; }
+    .history ol { margin:0; padding-left:20px; }
+    .history li { padding:6px 0; color:var(--muted); }
+    .history li strong { float:right; color:var(--ink); }
+    @media(max-width:430px) { .gallery { display:block; padding:0; } .screen { margin:0 auto 20px; } }
+  </style>
+</head>
+<body>
+  <main class="gallery">
+    <section class="screen" aria-label="Layar buat roda">
+      <header class="top"><div class="logo"><span class="logo-mark" aria-hidden="true">✳</span> Acakin</div><a class="link" href="#">Barengin</a></header>
+      <h1>Biar acakannya adil.</h1>
+      <p class="intro">Bikin roda, bagi tim, atau tukar kado. Satu link buat semua.</p>
+      <span class="label">Mau ngacak apa?</span>
+      <div class="modes" role="group" aria-label="Jenis acakan">
+        <button class="mode active" aria-pressed="true"><span aria-hidden="true">◉</span>Roda</button>
+        <button class="mode" aria-pressed="false"><span aria-hidden="true">▦</span>Bagi kelompok</button>
+        <button class="mode" aria-pressed="false"><span aria-hidden="true">✳</span>Tukar kado</button>
+      </div>
+      <div class="field"><label class="label" for="title">Judul acakan</label><input id="title" value="Siapa yang presentasi duluan?"></div>
+      <div class="field"><label class="label" for="names">Nama atau pilihan</label><textarea id="names">Sari&#10;Raka&#10;Dimas&#10;Nina</textarea><small class="hint">Satu nama per baris. Teman bisa ikut menambah nanti.</small></div>
+      <div class="spacer"></div><button class="button">Buat roda &amp; bagikan link</button>
+    </section>
+
+    <section class="screen" aria-label="Layar ikut tukar kado">
+      <header class="top"><div class="logo"><span class="logo-mark" aria-hidden="true">✳</span> Acakin</div><a class="link" href="#">Bagikan</a></header>
+      <article class="card event"><span class="sticker">TUKAR KADO</span><h1>Kado akhir tahun</h1><p>Sudah 4 orang ikut. Kamu juga, yuk!</p></article>
+      <div class="card details"><div class="fact"><span>Budget</span><b>Rp50.000</b></div><div class="fact"><span>Hari tukar kado</span><b>Sabtu, 26 Des</b></div></div>
+      <h2>Ikut tukar kado</h2><p class="intro">Isi nama dan ide hadiahmu. Wishlist boleh dikosongkan.</p>
+      <div class="field"><label class="label" for="name">Nama kamu</label><input id="name" placeholder="Contoh: Sari"></div>
+      <div class="field"><label class="label" for="wishlist">Wishlist (opsional)</label><textarea id="wishlist" placeholder="Contoh: Buku, tanaman kecil, atau kejutan!"></textarea></div>
+      <p class="privacy"><strong>Rahasia:</strong> setelah dikocok, hanya kamu yang bisa melihat siapa penerima kadomu. Simpan link pribadimu.</p>
+      <div class="spacer"></div><button class="button">Ikut tukar kado</button>
+    </section>
+
+    <section class="screen" aria-label="Layar hasil roda">
+      <header class="top"><div class="logo"><span class="logo-mark" aria-hidden="true">✳</span> Acakin</div><a class="link" href="#">Bagikan</a></header>
+      <h2>Siapa yang presentasi duluan?</h2><p class="intro">Semua melihat hasil yang sama, setiap kocokan tercatat.</p>
+      <svg class="wheel" viewBox="0 0 224 224" role="img" aria-label="Roda pilihan Sari, Raka, Dimas, dan Nina">
+        <circle cx="112" cy="112" r="109" fill="white" stroke="#1B1736" stroke-width="5"/>
+        <path d="M112 112V3A109 109 0 0 1 221 112Z" fill="#B8F04A" stroke="#1B1736" stroke-width="2"/>
+        <path d="M112 112H221A109 109 0 0 1 112 221Z" fill="#F9B6D3" stroke="#1B1736" stroke-width="2"/>
+        <path d="M112 112V221A109 109 0 0 1 3 112Z" fill="#fff" stroke="#1B1736" stroke-width="2"/>
+        <path d="M112 112H3A109 109 0 0 1 112 3Z" fill="#E568A0" stroke="#1B1736" stroke-width="2"/>
+        <circle cx="112" cy="112" r="18" fill="#1B1736"/><circle cx="112" cy="112" r="8" fill="#fff"/>
+        <path d="M112 26L100 2H124Z" fill="#1B1736"/>
+      </svg>
+      <article class="card result"><small>KOCOKAN KE-3</small><h1>Sari!</h1><p>Giliran presentasi pertama jatuh ke Sari.</p></article>
+      <article class="card history"><h3>Riwayat kocokan</h3><ol reversed><li>Kocokan ke-3 <strong>Sari</strong></li><li>Kocokan ke-2 <strong>Nina</strong></li><li>Kocokan ke-1 <strong>Raka</strong></li></ol></article>
+      <div class="spacer"></div><button class="button secondary">Kocok lagi</button>
+    </section>
+  </main>
+</body>
+</html>

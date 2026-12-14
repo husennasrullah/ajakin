@@ -13,9 +13,10 @@ A monorepo of small, no-login "create → share a link → everyone fills it in"
 | `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan-nih.barengin.web.id` |
 | `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.barengin.web.id` |
 | `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.barengin.web.id` |
-| `apps/web`: **landing page** linking to all three | built (static) | none | `barengin.web.id` |
+| `apps/acakin`: **Acakin** (wheel, groups, secret gift exchange) | MVP built locally; migration/deployment pending | `draw` | planned `acakin.barengin.web.id` |
+| `apps/web`: **landing page** for the three live apps and Acakin | built (static) | none | `barengin.web.id` |
 
-All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Each app is its own Vercel project (same repo, different Root Directory) on its own subdomain of `barengin.web.id` (all four are live). Web only (mobile-first PWA), no native app.
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. The three existing apps and landing are live as separate Vercel projects; Acakin is local only. Web only, no native app.
 
 ### Current state (handoff)
 
@@ -24,7 +25,8 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Supabase project is connected via `.env.local` in each app folder. The initial migration covers all room types (`schedule`, `poll`, `list`).
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
-- Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars.
+- Acakin (`apps/acakin`): local MVP for wheel, balanced groups, and secret gift exchange. `supabase/migrations/20261214000000_add_new_room_types.sql` must be applied before using Supabase; it also adds atomic room entry replacement for gift assignments. Acakin is not deployed.
+- Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars. Acakin's card shows "Segera hadir" until `NEXT_PUBLIC_ACAKIN_URL` is set at build time after deployment; in development it links to port 3004.
 - **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page (`barengin.png`), and theme samples for Sepakat and Titip. Style "Playful pop" is final for the apps; the landing page has its own softer style (see §5).
 - Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
 
@@ -99,11 +101,14 @@ pnpm install
 pnpm dev:kapan          # http://localhost:3000
 pnpm dev:sepakat        # http://localhost:3001
 pnpm dev:titip          # http://localhost:3002
+pnpm dev:acakin         # http://localhost:3004 (memory store until migration is applied)
 pnpm dev:web            # http://localhost:3003
 pnpm test               # vitest (packages/core)
 pnpm typecheck          # tsc in every package
 pnpm build
 ```
+
+The landing page reads `NEXT_PUBLIC_ACAKIN_URL` at build time. Leave it unset in production until Acakin is deployed; the card then shows "Segera hadir". The other product URLs work the same way (see `apps/web/.env.example`).
 
 `apps/kapan/.env.local` (copy from `.env.example`):
 
@@ -125,9 +130,11 @@ Any new app folder starts with a README holding the agreed plan (data shape, the
 ```
 apps/web/                  Static landing page for the umbrella brand (app/, components/sections/, lib/products.ts). No core, no database.
 apps/titip/                Shared list app, same layout as sepakat (app/, api/rooms/..., components/Logo, lib/)
+apps/acakin/               Wheel, groups, and gift exchange app (app/, api/rooms/..., components/, lib/)
 apps/sepakat/              Poll app, same layout as kapan (app/, api/rooms/..., components/Logo, lib/)
 packages/ui/               Shared UI: styles/base.css (.pop-* + shared tokens), icons, Avatar,
                            ShareSheet, ProductLogo, Switch, brand.ts (BRAND_NAME). Role tokens only, client-safe.
+packages/app-kit/          Shared app plumbing: server API helpers, localStorage identity, site URL.
 apps/kapan/                Next.js 16 (App Router), React 19, Tailwind CSS 4
   app/page.tsx             Create event (CreateEventForm.tsx)
   app/r/[slug]/            Room page: answer + results + admin (RoomClient.tsx), OG image
@@ -143,10 +150,13 @@ docs/design/               Approved design files (visual source of truth) + READ
 ```
 
 - **Never import `@bareng/core/server` from a client component** (`"use client"` files, or anything they import). It contains the service-role client. Client code imports `@bareng/core` only.
-- **All writes go through `packages/core/src/server/rooms.ts`.** Route handlers only: rate limit → parse JSON (`readJson`) → call a `rooms.ts` function → map errors (`errorResponse`). Validation and rules go in `rooms.ts` and are tested in `rooms.test.ts`.
+- **Use `@bareng/app-kit/local` for browser identity, `@bareng/app-kit/site` for URLs, and `@bareng/app-kit/server` for route helpers.** Keep each app's existing localStorage namespace when migrating it.
+- **All writes go through `packages/core/src/server/` business modules** (`rooms.ts`, `polls.ts`, `lists.ts`, `draws.ts`). Route handlers only: rate limit → parse JSON (`readJson`) → call core → map errors (`errorResponse`). Validation and rules live in core and are tested there.
+- **Every room snapshot and admin check must pass its expected room type.** A room from another app is treated as missing. Private entry kinds (currently `gift`) are filtered from all snapshots, even for admins; expose them only through a dedicated token-checked endpoint.
 - **Expected failures throw `RoomError(code, message)`** with an Indonesian message safe to show users. Unexpected errors are logged server-side and shown as a generic message.
 - **No accounts.** Identity = random token in localStorage (`lib/local.ts`). The DB stores only SHA-256 hashes (`tokens.ts`). Admin rights = holding the admin token from the admin link. Never send hashes or other people's tokens to the client (`getRoomSnapshot` strips them).
 - **Both storage adapters must behave identically.** Changing `RoomStore` means updating `memory-store.ts` and `supabase-store.ts`, plus a migration if the schema changes.
+- **Gift assignments are private `gift` entries.** Never put targets in room config, final, or normal snapshots. The dedicated gift endpoint verifies a participant token; admins cannot read other people's targets. `replaceRoomEntries` swaps all assignments in one operation.
 - **One database for all apps.** A new app = a new `rooms.type` + its own `entries.kind` + its own `config` shape. Don't add per-app tables unless the shared shape truly can't hold it.
 - **Migrations are append-only.** New timestamped file in `supabase/migrations/`; never edit an applied one. The user applies migrations by pasting them into the Supabase SQL Editor; tell them exactly which file to run.
 - **RLS stays on with no anon policies.** The browser never talks to Supabase directly.
@@ -169,6 +179,7 @@ Same design language in every app; **each product has its own palette**. Shared 
 | Kapan Nih? | lilac `#F1EDFF` | violet `#5B3DF5` (white) | lemon `#FFD23F` |
 | Sepakat | peach `#FFF1EB` | coral `#FF6B4A` (**ink** text: white fails contrast) | sky `#7CC6FF` |
 | Titip | mint tint `#EAFBF3` | green `#0E7C55` (white) | pink `#FF9EC7` |
+| Acakin | pink tint `#FFEEF6` | magenta `#C2186B` (white) | lime `#B8F04A` |
 | Landing | near-white `#FDFCFF` with lilac/cream washes | violet, plus a light tint of each product's color on its card | lemon |
 
 Shared in all themes: ink `#1B1736` (text, borders, shadows), white cards, `muted`, `faint`. The table below lists Kapan Nih?'s current tokens.
@@ -230,6 +241,7 @@ Answer colors are fixed: **Bisa = mint, Mungkin = lemon, Nggak bisa = coral.** D
 
 ### Motion
 - Only small, fast feedback: press (`active:translate` into shadow), `active:scale-90/95` on small toggles, 100–150ms transitions. No page transitions, bouncing, or looping animations.
+- Acakin's wheel has one user-triggered spin of about 3 seconds; reduced motion skips it.
 
 ### Accessibility (required)
 - Real `<button>`, `<a href>`, `<label htmlFor>`; never clickable `<div>`s.
@@ -264,3 +276,4 @@ Reuse the same components and tone with the app's own theme (above). Shared comp
 - Titip needs its own `apps/titip/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3002`). No migration needed: `rooms.type` already allows `list`. Only the admin (shopper) can tick items; "price per item", item notes in the UI, reusable lists, OG image and PWA manifest are not built. Titip's list rows put the owner name under the item name, a small deviation from `titip-daftar.dc.html`.
 - Sepakat needs its own `apps/sepakat/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3001`). No migration needed: `rooms.type` already allows `poll`.
 - Expired-room cleanup function exists (`purge_expired_rooms`) but isn't scheduled; see the comment in the migration for the pg_cron command.
+- Acakin still needs its migration applied, a real Supabase flow test, Vercel project/domain/env, landing card, and a trial with a real group. Draw numbering can race if two admins with the same link draw at the same instant; the UI blocks repeated taps on one device, but cross-instance draws are not serialized yet.
