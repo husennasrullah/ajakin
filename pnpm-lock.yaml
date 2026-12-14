@@ -192,8 +192,51 @@ importers:
         specifier: ^5.9.0
         version: 5.9.3
 
+  apps/acakin:
+    dependencies:
+      '@bareng/app-kit':
+        specifier: workspace:*
+        version: link:../../packages/app-kit
+      '@bareng/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@bareng/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      next:
+        specifier: 16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@tailwindcss/postcss':
+        specifier: ^4.3.5
+        version: 4.3.5
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      '@types/react':
+        specifier: ^19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: ^19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   apps/kapan:
     dependencies:
+      '@bareng/app-kit':
+        specifier: workspace:*
+        version: link:../../packages/app-kit
       '@bareng/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -231,6 +274,9 @@ importers:
 
   apps/sepakat:
     dependencies:
+      '@bareng/app-kit':
+        specifier: workspace:*
+        version: link:../../packages/app-kit
       '@bareng/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -268,6 +314,9 @@ importers:
 
   apps/titip:
     dependencies:
+      '@bareng/app-kit':
+        specifier: workspace:*
+        version: link:../../packages/app-kit
       '@bareng/core':
         specifier: workspace:*
         version: link:../../packages/core
@@ -336,6 +385,25 @@ importers:
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
+
+  packages/app-kit:
+    dependencies:
+      '@bareng/core':
+        specifier: workspace:*
+        version: link:../core
+    devDependencies:
+      '@types/node':
+        specifier: ^24.0.0
+        version: 24.19.4
+      next:
+        specifier: 16.5.1
+        version: 16.5.1(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.4)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0))
 
   packages/core:
     dependencies:

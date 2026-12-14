@@ -9,6 +9,7 @@ import {
   summarizePoll,
 } from "../poll";
 import type { PollConfig, PollFinal, PollOption } from "../types";
+import { createRoomWithAdmin } from "./create-room";
 import { LIMITS, RoomError, cleanText, requireRoom } from "./rooms";
 import type { RoomStore, StoredRoom } from "./store";
 import { generateSlug, generateToken, hashToken, tokenMatches } from "./tokens";
@@ -73,24 +74,7 @@ export async function createPollRoom(
     hideResultsUntilClosed: input.hideResultsUntilClosed === true,
   };
 
-  const adminToken = generateToken();
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      const room = await store.createRoom({
-        slug: generateSlug(),
-        type: "poll",
-        title,
-        description,
-        config: { ...config },
-        adminTokenHash: hashToken(adminToken),
-      });
-      return { slug: room.slug, adminToken };
-    } catch (err) {
-      if (err instanceof Error && err.message === "slug_taken") continue;
-      throw err;
-    }
-  }
-  throw new Error("Could not allocate a unique slug");
+  return createRoomWithAdmin(store, { type: "poll", title, description, config: { ...config } });
 }
 
 export interface SubmitVoteInput {

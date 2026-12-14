@@ -3,7 +3,7 @@
  * One room = one event / poll / list, reachable by a short public slug.
  */
 
-export type RoomType = "schedule" | "poll" | "list";
+export type RoomType = "schedule" | "poll" | "list" | "draw" | "bill" | "signup";
 export type RoomStatus = "open" | "closed";
 
 /** Kapan Nih?: a participant's answer for one candidate date. */
@@ -52,6 +52,23 @@ export interface ListConfig {
   shopper?: string;
 }
 
+export type DrawMode = "wheel" | "groups" | "gift";
+
+export interface DrawConfig {
+  mode: DrawMode;
+  groupBy?: { by: "groups" | "size"; value: number };
+  removeWinner?: boolean;
+  budget?: number;
+  date?: string;
+}
+
+export interface DrawFinal {
+  number: number;
+  winnerId?: string;
+  winnerName?: string;
+  groups?: string[][];
+}
+
 /** Room as the client may see it: no token hashes. */
 export interface PublicRoom {
   id: string;
@@ -59,9 +76,9 @@ export interface PublicRoom {
   type: RoomType;
   title: string;
   description: string | null;
-  config: ScheduleConfig | PollConfig | Record<string, unknown>;
+  config: ScheduleConfig | PollConfig | DrawConfig | Record<string, unknown>;
   status: RoomStatus;
-  final: ScheduleFinal | PollFinal | Record<string, unknown> | null;
+  final: ScheduleFinal | PollFinal | DrawFinal | Record<string, unknown> | null;
   createdAt: string;
 }
 

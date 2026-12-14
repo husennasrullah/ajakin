@@ -9,7 +9,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ slug: string }
   try {
     const { slug } = await ctx.params;
     const body = await readJson(req);
-    return NextResponse.json({ admin: await isRoomAdmin(getStore(), slug, body.adminToken) });
+    return NextResponse.json({ admin: await isRoomAdmin(getStore(), slug, "poll", body.adminToken) });
   } catch (err) {
     return errorResponse(err);
   }

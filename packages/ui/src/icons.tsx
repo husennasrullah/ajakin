@@ -143,6 +143,19 @@ export const CartIcon = (p: P) => (
     <circle cx="17" cy="19.5" r="1.5" />
   </Svg>
 );
+export const WheelIcon = (p: P) => (
+  <Svg {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="1.5" />
+    <path d="M12 3v7.5M12 13.5V21M3 12h7.5M13.5 12H21M5.6 5.6l5.3 5.3M13.1 13.1l5.3 5.3M18.4 5.6l-5.3 5.3M10.9 13.1l-5.3 5.3" />
+  </Svg>
+);
+export const GiftIcon = (p: P) => (
+  <Svg {...p}>
+    <rect x="3" y="9" width="18" height="12" rx="2" />
+    <path d="M2 9h20M12 9v12M12 9C9 9 7 8.4 7 6.5a2.5 2.5 0 0 1 5 0V9Zm0 0c3 0 5-.6 5-2.5a2.5 2.5 0 0 0-5 0V9Z" />
+  </Svg>
+);
 export const ArrowDown = (p: P) => (
   <Svg {...p}>
     <path d="M12 5v14M6 13l6 6 6-6" />

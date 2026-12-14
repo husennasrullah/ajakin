@@ -29,6 +29,10 @@ export interface EntryInput {
   payload: Record<string, unknown>;
 }
 
+export interface RoomEntryInput extends EntryInput {
+  participantId: string;
+}
+
 /**
  * Persistence for rooms. Two adapters: Supabase (real) and in-memory (local
  * development before Supabase is configured). Callers go through
@@ -44,6 +48,8 @@ export interface RoomStore {
   upsertParticipant(roomId: string, tokenHash: string, name: string): Promise<StoredParticipant>;
   /** Replace every entry of `kind` for the participant with `entries`. */
   replaceEntries(roomId: string, participantId: string, kind: string, entries: EntryInput[]): Promise<void>;
+  /** Replace one private kind for the entire room in a single operation. */
+  replaceRoomEntries(roomId: string, kind: string, entries: RoomEntryInput[]): Promise<void>;
   /**
    * Single-entry writes for lists that many people edit at once (replacing a
    * whole set would let two writers overwrite each other).

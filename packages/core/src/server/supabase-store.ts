@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { PublicEntry, RoomStatus, RoomType } from "../types";
-import type { EntryInput, NewRoom, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
+import type { EntryInput, NewRoom, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
 
 interface RoomRow {
   id: string;
@@ -112,6 +112,15 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): RoomSt
       const { error } = await db.rpc("replace_entries", {
         p_room_id: roomId,
         p_participant_id: participantId,
+        p_kind: kind,
+        p_entries: entries,
+      });
+      if (error) throw new Error(error.message);
+    },
+
+    async replaceRoomEntries(roomId, kind, entries: RoomEntryInput[]) {
+      const { error } = await db.rpc("replace_room_entries", {
+        p_room_id: roomId,
         p_kind: kind,
         p_entries: entries,
       });

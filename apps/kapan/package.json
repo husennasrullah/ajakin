@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@bareng/app-kit": "workspace:*",
     "@bareng/core": "workspace:*",
     "@bareng/ui": "workspace:*",
     "next": "16.5.1",

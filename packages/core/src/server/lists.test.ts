@@ -15,21 +15,21 @@ async function setup() {
 }
 
 async function items(store: ReturnType<typeof createMemoryStore>, slug: string) {
-  const snap = (await getRoomSnapshot(store, slug))!;
+  const snap = (await getRoomSnapshot(store, slug, "list"))!;
   return summarizeList(snap.participants, snap.entries);
 }
 
 describe("createListRoom", () => {
   it("normalises the title and keeps only the config that was given", async () => {
     const { store, slug } = await setup();
-    const snap = (await getRoomSnapshot(store, slug))!;
+    const snap = (await getRoomSnapshot(store, slug, "list"))!;
     expect(snap.room.type).toBe("list");
     expect(snap.room.title).toBe("Titipan kos");
     expect(snap.room.config).toEqual({ shopper: "Dimas", store: "Indomaret" });
     expect(JSON.stringify(snap)).not.toContain("adminTokenHash");
 
     const bare = await createListRoom(store, { title: "x" });
-    expect(((await getRoomSnapshot(store, bare.slug))!).room.config).toEqual({});
+    expect(((await getRoomSnapshot(store, bare.slug, "list"))!).room.config).toEqual({});
   });
 
   it("requires a title", async () => {
@@ -51,7 +51,7 @@ describe("addItem", () => {
       ["Susu", 1, "Raka", undefined],
     ]);
     expect(list).toMatchObject({ done: 0, total: 3 });
-    expect((await getRoomSnapshot(store, slug))!.participants).toHaveLength(2);
+    expect((await getRoomSnapshot(store, slug, "list"))!.participants).toHaveLength(2);
   });
 
   it("rejects bad names and quantities", async () => {
@@ -147,8 +147,8 @@ describe("setListClosed", () => {
     const { store, slug, adminToken } = await setup();
     await expect(setListClosed(store, slug, "wrong", true)).rejects.toMatchObject({ code: "forbidden" });
     await setListClosed(store, slug, adminToken, true);
-    expect((await getRoomSnapshot(store, slug))!.room.status).toBe("closed");
+    expect((await getRoomSnapshot(store, slug, "list"))!.room.status).toBe("closed");
     await setListClosed(store, slug, adminToken, false);
-    expect((await getRoomSnapshot(store, slug))!.room.status).toBe("open");
+    expect((await getRoomSnapshot(store, slug, "list"))!.room.status).toBe("open");
   });
 });

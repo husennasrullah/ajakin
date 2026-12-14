@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { PublicEntry } from "../types";
-import type { EntryInput, NewRoom, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
+import type { EntryInput, NewRoom, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
 
 interface StoredEntry extends PublicEntry {
   roomId: string;
@@ -18,7 +18,7 @@ interface MemoryData {
  */
 export function createMemoryStore(): RoomStore {
   const g = globalThis as typeof globalThis & { __barengMemory?: MemoryData };
-  const data = (g.__barengMemory ??= { rooms: new Map(), participants: new Map(), entries: [] });
+  const data: MemoryData = (g.__barengMemory ??= { rooms: new Map(), participants: new Map(), entries: [] });
 
   return {
     name: "memory",
@@ -79,9 +79,23 @@ export function createMemoryStore(): RoomStore {
       }
     },
 
+    async replaceRoomEntries(roomId, kind, entries: RoomEntryInput[]) {
+      if (entries.some((entry) => ![...data.participants.values()].some((p) => p.id === entry.participantId && p.roomId === roomId))) {
+        throw new Error("participant_not_in_room");
+      }
+      data.entries = data.entries.filter((entry) => !(entry.roomId === roomId && entry.kind === kind));
+      for (const entry of entries) {
+        data.entries.push({ roomId, participantId: entry.participantId, kind, key: entry.key, payload: structuredClone(entry.payload) });
+      }
+    },
+
     async putEntry(roomId, participantId, kind, entry: EntryInput) {
-      data.entries = data.entries.filter((e) => !(e.participantId === participantId && e.kind === kind && e.key === entry.key));
-      data.entries.push({ roomId, participantId, kind, key: entry.key, payload: structuredClone(entry.payload) });
+      const existing = data.entries.find((e) => e.roomId === roomId && e.participantId === participantId && e.kind === kind && e.key === entry.key);
+      if (existing) {
+        existing.payload = structuredClone(entry.payload);
+      } else {
+        data.entries.push({ roomId, participantId, kind, key: entry.key, payload: structuredClone(entry.payload) });
+      }
     },
 
     async updateEntryPayload(roomId, kind, key, payload) {

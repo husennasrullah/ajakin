@@ -9,7 +9,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const snap = await getRoomSnapshot(getStore(), slug);
+  const snap = await getRoomSnapshot(getStore(), slug, "list");
   if (!snap) return { title: "Daftar tidak ditemukan" };
   return {
     title: snap.room.title,
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RoomPage({ params }: Props) {
   const { slug } = await params;
-  const snap = await getRoomSnapshot(getStore(), slug);
+  const snap = await getRoomSnapshot(getStore(), slug, "list");
   if (!snap || snap.room.type !== "list") notFound();
   return <ListClient initial={snap} />;
 }

@@ -3,9 +3,11 @@ import type { RoomStore } from "./store";
 import { createSupabaseStore } from "./supabase-store";
 
 export * from "./store";
+export * from "./create-room";
 export * from "./rooms";
 export * from "./polls";
 export * from "./lists";
+export * from "./draws";
 export * from "./tokens";
 export { createRateLimiter } from "./rate-limit";
 export { createMemoryStore } from "./memory-store";

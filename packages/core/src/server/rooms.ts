@@ -2,9 +2,10 @@ import { isISODate, todayWIB } from "../dates";
 import { resultsHidden } from "../poll";
 import { AVAILABILITY_KIND, MAX_DATES, isAvailability } from "../schedule";
 import { MAX_SLOTS, MAX_TIMES, isTime, scheduleSlots } from "../slots";
-import type { Availability, RoomSnapshot, ScheduleConfig, ScheduleFinal } from "../types";
+import type { Availability, RoomSnapshot, RoomType, ScheduleConfig, ScheduleFinal } from "../types";
+import { createRoomWithAdmin } from "./create-room";
 import type { RoomStore, StoredRoom } from "./store";
-import { generateSlug, generateToken, hashToken, tokenMatches } from "./tokens";
+import { generateToken, hashToken, tokenMatches } from "./tokens";
 
 export const LIMITS = {
   titleMax: 80,
@@ -12,6 +13,8 @@ export const LIMITS = {
   nameMax: 40,
   participantsMax: 200,
 } as const;
+
+const PRIVATE_ENTRY_KINDS = new Set(["gift"]);
 
 export type RoomErrorCode = "invalid" | "not_found" | "forbidden" | "closed" | "full";
 
@@ -96,24 +99,7 @@ export async function createScheduleRoom(
   }
   const config: ScheduleConfig = times.length ? { dates: dates as string[], times } : { dates: dates as string[] };
 
-  const adminToken = generateToken();
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      const room = await store.createRoom({
-        slug: generateSlug(),
-        type: "schedule",
-        title,
-        description,
-        config: { ...config },
-        adminTokenHash: hashToken(adminToken),
-      });
-      return { slug: room.slug, adminToken };
-    } catch (err) {
-      if (err instanceof Error && err.message === "slug_taken") continue;
-      throw err;
-    }
-  }
-  throw new Error("Could not allocate a unique slug");
+  return createRoomWithAdmin(store, { type: "schedule", title, description, config: { ...config } });
 }
 
 /**
@@ -123,18 +109,19 @@ export async function createScheduleRoom(
 export async function getRoomSnapshot(
   store: RoomStore,
   slug: string,
+  expectedType: RoomType,
   viewerToken?: unknown,
 ): Promise<RoomSnapshot | null> {
   const room = await store.getRoomBySlug(slug);
-  if (!room) return null;
+  if (!room || room.type !== expectedType) return null;
   const [participants, allEntries] = await Promise.all([store.listParticipants(room.id), store.listEntries(room.id)]);
-  let entries = allEntries;
+  let entries = allEntries.filter((entry) => !PRIVATE_ENTRY_KINDS.has(entry.kind));
   if (resultsHidden(room)) {
     const viewer =
       typeof viewerToken === "string" && viewerToken
         ? participants.find((p) => tokenMatches(viewerToken, p.tokenHash))
         : undefined;
-    entries = viewer ? allEntries.filter((e) => e.participantId === viewer.id) : [];
+    entries = viewer ? entries.filter((e) => e.participantId === viewer.id) : [];
   }
   const { adminTokenHash: _, ...publicRoom } = room;
   return {
@@ -144,10 +131,15 @@ export async function getRoomSnapshot(
   };
 }
 
-export async function isRoomAdmin(store: RoomStore, slug: string, adminToken: unknown): Promise<boolean> {
+export async function isRoomAdmin(
+  store: RoomStore,
+  slug: string,
+  expectedType: RoomType,
+  adminToken: unknown,
+): Promise<boolean> {
   if (typeof adminToken !== "string" || !adminToken) return false;
   const room = await store.getRoomBySlug(slug);
-  return !!room && tokenMatches(adminToken, room.adminTokenHash);
+  return !!room && room.type === expectedType && tokenMatches(adminToken, room.adminTokenHash);
 }
 
 export interface SubmitAvailabilityInput {
@@ -204,6 +196,7 @@ export async function finalizeSchedule(
   slot: unknown,
 ): Promise<void> {
   const room = await requireRoom(store, slug);
+  if (room.type !== "schedule") throw new RoomError("not_found", "Acara tidak ditemukan atau sudah kedaluwarsa.");
   if (typeof adminToken !== "string" || !tokenMatches(adminToken, room.adminTokenHash)) {
     throw new RoomError("forbidden", "Link admin tidak valid.");
   }

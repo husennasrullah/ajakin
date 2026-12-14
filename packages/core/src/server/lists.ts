@@ -7,6 +7,7 @@ import {
   STORE_MAX,
 } from "../list";
 import type { ListConfig, PublicEntry } from "../types";
+import { createRoomWithAdmin } from "./create-room";
 import { LIMITS, RoomError, cleanText, requireRoom } from "./rooms";
 import type { RoomStore, StoredRoom } from "./store";
 import { generateSlug, generateToken, hashToken, tokenMatches } from "./tokens";
@@ -53,24 +54,7 @@ export async function createListRoom(
   const place = cleanText(input.store, STORE_MAX, "Tempat belanja", false);
   const config: ListConfig = { ...(shopper ? { shopper } : {}), ...(place ? { store: place } : {}) };
 
-  const adminToken = generateToken();
-  for (let attempt = 0; attempt < 5; attempt++) {
-    try {
-      const room = await store.createRoom({
-        slug: generateSlug(),
-        type: "list",
-        title,
-        description: null,
-        config: { ...config },
-        adminTokenHash: hashToken(adminToken),
-      });
-      return { slug: room.slug, adminToken };
-    } catch (err) {
-      if (err instanceof Error && err.message === "slug_taken") continue;
-      throw err;
-    }
-  }
-  throw new Error("Could not allocate a unique slug");
+  return createRoomWithAdmin(store, { type: "list", title, description: null, config: { ...config } });
 }
 
 export interface AddItemInput {

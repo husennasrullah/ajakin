@@ -9,7 +9,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const snap = await getRoomSnapshot(getStore(), slug);
+  const snap = await getRoomSnapshot(getStore(), slug, "poll");
   if (!snap) return { title: "Voting tidak ditemukan" };
   return {
     title: snap.room.title,
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function RoomPage({ params }: Props) {
   const { slug } = await params;
-  const snap = await getRoomSnapshot(getStore(), slug);
+  const snap = await getRoomSnapshot(getStore(), slug, "poll");
   if (!snap || snap.room.type !== "poll") notFound();
   return <PollClient initial={snap} />;
 }

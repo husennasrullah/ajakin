@@ -14,7 +14,7 @@ const OPTIONS = [{ label: "Bakso" }, { label: "Sate", url: "https://maps.app.goo
 async function setup(extra: Record<string, unknown> = {}) {
   const store = createMemoryStore();
   const created = await createPollRoom(store, { title: "  Makan  di mana? ", options: OPTIONS, ...extra });
-  const snap = (await getRoomSnapshot(store, created.slug))!;
+  const snap = (await getRoomSnapshot(store, created.slug, "poll"))!;
   const options = pollOptions(snap.room.config as Partial<PollConfig>);
   return { store, ...created, snap, options, ids: options.map((o) => o.id) };
 }
@@ -49,7 +49,7 @@ describe("submitVote", () => {
     const first = await submitVote(store, slug, { name: "Sari", optionIds: [ids[0]] });
     await submitVote(store, slug, { participantToken: first.participantToken, name: "Sari P", optionIds: [ids[1]] });
 
-    const snap = (await getRoomSnapshot(store, slug))!;
+    const snap = (await getRoomSnapshot(store, slug, "poll"))!;
     expect(snap.participants).toHaveLength(1);
     expect(snap.entries.map((e) => [e.kind, e.key])).toEqual([[VOTE_KIND, ids[1]]]);
     const summary = summarizePoll(pollOptions(snap.room.config as Partial<PollConfig>), snap.participants, snap.entries);
@@ -64,7 +64,7 @@ describe("submitVote", () => {
 
     const multi = await setup({ multi: true });
     await submitVote(multi.store, multi.slug, { name: "A", optionIds: [multi.ids[0], multi.ids[1]] });
-    expect((await getRoomSnapshot(multi.store, multi.slug))?.entries).toHaveLength(2);
+    expect((await getRoomSnapshot(multi.store, multi.slug, "poll"))?.entries).toHaveLength(2);
   });
 
   it("rejects empty votes, unknown options and bad names", async () => {
@@ -91,7 +91,7 @@ describe("addPollOption", () => {
     const { store, slug } = await setup({ allowAdd: true });
     const added = await addPollOption(store, slug, { label: " Nasi  goreng " });
     expect(added.label).toBe("Nasi goreng");
-    const options = pollOptions((await getRoomSnapshot(store, slug))!.room.config as Partial<PollConfig>);
+    const options = pollOptions((await getRoomSnapshot(store, slug, "poll"))!.room.config as Partial<PollConfig>);
     expect(options).toHaveLength(4);
     await expect(addPollOption(store, slug, { label: "BAKSO" })).rejects.toThrow(/sudah ada/);
   });
@@ -124,12 +124,12 @@ describe("finalizePoll", () => {
     await submitVote(store, slug, { name: "C", optionIds: [ids[0]] });
 
     await finalizePoll(store, slug, adminToken);
-    let room = (await getRoomSnapshot(store, slug))!.room;
+    let room = (await getRoomSnapshot(store, slug, "poll"))!.room;
     expect(room.status).toBe("closed");
     expect(room.final).toEqual({ optionId: ids[2] });
 
     await finalizePoll(store, slug, adminToken, null);
-    room = (await getRoomSnapshot(store, slug))!.room;
+    room = (await getRoomSnapshot(store, slug, "poll"))!.room;
     expect(room.status).toBe("open");
     expect(room.final).toBeNull();
   });
@@ -139,9 +139,9 @@ describe("finalizePoll", () => {
     await submitVote(store, slug, { name: "A", optionIds: [ids[1]] });
     await submitVote(store, slug, { name: "B", optionIds: [ids[0]] });
     await finalizePoll(store, slug, adminToken);
-    expect((await getRoomSnapshot(store, slug))?.room.final).toEqual({ optionId: ids[0] });
+    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[0] });
     await finalizePoll(store, slug, adminToken, ids[1]);
-    expect((await getRoomSnapshot(store, slug))?.room.final).toEqual({ optionId: ids[1] });
+    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[1] });
   });
 
   it("needs the admin token, a vote and a real option", async () => {
@@ -159,17 +159,17 @@ describe("hideResultsUntilClosed", () => {
     const sari = await submitVote(store, slug, { name: "Sari", optionIds: [ids[0]] });
     await submitVote(store, slug, { name: "Budi", optionIds: [ids[1]] });
 
-    const anon = (await getRoomSnapshot(store, slug))!;
+    const anon = (await getRoomSnapshot(store, slug, "poll"))!;
     expect(anon.entries).toEqual([]);
     expect(anon.participants).toHaveLength(2);
     expect(resultsHidden(anon.room)).toBe(true);
 
-    const own = (await getRoomSnapshot(store, slug, sari.participantToken))!;
+    const own = (await getRoomSnapshot(store, slug, "poll", sari.participantToken))!;
     expect(own.entries.map((e) => e.key)).toEqual([ids[0]]);
-    expect((await getRoomSnapshot(store, slug, "token-salah"))?.entries).toEqual([]);
+    expect((await getRoomSnapshot(store, slug, "poll", "token-salah"))?.entries).toEqual([]);
 
     await finalizePoll(store, slug, adminToken, ids[0]);
-    const closed = (await getRoomSnapshot(store, slug))!;
+    const closed = (await getRoomSnapshot(store, slug, "poll"))!;
     expect(closed.entries).toHaveLength(2);
     expect(resultsHidden(closed.room)).toBe(false);
   });

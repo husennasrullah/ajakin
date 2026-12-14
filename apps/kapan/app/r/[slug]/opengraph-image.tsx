@@ -8,7 +8,7 @@ export const alt = "Undangan Kapan Nih?";
 /** Link preview shown in WhatsApp and other chats. */
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const snap = await getRoomSnapshot(getStore(), slug);
+  const snap = await getRoomSnapshot(getStore(), slug, "schedule");
   const title = snap?.room.title ?? "Kapan Nih?";
   const count = snap?.participants.length ?? 0;
 
