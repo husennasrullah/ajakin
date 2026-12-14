@@ -12,7 +12,7 @@ const bricolage = Bricolage_Grotesque({
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const description =
-  "Cari tanggal kumpul, voting tempat makan, sampai titip belanjaan. Kirim satu link ke grup WhatsApp, semua orang langsung bisa ikut isi.";
+  `Buat jadwal kumpul, voting, atau daftar titipan di ${BRAND_NAME}. Bagikan link ke grup WhatsApp dan kumpulkan jawaban teman-teman di satu halaman.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

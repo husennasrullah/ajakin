@@ -84,7 +84,7 @@ export function Products() {
     <section id="produk" className="scroll-mt-4 bg-white">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-20">
         <div className="flex max-w-[680px] flex-col gap-4">
-          <span className="soft-label">3 aplikasi, 1 cara</span>
+          <span className="soft-label">Produk</span>
           <h2 className="soft-h2">
             Biar chat grup nggak{" "}
             <span className="relative whitespace-nowrap">
@@ -92,9 +92,9 @@ export function Products() {
               <Swoosh className="absolute -bottom-[0.14em] left-0 w-[95%]" />
             </span>
           </h2>
-          <p className="text-[17px] leading-[1.6] text-muted">
-            Tiga aplikasi kecil buat urusan yang biasanya bikin grup ramai tapi nggak ada keputusannya. Pilih yang kamu
-            butuh. Caranya sama semua: buat, kirim link, beres.
+          <p className="text-base leading-[1.55] text-muted">
+            Jadwal, pilihan tempat, dan titipan mudah tercecer di chat. Pilih aplikasi yang pas supaya tiap urusan punya
+            halaman sendiri.
           </p>
         </div>
         <ul className="flex flex-wrap gap-6">

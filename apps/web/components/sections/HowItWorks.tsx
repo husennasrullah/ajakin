@@ -1,17 +1,17 @@
 import { CheckIcon } from "@/components/CheckIcon";
 
 const steps = [
-  { n: 1, title: "Buat", text: "Kasih judul dan pilihan: tanggal, opsi voting, atau daftar barang. Nggak perlu akun.", tint: "bg-lemon-tint text-lemon-text" },
-  { n: 2, title: "Kirim link", text: "Bagikan ke grup WhatsApp. Teman cukup buka link dan tulis nama.", tint: "bg-mint-tint text-mint-text" },
-  { n: 3, title: "Beres bareng", text: "Hasilnya langsung kelihatan semua orang. Yang bikin tinggal fix-kan.", tint: "bg-lilac-tint text-primary" },
+  { n: 1, title: "Buat", text: "Pilih aplikasi, lalu isi judul dan detail yang dibutuhkan.", tint: "bg-lemon-tint text-lemon-text" },
+  { n: 2, title: "Kirim link", text: "Bagikan link ke grup WhatsApp. Teman bisa mengisi dari HP masing-masing.", tint: "bg-mint-tint text-mint-text" },
+  { n: 3, title: "Pantau bersama", text: "Lihat jawaban yang masuk. Pemegang link admin bisa menetapkan hasil atau menutup daftar.", tint: "bg-lilac-tint text-primary" },
 ];
 
-const perks = ["Gratis", "Tanpa akun", "Tanpa install", "Enak dibuka di HP"];
+const perks = ["Gratis", "Tanpa akun", "Buka di browser", "Bagikan via WhatsApp"];
 
 export function HowItWorks() {
   return (
     <section id="cara" className="scroll-mt-4 bg-cream/50">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-20">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-9 px-6 py-16">
         <div className="flex flex-col gap-4">
           <span className="soft-label">Cara kerja</span>
           <h2 className="soft-h2">Tiga langkah, selesai.</h2>
@@ -22,7 +22,7 @@ export function HowItWorks() {
               <span aria-hidden="true" className={`flex size-12 items-center justify-center rounded-full font-display text-2xl font-extrabold ${s.tint}`}>
                 {s.n}
               </span>
-              <h3 className="font-display text-[22px] font-extrabold">{s.title}</h3>
+              <h3 className="font-display text-[20px] font-extrabold">{s.title}</h3>
               <p className="text-base leading-normal text-muted">{s.text}</p>
             </li>
           ))}

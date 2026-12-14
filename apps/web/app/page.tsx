@@ -9,8 +9,11 @@ import { Products } from "@/components/sections/Products";
 export default function HomePage() {
   return (
     <div className="relative overflow-x-clip">
+      <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3">
+        Lewati navigasi
+      </a>
       <Nav />
-      <main>
+      <main id="konten">
         <Hero />
         <Products />
         <HowItWorks />

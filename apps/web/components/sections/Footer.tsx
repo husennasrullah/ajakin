@@ -5,7 +5,10 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-7 text-sm text-muted">
-        <BrandName className="text-xl text-ink" />
+        <div className="flex flex-col gap-1">
+          <BrandName className="text-xl text-ink" />
+          <p>Atur jadwal, voting, dan titipan bersama lewat link.</p>
+        </div>
         <nav aria-label="Produk" className="flex flex-wrap gap-x-[18px]">
           {PRODUCTS.map((p) => (
             <a key={p.key} href={p.url ?? "#produk"} className="inline-flex h-11 items-center font-semibold hover:text-primary">
@@ -13,7 +16,6 @@ export function Footer() {
             </a>
           ))}
         </nav>
-        <span>Dibuat di Indonesia</span>
       </div>
     </footer>
   );

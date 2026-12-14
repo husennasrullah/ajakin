@@ -24,7 +24,7 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Supabase project is connected via `.env.local` in each app folder. The initial migration covers all room types (`schedule`, `poll`, `list`).
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
-- Landing page (`apps/web`): static landing page with dynamic product links & status badges via `NEXT_PUBLIC_*_URL` env vars.
+- Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars.
 - **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page (`barengin.png`), and theme samples for Sepakat and Titip. Style "Playful pop" is final for the apps; the landing page has its own softer style (see §5).
 - Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
 

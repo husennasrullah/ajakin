@@ -17,9 +17,9 @@ import { Swoosh } from "@/components/Swoosh";
 import people from "@/public/hero-people.webp";
 
 const perks = [
-  { icon: <BoltIcon size={16} />, tint: "bg-lemon-tint text-lemon-text", label: "Super mudah" },
-  { icon: <UsersIcon size={16} />, tint: "bg-lilac-tint text-primary", label: "Bisa banyak orang" },
-  { icon: <ShieldIcon size={16} />, tint: "bg-mint-tint text-mint-text", label: "Privasi terjaga" },
+  { icon: <BoltIcon size={16} />, tint: "bg-lemon-tint text-lemon-text", label: "Bagikan via WA" },
+  { icon: <UsersIcon size={16} />, tint: "bg-lilac-tint text-primary", label: "Isi bersama" },
+  { icon: <ShieldIcon size={16} />, tint: "bg-mint-tint text-mint-text", label: "Link admin terpisah" },
 ];
 
 // Everything in the collage is sized in container units (cqw) so it scales as one picture.
@@ -123,13 +123,13 @@ export function Hero() {
         <div className="absolute bottom-0 -left-40 size-[420px] rounded-full bg-cream blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-10 gap-y-8 px-6 pt-6 pb-6 lg:flex-nowrap lg:pb-16">
-        <div className="flex min-w-0 flex-[1.1_1_520px] flex-col gap-6">
-          <span className="flex items-center gap-2 self-start rounded-full bg-lemon-tint px-4 py-2 text-[15px] font-semibold">
+      <div className="relative mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-5 px-6 pt-10 pb-4 lg:flex-nowrap lg:gap-x-2 lg:pb-6 xl:px-10">
+        <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5 lg:gap-6">
+          <span className="flex items-center gap-2 self-start rounded-full bg-lemon-tint px-4 py-2 text-sm font-semibold">
             <BoltIcon size={16} />
-            Tanpa Daftar · Tanpa Install
+            Langsung pakai di browser
           </span>
-          <h1 className="font-display text-[clamp(36px,5.2vw,76px)] min-[360px]:text-[clamp(44px,5.2vw,76px)] leading-[1] font-extrabold tracking-[-0.045em]">
+          <h1 className="font-display text-[clamp(36px,5.2vw,64px)] min-[360px]:text-[clamp(44px,5.2vw,64px)] leading-[1] font-extrabold tracking-[-0.045em]">
             <span className="whitespace-nowrap">Urusan bareng,</span>
             <br />
             <span className="relative text-primary">
@@ -137,24 +137,24 @@ export function Hero() {
               <Swoosh className="absolute -bottom-[0.16em] left-[0.05em] w-[2.9em]" />
             </span>
           </h1>
-          <p className="max-w-[520px] text-lg leading-[1.6] text-muted">
-            Cari tanggal kumpul, voting tempat makan, sampai atur belanjaan. Kirim satu link ke grup WhatsApp, semua
-            orang langsung bisa ikut tanpa install aplikasi.
+          <p className="max-w-[520px] text-base leading-[1.55] text-muted">
+            Buat jadwal, voting, atau daftar titipan. Bagikan link ke grup WhatsApp, lalu teman-teman bisa mengisi di
+            halaman yang sama.
           </p>
-          <div className="flex flex-wrap gap-3.5">
-            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-[58px] px-7 text-[17px]">
-              Cari Tanggal Kumpul
+          <div className="flex flex-wrap gap-3 sm:gap-3.5">
+            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-[54px] w-full px-6 text-base sm:w-auto sm:px-7">
+              Buat jadwal kumpul
               <ArrowRight size={20} strokeWidth={2.6} />
             </a>
-            <a href="#cara" className="soft-btn-outline h-[58px] px-6 text-[17px]">
+            <a href="#cara" className="soft-btn-outline h-[54px] w-full px-6 text-base sm:w-auto">
               <PlayIcon size={22} strokeWidth={2.2} />
-              Lihat Cara Kerjanya
+              Lihat cara kerja
             </a>
           </div>
-          <ul className="mt-2 flex flex-wrap gap-x-7 gap-y-3">
+          <ul className="mt-1 grid grid-cols-3 gap-2 sm:mt-2 sm:flex sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             {perks.map((p) => (
-              <li key={p.label} className="flex items-center gap-2.5 text-[15px] font-medium">
-                <span aria-hidden="true" className={`flex size-9 items-center justify-center rounded-full ${p.tint}`}>
+              <li key={p.label} className="flex flex-col items-center gap-1 text-center text-xs font-medium sm:flex-row sm:gap-2.5 sm:text-left sm:text-sm">
+                <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-full sm:size-9 ${p.tint}`}>
                   {p.icon}
                 </span>
                 {p.label}
@@ -163,7 +163,7 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="min-w-0 flex-[1_1_440px] lg:max-w-[620px]">
+        <div className="min-w-0 flex-[1_1_440px] lg:-my-8 lg:max-w-[600px]">
           <Collage />
         </div>
       </div>

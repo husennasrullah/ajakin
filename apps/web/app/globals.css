@@ -58,5 +58,11 @@
   @apply text-[13px] font-extrabold tracking-[1px] text-primary uppercase;
 }
 @utility soft-h2 {
-  @apply font-display text-[clamp(32px,4vw,46px)] leading-[1.05] font-extrabold tracking-[-1.4px];
+  @apply font-display text-[clamp(32px,4vw,40px)] leading-[1.05] font-extrabold tracking-[-1.2px];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
 }
