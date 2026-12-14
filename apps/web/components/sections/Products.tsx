@@ -1,8 +1,8 @@
-import { ArrowRight, CalendarIcon, CartIcon, UtensilsIcon } from "@bareng/ui";
+import { ArrowRight, CalendarIcon, CartIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
 import { Swoosh } from "@/components/Swoosh";
 import { PRODUCTS, type Product, type ProductKey } from "@/lib/products";
 
-/** Each product keeps its own app's primary color, so the three read as separate apps. */
+/** Each product keeps its own app's primary color. */
 const LOOK: Record<
   ProductKey,
   { head: string; onHead: string; iconTile: string; chip: string; cta: string; icon: React.ReactNode }
@@ -31,13 +31,21 @@ const LOOK: Record<
     cta: "bg-forest text-white shadow-cta-forest hover:bg-forest-deep",
     icon: <CartIcon size={28} strokeWidth={2.3} />,
   },
+  acakin: {
+    head: "bg-magenta",
+    onHead: "text-white",
+    iconTile: "text-magenta",
+    chip: "bg-pink-tint text-magenta",
+    cta: "bg-magenta text-white shadow-cta-magenta hover:bg-magenta-deep",
+    icon: <WheelIcon size={28} strokeWidth={2.3} />,
+  },
 };
 
 function ProductCard({ product }: { product: Product }) {
   const look = LOOK[product.key];
   const live = product.url !== null;
   return (
-    <li className="flex min-w-0 flex-[1_1_300px] flex-col overflow-hidden rounded-[28px] bg-white shadow-soft-lg">
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-[28px] bg-white shadow-soft-lg">
       <div className={`relative flex flex-wrap items-center justify-between gap-x-3 gap-y-2 overflow-hidden px-6 py-5 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
         <span className="relative flex min-w-0 items-center gap-3">
@@ -82,7 +90,7 @@ function ProductCard({ product }: { product: Product }) {
 export function Products() {
   return (
     <section id="produk" className="scroll-mt-4 bg-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-6 py-20">
+      <div className="mx-auto flex max-w-[968px] flex-col gap-10 px-6 py-20">
         <div className="flex max-w-[680px] flex-col gap-4">
           <span className="soft-label">Produk</span>
           <h2 className="soft-h2">
@@ -93,11 +101,11 @@ export function Products() {
             </span>
           </h2>
           <p className="text-base leading-[1.55] text-muted">
-            Jadwal, pilihan tempat, dan titipan mudah tercecer di chat. Pilih aplikasi yang pas supaya tiap urusan punya
-            halaman sendiri.
+            Jadwal, pilihan tempat, titipan, dan hasil acakan mudah tercecer di chat. Pilih aplikasi yang pas supaya
+            tiap urusan punya halaman sendiri.
           </p>
         </div>
-        <ul className="flex flex-wrap gap-6">
+        <ul className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
           {PRODUCTS.map((p) => (
             <ProductCard key={p.key} product={p} />
           ))}

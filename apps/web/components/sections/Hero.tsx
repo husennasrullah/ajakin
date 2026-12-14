@@ -138,7 +138,7 @@ export function Hero() {
             </span>
           </h1>
           <p className="max-w-[520px] text-base leading-[1.55] text-muted">
-            Buat jadwal, voting, atau daftar titipan. Bagikan link ke grup WhatsApp, lalu teman-teman bisa mengisi di
+            Atur jadwal, voting, titipan, atau acakan. Bagikan link ke grup WhatsApp, lalu teman-teman bisa ikut di
             halaman yang sama.
           </p>
           <div className="flex flex-wrap gap-3 sm:gap-3.5">

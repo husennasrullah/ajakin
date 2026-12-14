@@ -1,4 +1,4 @@
-export type ProductKey = "kapan" | "sepakat" | "titip";
+export type ProductKey = "kapan" | "sepakat" | "titip" | "acakin";
 
 export interface Product {
   key: ProductKey;
@@ -22,6 +22,7 @@ const urls: Record<ProductKey, string | null> = {
   kapan: process.env.NEXT_PUBLIC_KAPAN_URL || (dev ? "http://localhost:3000" : null),
   sepakat: process.env.NEXT_PUBLIC_SEPAKAT_URL || (dev ? "http://localhost:3001" : null),
   titip: process.env.NEXT_PUBLIC_TITIP_URL || (dev ? "http://localhost:3002" : null),
+  acakin: process.env.NEXT_PUBLIC_ACAKIN_URL || (dev ? "http://localhost:3004" : null),
 };
 
 export const PRODUCTS: Product[] = [
@@ -51,6 +52,15 @@ export const PRODUCTS: Product[] = [
     desc: "Catat titipan belanja bersama. Teman menambah barang sendiri, pembeli tinggal centang.",
     uses: ["Anak kos", "Keluarga", "Kantor"],
     url: urls.titip,
+  },
+  {
+    key: "acakin",
+    name: "Acakin",
+    job: "Acak Bareng",
+    short: "Putar roda, bagi kelompok, atau tukar kado bersama.",
+    desc: "Putar roda, bagi kelompok, atau tukar kado. Hasil kocokan tercatat dan bisa dibagikan ke grup.",
+    uses: ["Arisan", "Bagi tim", "Tukar kado"],
+    url: urls.acakin,
   },
 ];
 

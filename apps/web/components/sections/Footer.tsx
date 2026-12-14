@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-7 text-sm text-muted">
         <div className="flex flex-col gap-1">
           <BrandName className="text-xl text-ink" />
-          <p>Atur jadwal, voting, dan titipan bersama lewat link.</p>
+          <p>Atur jadwal, voting, titipan, dan acakan bersama lewat link.</p>
         </div>
         <nav aria-label="Produk" className="flex flex-wrap gap-x-[18px]">
           {PRODUCTS.map((p) => (
