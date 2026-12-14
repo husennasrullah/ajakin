@@ -261,3 +261,150 @@ Belum:
 - **Domain**: misalnya `kapannih.id`, `sepakat.id`, `titip.in` (cek ketersediaan dan harga).
 - **Monetisasi** (nanti): gratis dulu. Opsi ke depan: fitur "Pro" untuk komunitas/kantor (branding, room permanen, export), atau iklan ringan.
 - **Nama repo**: `when-yh` boleh tetap, atau ganti jadi nama payung, misalnya `bareng`.
+
+---
+
+## 10. Fase 4–6: tiga app baru (RENCANA)
+
+> Ditulis 14 Des 2026. Belum ada kode. Ketiga app sudah dipilih (Acakin, Patungan, Ikutan); urutan dan warna masih bisa diubah.
+
+| App | Fungsi | `rooms.type` | Port | Subdomain |
+|---|---|---|---|---|
+| **Acakin** | Roda, bagi kelompok, tukar kado | `draw` | 3004 | `acakin.` |
+| **Patungan** | Bagi rata, split bill, urunan | `bill` | 3005 | `patungan.` |
+| **Ikutan** | Daftar ikut dengan kuota + cadangan | `signup` | 3006 | `ikutan.` |
+
+Urutan yang disarankan: **fondasi → Acakin → Patungan → Ikutan.** Acakin duluan karena tukar kado ramai di akhir tahun dan logikanya paling kecil. Kalau momen itu tidak dikejar, Patungan boleh duluan karena dipakai sepanjang tahun.
+
+Keenam app jadi satu alur: Kapan Nih? (tanggal) → Sepakat (tempat) → Ikutan (siapa yang ikut) → Acakin (bagi tim) → Titip (belanja) → Patungan (bayar).
+
+### 10.1 Fondasi (sebelum app pertama)
+
+- [ ] **Migrasi baru** (satu file untuk ketiga app, dijalankan di Supabase SQL Editor): izinkan tipe `draw`, `bill`, `signup` di `rooms.type`. Tidak perlu tabel baru.
+- [ ] **Perbaiki API room lintas app** (wajib sebelum tukar kado live): lihat rinciannya di 10.1a.
+- [ ] **Keluarkan salinan `lib/{api,local,site}.ts`** ke satu package bersama sebelum salinannya jadi enam. Kunci localStorage lama (`titip:me:…` dst.) harus tetap sama supaya identitas pengguna tidak hilang.
+- [ ] **Satu helper pembuat room** di core (slug unik + token admin), sekarang kodenya berulang di jadwal, voting, dan daftar.
+- [ ] **Samakan urutan entry di kedua store.** Saat entry diubah lewat `putEntry`, store memori memindahkannya ke akhir, sedangkan Supabase mempertahankan posisinya. Ini penting untuk antrean Ikutan.
+- [ ] **Konsep "anggota"** (entry `member`): nama yang ditambah admin atau orangnya sendiri. Dipakai ketiga app, dan bisa dihapus tanpa menulis ulang `config`.
+
+### 10.1a Perbaikan: API room tidak memeriksa tipe
+
+**Masalah.** Semua app memakai database yang sama, tapi sebagian kode core tidak memeriksa `rooms.type`. Siapa pun yang punya slug bisa membaca room Titip lewat API Kapan Nih?. Dampaknya sekarang kecil, karena slug itu memang sudah membuka isi yang sama di app asalnya. Dampaknya jadi serius begitu ada data rahasia seperti hasil tukar kado.
+
+| Titik | Sekarang |
+|---|---|
+| `getRoomSnapshot` → `GET /api/rooms/[slug]` (kapan, sepakat, titip) | Mengembalikan room tipe apa pun |
+| `getRoomSnapshot` → `opengraph-image.tsx` (kapan) | Tidak memeriksa tipe sebelum membuat gambar preview |
+| `isRoomAdmin` → `POST /api/rooms/[slug]/admin` (ketiganya) | Menjawab "admin" untuk room app lain (tetap butuh token admin yang benar) |
+| `finalizeSchedule` dengan `slot: null` | Bisa membuka lagi dan menghapus hasil room tipe lain (tetap butuh token admin yang benar) |
+
+Yang sudah aman: halaman `/r/[slug]`, kirim jawaban jadwal, dan semua fungsi tulis voting dan daftar.
+
+**Perbaikan**
+- [ ] `getRoomSnapshot` dan `isRoomAdmin` menerima tipe room sebagai parameter **wajib**, supaya TypeScript menolak pemanggil yang lupa. Tipe tidak cocok = dianggap tidak ditemukan (404 / bukan admin).
+- [ ] `finalizeSchedule` menolak room selain `schedule`.
+- [ ] Sesuaikan semua pemanggil: route, halaman, dan gambar OG di ketiga app.
+- [ ] Siapkan daftar jenis entry rahasia di core (mis. `gift`) yang selalu dibuang dari snapshot, termasuk untuk admin.
+- [ ] Unit test: tiap tipe room dibaca dengan tipe yang salah → ditolak; entry rahasia tidak pernah muncul di snapshot.
+- [ ] Uji `curl`: buat room Titip, buka lewat API Kapan Nih? dan Sepakat → 404; lewat Titip tetap normal.
+- [ ] **Deploy ulang kapan, sepakat, dan titip.** Selama salah satunya masih memakai kode lama, celahnya masih terbuka. Tukar kado baru boleh live setelah ini.
+
+Tidak butuh migrasi, dan link yang sudah tersebar tetap jalan.
+
+### 10.2 Acakin
+
+Pembeda dari situs roda biasa: **hasil diacak di server dan tercatat**, jadi satu grup melihat hasil yang sama, dan kocok ulang ketahuan ("Kocokan ke-3").
+
+**MVP**
+- [ ] **Roda**: isi nama/pilihan, putar, satu hasil. Opsi "keluarkan yang sudah kena" (cocok untuk kocok arisan).
+- [ ] **Bagi kelompok**: tentukan jumlah kelompok *atau* orang per kelompok; sisa dibagi serata mungkin.
+- [ ] **Tukar kado**: peserta gabung sendiri lewat link, isi nama + wishlist; admin isi budget + tanggal, lalu kocok. Minimal 3 orang.
+- [ ] Riwayat kocokan + share hasil ke WA (roda dan kelompok saja).
+
+**Menyusul**
+- Urutan/giliran (piket, presentasi), pasangan yang tidak boleh saling dapat, pemisahan kapten/skill di kelompok.
+
+**Aturan tukar kado**
+- Acak daftar lalu sambungkan melingkar: tidak ada yang dapat diri sendiri dan semua pasti kebagian.
+- Tiap orang hanya bisa melihat targetnya sendiri lewat endpoint khusus yang memeriksa token peserta. **Admin juga tidak bisa melihat.** (Pemilik database secara teknis tetap bisa.)
+- Setelah dikocok, pendaftaran terkunci. Kalau ada yang batal, kocok ulang semuanya.
+- Identitas ada di localStorage, dan bisa hilang kalau ganti HP atau pindah dari browser bawaan WA. Karena itu setiap peserta mendapat **link pribadi** untuk disimpan.
+
+**Data**: config `{ mode, groupBy?, removeWinner?, budget?, date? }`; entries `member`, `draw` (riwayat), `gift` (rahasia).
+
+**Perlu pengecualian desain**: aturan gerak di `AGENTS.md` melarang animasi besar. Putaran roda butuh satu animasi ±3 detik, dan langsung tampil hasil jika `prefers-reduced-motion` aktif.
+
+### 10.3 Patungan
+
+Semua mode MVP punya **satu penerima uang** (admin), sehingga layar hasilnya sama: daftar orang × nominal × status bayar.
+
+| Mode | Contoh | Cara hitung |
+|---|---|---|
+| **Bagi rata** (MVP) | Sewa lapangan, bensin | Total ÷ jumlah orang |
+| **Split bill** (MVP) | Makan bareng | Tiap orang pilih pesanannya; item bisa dibagi berdua; pajak, servis, dan diskon dibagi proporsional |
+| **Urunan** (MVP) | Kado, sumbangan | Ada target + progres; nominal bebas atau dipatok |
+| **Trip** (menyusul) | Liburan, banyak yang nalangin | Banyak pengeluaran → siapa transfer ke siapa, transaksi sesedikit mungkin |
+| **Kas rutin** (ide) | Kas kelas, iuran kos | Tagihan per bulan; butuh room lebih lama dari 90 hari |
+
+**Fitur MVP lain**
+- [ ] Info rekening / e-wallet penerima + tombol salin (opsional).
+- [ ] Peserta menandai "Sudah transfer" → admin menandai "Sudah diterima".
+- [ ] Tombol "Colek via WA" berisi daftar yang belum bayar.
+
+**Aturan**
+- Uang disimpan sebagai rupiah bulat. Sisa pembagian disebar Rp1-an supaya jumlahnya **selalu persis sama** dengan total.
+- Tagihan harus dikunci admin sebelum orang bisa bayar; nominal disalin ke `final` supaya tidak berubah di tengah jalan. Split bill tidak bisa dikunci selama masih ada pesanan yang belum diambil.
+- Kita hanya mencatat, **tidak memegang uang**. "Sudah transfer" adalah pengakuan peserta, bukan bukti bayar.
+- Nomor rekening terlihat oleh siapa pun yang punya link; beri tahu admin saat mengisinya.
+
+**Tidak dibuat dulu**: scan struk, payment gateway, unggah bukti transfer.
+
+**Data**: config `{ mode, total?, target?, fees?, payTo? }`; entries `member`, `bill_item`, `claim`, `payment`.
+
+### 10.4 Ikutan
+
+Dipilih 14 Des 2026 dari beberapa ide berikut; sisanya disimpan sebagai cadangan.
+
+| Ide | Isi | Penilaian |
+|---|---|---|
+| **Ikutan** (dipilih) | Daftar ikut futsal, trip, kelas, dengan kuota | Menggantikan kebiasaan copas "List futsal: 1. Budi 2. …" di grup WA yang sering saling timpa. Dipakai mingguan. |
+| **Ucapin** | Kartu ucapan rame-rame untuk ultah, perpisahan, wisuda | Gampang menyebar dan berkesan. Lebih jarang dipakai, dan nanti butuh penyimpanan foto + moderasi. Cadangan terkuat. |
+| **Bawa Apa** | Bagi tugas bawa barang untuk piknik/potluck | Berguna, tapi lebih cocok jadi mode di Titip. |
+| **Tebak Siapa** | Kuis "seberapa kenal kamu sama aku?" | Seru dan viral, tapi sekali pakai dan melenceng dari "urusan bareng". |
+
+**MVP Ikutan**
+- [ ] Buat daftar: judul, kuota, dan opsional tanggal, jam, tempat, biaya per orang.
+- [ ] Satu tombol "Ikut"; boleh mendaftarkan teman (+1).
+- [ ] Kuota penuh → otomatis masuk **cadangan**. Ada yang batal → cadangan teratas naik.
+- [ ] Admin bisa hapus nama, ubah kuota, tutup pendaftaran.
+- [ ] "Salin sebagai teks": daftar bernomor siap tempel ke WA.
+
+**Aturan**: status inti/cadangan **dihitung dari urutan daftar**, tidak disimpan. Jadi dua orang yang daftar bersamaan tidak bisa membuat kuota jebol.
+
+**Data**: config `{ quota, date?, time?, place?, fee? }`; entries `seat` (satu entry per nama).
+
+### 10.5 Tema warna (usulan)
+
+Kontras teks sudah dihitung, semuanya di atas 4,5:1.
+
+| App | Ground | Primary (teks) | Accent |
+|---|---|---|---|
+| Acakin | pink muda `#FFEEF6` | magenta `#C2186B` (putih) | lime `#B8F04A` |
+| Patungan | krem `#FFF8DC` | kuning madu `#FFB31A` (**ink**) | lavender `#B9A5FF` |
+| Ikutan | biru muda `#EAF4FF` | biru `#1D5FD1` (putih) | oranye `#FFA24C` |
+
+### 10.6 Langkah per app
+
+1. README di `apps/<app>/` + desain 3 layar (buat, isi, hasil) di `docs/design/` → **disetujui dulu**.
+2. Logika + unit test di `packages/core`.
+3. Route API dan layar, dicek di lebar 390px.
+4. Uji alur terhadap Supabase, lalu hapus data tes.
+5. Kartu di landing page, project Vercel, subdomain, env.
+6. Coba di 1–2 grup sungguhan sebelum lanjut ke app berikutnya.
+
+**Setelah ketiganya jadi: sambungan antar-app**, misalnya Ikutan → "Bagi tim" (Acakin) atau "Tagih patungan" (Patungan) dengan nama yang sudah terisi. Nama dikirim lewat fragment URL (`#nama=…`) supaya tidak masuk log server.
+
+### 10.7 Yang perlu diputuskan
+
+- [x] App ketiga: **Ikutan**.
+- [ ] Urutan: **Acakin dulu** (rekomendasi) atau Patungan dulu?
