@@ -5,6 +5,7 @@ import { DRAW_KIND, drawMembers, formatDateLong, type DrawConfig, type DrawFinal
 import { ArrowRight, Check, CopyIcon, Cross, GiftIcon, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { WheelVisual } from "@/components/WheelVisual";
+import { WinnerDialog } from "@/components/WinnerDialog";
 import { clearMe, loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
 const POLL_MS = 5000;
@@ -35,6 +36,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
   const [busy, setBusy] = useState(false);
   const [spinning, setSpinning] = useState(false);
   const [spinTarget, setSpinTarget] = useState<DrawFinal | null>(null);
+  const [celebrate, setCelebrate] = useState<{ number: number; name: string } | null>(null);
   const [visibleFinal, setVisibleFinal] = useState<DrawFinal | null>(initial.room.final as DrawFinal | null);
   const [gift, setGift] = useState<{ number: number; target: { name: string; wishlist?: string } } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -118,10 +120,12 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
       setSpinning(true);
       return;
     }
+    if (isNewSpin && next?.winnerName) setCelebrate({ number: next.number, name: next.winnerName });
     setVisibleFinal(next);
   }, [room.final, spinning, mode, visibleFinal?.number]);
 
   const finishSpin = useCallback(() => {
+    if (spinTarget?.winnerName) setCelebrate({ number: spinTarget.number, name: spinTarget.winnerName });
     setVisibleFinal(spinTarget);
     setSpinning(false);
   }, [spinTarget]);
@@ -297,6 +301,15 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
 
       {error && <p role="alert" className="rounded-xl border-2 border-ink bg-coral/25 px-3 py-2 text-sm font-semibold">{error}</p>}
       {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 mt-auto h-[56px] bg-accent text-lg text-ink">{busy || spinning ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
+
+      <WinnerDialog
+        winner={celebrate}
+        onClose={() => setCelebrate(null)}
+        onShare={() => {
+          setCelebrate(null);
+          setShare({ open: true, isNew: false });
+        }}
+      />
 
       <ShareSheet
         open={share.open}

@@ -16,3 +16,21 @@
   --color-accent: #b8f04a;
   --color-focus: #1b1736;
 }
+
+/* One short pop when a wheel result is revealed; no bounce or loop. */
+@keyframes winner-pop {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes winner-sticker {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+.winner-pop { animation: winner-pop 200ms cubic-bezier(.2,.8,.2,1) both; }
+.winner-sticker { animation: winner-sticker 260ms 120ms cubic-bezier(.2,.8,.2,1) both; }
+dialog:has(.winner-pop)::backdrop { animation: winner-fade 200ms ease-out both; }
+@keyframes winner-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .winner-pop, .winner-sticker, dialog:has(.winner-pop)::backdrop { animation: none; }
+}
