@@ -1,6 +1,6 @@
 import Image from "next/image";
 import {
-  ArrowRight,
+  ArrowDown,
   BoltIcon,
   CalendarIcon,
   CartIcon,
@@ -12,7 +12,6 @@ import {
   UsersIcon,
   UtensilsIcon,
 } from "@bareng/ui";
-import { MAIN_PRODUCT } from "@/lib/products";
 import { Swoosh } from "@/components/Swoosh";
 import people from "@/public/hero-people.webp";
 
@@ -142,9 +141,9 @@ export function Hero() {
             teman-teman bisa ikut mengisi.
           </p>
           <div className="flex flex-wrap gap-3 sm:gap-3.5">
-            <a href={MAIN_PRODUCT.url ?? "#produk"} className="soft-btn-primary h-12 w-full px-6 text-sm sm:w-auto sm:px-7">
-              Buat jadwal kumpul
-              <ArrowRight size={20} strokeWidth={2.6} />
+            <a href="#produk" className="soft-btn-primary h-12 w-full px-6 text-sm sm:w-auto sm:px-7">
+              Pilih aplikasi
+              <ArrowDown size={20} strokeWidth={2.6} />
             </a>
             <a href="#cara" className="soft-btn-outline h-12 w-full px-6 text-sm sm:w-auto">
               <PlayIcon size={22} strokeWidth={2.2} />

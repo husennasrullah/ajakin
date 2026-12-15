@@ -80,7 +80,7 @@ export const PRODUCTS: Product[] = [
     job: "Bayar Bareng",
     short: "Bagi tagihan dan pantau siapa yang sudah bayar.",
     desc: "Bagi rata, split bill, atau urunan lewat satu link. Tiap orang tahu nominal dan status bayarnya.",
-    uses: ["Makan bareng", "Sewa lapangan", "Urunan kado"],
+    uses: ["Makan bareng", "Sewa lapangan", "Kado"],
     url: urls.patungan,
   },
   {
@@ -94,5 +94,3 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-/** The product the hero and final call-to-action lead with. */
-export const MAIN_PRODUCT = PRODUCTS[0]!;

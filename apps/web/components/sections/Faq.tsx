@@ -3,7 +3,7 @@ import { PlusIcon } from "@bareng/ui";
 const questions = [
   {
     q: "Barengin gratis?",
-    a: "Iya. Kamu bisa membuat jadwal, voting, dan daftar titipan tanpa biaya.",
+    a: "Iya. Semua aplikasinya, dari jadwal, voting, titipan, acakan, patungan, sampai pendaftaran, bisa dipakai tanpa biaya.",
   },
   {
     q: "Teman harus daftar dulu?",
@@ -11,7 +11,7 @@ const questions = [
   },
   {
     q: "Siapa yang mengelola hasilnya?",
-    a: "Pemegang link admin bisa menetapkan tanggal, menutup voting, atau menutup daftar titipan. Simpan link admin setelah membuatnya.",
+    a: "Pemegang link admin, misalnya untuk menetapkan tanggal, menutup voting, mengocok undian, atau menutup pendaftaran. Simpan link admin setelah membuatnya.",
   },
   {
     q: "Berapa lama link bisa dipakai?",

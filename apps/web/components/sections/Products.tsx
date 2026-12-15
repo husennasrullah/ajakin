@@ -1,11 +1,12 @@
 import { ArrowRight, BagIcon, CalendarIcon, CartIcon, UsersIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
+import { ProductRail } from "@/components/ProductRail";
 import { Swoosh } from "@/components/Swoosh";
 import { PRODUCTS, type Product, type ProductKey } from "@/lib/products";
 
 /** Each product keeps its own app's primary color. */
 const LOOK: Record<
   ProductKey,
-  { head: string; onHead: string; iconTile: string; chip: string; cta: string; icon: React.ReactNode }
+  { head: string; onHead: string; iconTile: string; chip: string; cta: string; Icon: typeof CalendarIcon }
 > = {
   kapan: {
     head: "bg-primary",
@@ -13,7 +14,7 @@ const LOOK: Record<
     iconTile: "text-primary",
     chip: "bg-lilac-tint text-primary",
     cta: "bg-primary text-white shadow-cta hover:bg-violet-deep",
-    icon: <CalendarIcon size={28} strokeWidth={2.3} />,
+    Icon: CalendarIcon,
   },
   sepakat: {
     head: "bg-coral",
@@ -21,7 +22,7 @@ const LOOK: Record<
     iconTile: "text-coral-deep",
     chip: "bg-peach-tint text-coral-deep",
     cta: "bg-coral text-ink shadow-cta-coral hover:bg-coral-deep hover:text-white",
-    icon: <UtensilsIcon size={28} strokeWidth={2.3} />,
+    Icon: UtensilsIcon,
   },
   titip: {
     head: "bg-forest",
@@ -29,7 +30,7 @@ const LOOK: Record<
     iconTile: "text-forest",
     chip: "bg-mint-tint text-forest",
     cta: "bg-forest text-white shadow-cta-forest hover:bg-forest-deep",
-    icon: <CartIcon size={28} strokeWidth={2.3} />,
+    Icon: CartIcon,
   },
   acakin: {
     head: "bg-magenta",
@@ -37,7 +38,7 @@ const LOOK: Record<
     iconTile: "text-magenta",
     chip: "bg-pink-tint text-magenta",
     cta: "bg-magenta text-white shadow-cta-magenta hover:bg-magenta-deep",
-    icon: <WheelIcon size={28} strokeWidth={2.3} />,
+    Icon: WheelIcon,
   },
   patungan: {
     head: "bg-honey",
@@ -45,7 +46,7 @@ const LOOK: Record<
     iconTile: "text-ink",
     chip: "bg-cream-tint text-ink",
     cta: "bg-honey text-ink shadow-cta-honey hover:bg-honey-deep",
-    icon: <BagIcon size={28} strokeWidth={2.3} />,
+    Icon: BagIcon,
   },
   ikutan: {
     head: "bg-ikutan-blue",
@@ -53,7 +54,7 @@ const LOOK: Record<
     iconTile: "text-ikutan-blue",
     chip: "bg-blue-tint text-ikutan-blue",
     cta: "bg-ikutan-blue text-white shadow-cta-ikutan hover:bg-ikutan-blue-deep",
-    icon: <UsersIcon size={28} strokeWidth={2.3} />,
+    Icon: UsersIcon,
   },
 };
 
@@ -61,12 +62,12 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
   const look = LOOK[product.key];
   const live = product.url !== null;
   return (
-    <li className={`flex min-w-0 flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
+    <li className={`flex w-[88%] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
       <div className={`relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 overflow-hidden px-5 py-4 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
         <span className="relative flex min-w-0 items-center gap-2.5">
-          <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft-sm min-[360px]:size-12 ${look.iconTile}`}>
-            {look.icon}
+          <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft-sm md:size-12 ${look.iconTile}`}>
+            <look.Icon size={28} strokeWidth={2.3} />
           </span>
           <span className="text-[13px] font-bold whitespace-nowrap min-[360px]:text-sm">{product.job}</span>
         </span>
@@ -121,11 +122,22 @@ export function Products() {
             tiap urusan punya halaman sendiri.
           </p>
         </div>
-        <ul className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ProductRail
+          items={PRODUCTS.map((p) => {
+            const look = LOOK[p.key];
+            return {
+              key: p.key,
+              name: p.name,
+              icon: <look.Icon size={24} strokeWidth={2.3} />,
+              active: `${look.head} ${look.onHead}`,
+              idle: `${look.chip}`,
+            };
+          })}
+        >
           {PRODUCTS.map((p, index) => (
             <ProductCard key={p.key} product={p} centered={PRODUCTS.length % 2 === 1 && index === PRODUCTS.length - 1} />
           ))}
-        </ul>
+        </ProductRail>
       </div>
     </section>
   );
