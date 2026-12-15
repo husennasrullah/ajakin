@@ -261,7 +261,7 @@ Answer colors are fixed: **Bisa = mint, Mungkin = lemon, Nggak bisa = coral.** D
 - Don't rely on color alone: answer buttons carry icons (✓ ? ✕) and labels.
 
 ### Don'ts
-No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-border accent cards, new fonts, or new colors outside the tokens. Don't make screens denser than the existing ones.
+No gradients, glassmorphism, blurred shadows, emoji, stock illustrations, left-border accent cards, new fonts, or new colors outside the tokens. Don't make screens denser than the existing ones. The six generated product mascots are the illustration exception: each app keeps its transparent art at `public/mascot.png`, and `apps/web/public/mascots/` mirrors them for product cards. Keep the art secondary to headings and controls.
 
 ### Copy & tone
 - Indonesian, casual and warm, like talking to friends: "Mau kumpul kapan, gengs?", "Fix-kan", "Colek via WA", "Bentar ya…". Use "kamu", never "Anda".

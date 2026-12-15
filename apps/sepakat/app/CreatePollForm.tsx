@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useState } from "react";
 import { MAX_OPTIONS, MIN_OPTIONS } from "@bareng/core";
 import { ArrowRight, Cross, PlusIcon, Switch } from "@bareng/ui";
@@ -51,19 +52,17 @@ export function CreatePollForm() {
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-[190px] rounded-full bg-sky" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-7 size-[34px] rotate-[18deg] rounded-[10px] border-[2.5px] border-ink bg-tomato"
-      />
-
       <Logo />
 
       <div className="relative">
-        <h1 className="font-display text-[36px] leading-[1.02] font-extrabold tracking-[-1.2px]">
-          Bingung milih?
-          <br />
-          Voting aja.
-        </h1>
+        <div className="flex items-center gap-1">
+          <h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">
+            Bingung milih?
+            <br />
+            Voting aja.
+          </h1>
+          <Image src="/mascot.png" alt="" width={112} height={112} priority className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" />
+        </div>
         <p className="mt-2 text-sm leading-[1.45] text-muted">
           Tulis pilihannya, kirim link, biar grup yang menentukan.
         </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useState } from "react";
 import { MAX_DATES, MAX_SLOTS } from "@bareng/core";
 import { ArrowRight } from "@bareng/ui";
@@ -55,19 +56,17 @@ export function CreateEventForm({ today }: { today: string }) {
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-[190px] rounded-full bg-lemon" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-7 size-[34px] rotate-[18deg] rounded-[10px] border-[2.5px] border-ink bg-coral"
-      />
-
       <Logo />
 
       <div className="relative">
-        <h1 className="font-display text-[36px] leading-[1.02] font-extrabold tracking-[-1.2px]">
-          Mau kumpul
-          <br />
-          kapan, gengs?
-        </h1>
+        <div className="flex items-center gap-1">
+          <h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">
+            Mau kumpul
+            <br />
+            kapan, gengs?
+          </h1>
+          <Image src="/mascot.png" alt="" width={112} height={112} priority className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" />
+        </div>
         <p className="mt-2 text-sm leading-[1.45] text-muted">
           Pilih tanggal kandidat, kirim link, biar temen-temen yang milih.
         </p>

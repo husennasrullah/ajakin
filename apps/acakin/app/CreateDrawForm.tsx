@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { useState } from "react";
 import type { DrawMode } from "@bareng/core";
 import { ArrowRight, GiftIcon, Switch, UsersIcon, WheelIcon } from "@bareng/ui";
@@ -70,7 +71,10 @@ export function CreateDrawForm() {
       <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 size-44 rounded-full bg-pink-deep" />
       <Logo />
       <div className="relative">
-        <h1 className="font-display text-[36px] leading-[1.02] font-extrabold tracking-[-1.2px]">Biar acakannya adil.</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">Biar acakannya adil.</h1>
+          <Image src="/mascot.png" alt="" width={112} height={112} priority className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" />
+        </div>
         <p className="mt-2 text-sm leading-[1.45] text-muted">Bikin roda, bagi tim, atau tukar kado. Satu link buat semua.</p>
       </div>
 

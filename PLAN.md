@@ -159,6 +159,7 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
    - ✅ Copy landing (14 Des 2026): kalimat lebih ringkas dan spesifik, klaim FAQ disesuaikan dengan perilaku aplikasi, footer menjelaskan kegunaan produk, dan skala desktop diperkecil.
    - ✅ Skala landing (14 Des 2026): hero, kartu, dan jarak bagian diperkecil untuk desktop dan HP; enam kartu menjadi tiga kolom di desktop, tombol tetap minimal 44px.
    - ✅ Landing umum untuk enam app (15 Des 2026): tombol hero dan CTA penutup jadi "Pilih aplikasi" (ke #produk), FAQ menyebut semua app, chip Patungan muat satu baris. Di HP, kartu produk jadi carousel geser dengan pemilih ikon (`components/ProductRail.tsx`); desktop tetap grid tiga kolom.
+   - ✅ Maskot produk (15 Des 2026): enam karakter transparan dibuat dengan imagegen sesuai fungsi dan warna tiap app; tampil di halaman buat masing-masing app dan kartu produk landing.
 
 **Keputusan deploy (11 Des 2026):** satu project Vercel **per app**, repo sama (bukan satu deploy dengan routing/multi-zones). Alasan: build dan rilis terpisah (Kapan bisa live duluan), satu app error tidak menjatuhkan yang lain, identitas localStorage memang per-origin, dan `packages/core` + `packages/ui` + Supabase tetap dipakai bersama.
 

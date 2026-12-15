@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, BagIcon, CalendarIcon, CartIcon, UsersIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
 import { ProductRail } from "@/components/ProductRail";
 import { Swoosh } from "@/components/Swoosh";
@@ -77,8 +78,13 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
       </div>
 
       <div className="flex flex-1 flex-col gap-2.5 px-5 pt-5 pb-5">
-        <h3 className="font-display text-[27px] leading-none font-extrabold tracking-[-0.8px]">{product.name}</h3>
-        <p className="text-sm leading-normal text-muted">{product.desc}</p>
+        <div className="flex items-start gap-2">
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-[27px] leading-none font-extrabold tracking-[-0.8px]">{product.name}</h3>
+            <p className="mt-2.5 text-sm leading-normal text-muted">{product.desc}</p>
+          </div>
+          <Image src={`/mascots/${product.key}.png`} alt="" width={88} height={88} className="h-[88px] w-[88px] shrink-0 object-contain" />
+        </div>
         <div className="mt-1 flex flex-col gap-2">
           <span className="text-xs font-bold tracking-[0.8px] text-faint uppercase">Cocok buat</span>
           <ul className="flex flex-wrap gap-2">
