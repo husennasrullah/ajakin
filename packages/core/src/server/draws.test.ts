@@ -113,4 +113,20 @@ describe("Acakin rooms", () => {
     await expect(addDrawMember(store, gift.slug, { name: "Sari", adminToken: gift.adminToken })).rejects.toMatchObject({ code: "invalid" });
     await expect(createDrawRoom(store, { title: "Kado", mode: "gift", names: ["Sari"] })).rejects.toMatchObject({ code: "invalid" });
   });
+
+  it("lets the admin lock the name list and keeps one name per link joiner", async () => {
+    const store = createMemoryStore();
+    const locked = await createDrawRoom(store, { title: "Makan di mana", mode: "wheel", names: ["Bakso", "Sate"], selfJoin: false });
+    await expect(addDrawMember(store, locked.slug, { name: "Sari" })).rejects.toMatchObject({ code: "forbidden" });
+    await addDrawMember(store, locked.slug, { name: "Soto", adminToken: locked.adminToken });
+    const lockedSnap = (await getRoomSnapshot(store, locked.slug, "draw"))!;
+    expect(drawMembers(lockedSnap.entries).map((m) => m.name)).toEqual(["Bakso", "Sate", "Soto"]);
+    expect(lockedSnap.room.config).toMatchObject({ selfJoin: false });
+
+    const open = await createDrawRoom(store, { title: "Kelompok", mode: "groups", groupBy: { by: "groups", value: 2 } });
+    const sari = await addDrawMember(store, open.slug, { name: "Sari" });
+    const again = await addDrawMember(store, open.slug, { name: "Sari W", participantToken: sari.participantToken });
+    expect(again.memberId).toBe(sari.memberId);
+    expect(drawMembers((await getRoomSnapshot(store, open.slug, "draw"))!.entries).map((m) => m.name)).toEqual(["Sari W"]);
+  });
 });

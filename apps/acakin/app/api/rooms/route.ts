@@ -13,6 +13,7 @@ export async function POST(req: Request) {
       names: body.names,
       groupBy: body.groupBy,
       removeWinner: body.removeWinner,
+      selfJoin: body.selfJoin,
       budget: body.budget,
       date: body.date,
     });

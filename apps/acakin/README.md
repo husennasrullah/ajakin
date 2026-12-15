@@ -30,3 +30,5 @@ Design approved by the user. The local MVP implements create, join, draw, and re
 
 - A person added by the admin can be removed by the admin; a person who joins with a private link can remove their own entry. Their identity persists with the existing localStorage pattern.
 - The initial create screen opens in wheel mode; groups and gift exchange are equal first-level mode choices.
+- Wheel/groups have `config.selfJoin` ("Teman boleh nambah nama"): off by default for the wheel, on for groups; missing means on (older rooms). When off, only the admin adds names and the server rejects link joins. When on, each person with the room link holds one name; joining again renames it.
+- Only the admin link can draw. Someone who opens the public link in the same browser that created the room is still the admin, because the admin token is saved locally.

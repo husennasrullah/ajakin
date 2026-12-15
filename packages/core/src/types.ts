@@ -58,6 +58,8 @@ export interface DrawConfig {
   mode: DrawMode;
   groupBy?: { by: "groups" | "size"; value: number };
   removeWinner?: boolean;
+  /** Wheel/groups: may people with the room link add their own name? Missing means yes (older rooms). */
+  selfJoin?: boolean;
   budget?: number;
   date?: string;
 }

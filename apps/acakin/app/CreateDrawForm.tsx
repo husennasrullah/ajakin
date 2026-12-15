@@ -19,6 +19,8 @@ export function CreateDrawForm() {
   const [title, setTitle] = useState("");
   const [names, setNames] = useState("");
   const [removeWinner, setRemoveWinner] = useState(false);
+  // A wheel usually lists the admin's own options; groups usually collect names.
+  const [selfJoin, setSelfJoin] = useState({ wheel: false, groups: true });
   const [groupKind, setGroupKind] = useState<"groups" | "size">("groups");
   const [groupValue, setGroupValue] = useState("2");
   const [budget, setBudget] = useState("");
@@ -31,6 +33,10 @@ export function CreateDrawForm() {
     setError(null);
     if (!title.trim()) return setError("Isi judul acakannya dulu ya.");
     const initialNames = names.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
+    const lockedList = mode !== "gift" && !selfJoin[mode];
+    if (lockedList && initialNames.length < 2) {
+      return setError("Isi minimal 2 nama, atau nyalakan \"Teman boleh nambah nama\".");
+    }
     if (mode === "groups" && (Number(groupValue) < 2 || !Number.isInteger(Number(groupValue)))) {
       return setError("Jumlah kelompok atau anggota harus minimal 2.");
     }
@@ -44,6 +50,7 @@ export function CreateDrawForm() {
           mode,
           names: mode === "gift" ? [] : initialNames,
           ...(mode === "wheel" ? { removeWinner } : {}),
+          ...(mode !== "gift" ? { selfJoin: selfJoin[mode] } : {}),
           ...(mode === "groups" ? { groupBy: { by: groupKind, value: Number(groupValue) } } : {}),
           ...(mode === "gift" ? { ...(budget ? { budget: Number(budget) } : {}), ...(date ? { date } : {}) } : {}),
         }),
@@ -94,8 +101,17 @@ export function CreateDrawForm() {
         <div className="flex flex-col gap-1.5">
           <label htmlFor="names" className="pop-label">Nama atau pilihan</label>
           <textarea id="names" className="pop-input h-28 resize-y py-3.5" placeholder={"Sari\nRaka\nDimas\nNina"} value={names} onChange={(event) => setNames(event.target.value)} />
-          <p className="text-xs text-muted">Satu nama per baris. Teman bisa ikut menambah nanti.</p>
+          <p className="text-xs text-muted">Satu nama per baris. Kamu masih bisa menambah atau menghapus nanti.</p>
         </div>
+      )}
+
+      {mode !== "gift" && (
+        <Switch
+          checked={selfJoin[mode]}
+          onChange={(checked) => setSelfJoin((current) => ({ ...current, [mode]: checked }))}
+          label="Teman boleh nambah nama"
+          hint={selfJoin[mode] ? "Yang buka link bisa memasukkan namanya sendiri." : "Cuma kamu yang mengatur daftar nama."}
+        />
       )}
 
       {mode === "wheel" && <Switch checked={removeWinner} onChange={setRemoveWinner} label="Keluarkan yang sudah terpilih" hint="Nama yang pernah kena tidak muncul lagi." />}

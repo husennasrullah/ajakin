@@ -47,6 +47,12 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
   const mode = config.mode;
   const members = useMemo(() => drawMembers(snap.entries), [snap.entries]);
   const history = useMemo(() => snap.entries.filter((entry) => entry.kind === DRAW_KIND).reverse(), [snap.entries]);
+  const selfJoin = mode === "gift" || config.selfJoin !== false;
+  const myMember = me ? members.find((member) => member.participantId === me.participantId) : undefined;
+  // Admins add any number of names; someone with the room link adds only their own, once.
+  const showMemberForm = room.status === "open" && (
+    mode === "gift" ? true : adminToken ? true : selfJoin && !myMember
+  );
   const link = `${origin}/r/${slug}`;
   const privateLink = me ? `${link}#me=${encodeURIComponent(me.participantToken)}` : "";
   const canDraw = !!adminToken && (mode === "gift" ? members.length >= 3 && room.status === "open" : members.length >= 2);
@@ -163,7 +169,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
         saveMe(slug, next);
         setMe(next);
       }
-      if (mode !== "gift") setName("");
+      if (asAdmin) setName("");
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menambah nama.");
@@ -245,6 +251,10 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
         />
       )}
 
+      {mode !== "gift" && !adminToken && !result && !spinning && (
+        <p className="text-center text-sm text-muted">{mode === "wheel" ? "Admin yang memutar roda." : "Admin yang membagi kelompok."} Hasilnya muncul otomatis di sini.</p>
+      )}
+
       {result && !spinning && (
         <section className="pop-card bg-primary px-5 py-5 text-center text-on-primary" aria-live="polite">
           <span className="inline-block rounded-full bg-accent px-3 py-1 text-[11px] font-extrabold text-ink uppercase">Kocokan ke-{result.number}</span>
@@ -256,12 +266,13 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
 
       {mode === "gift" && room.status === "open" && <p className="rounded-xl border-2 border-ink bg-accent/35 px-4 py-3 text-sm text-ink">Penerima kado cuma bisa dilihat lewat link pribadi. Admin juga tidak bisa melihat hasil orang lain.</p>}
 
-      {room.status === "open" && (
+      {showMemberForm && (
         <form onSubmit={join} className="pop-card flex flex-col gap-3 p-4">
-          <h2 className="font-display text-[22px] font-extrabold">{mode === "gift" ? me ? "Ubah namamu" : "Ikut tukar kado" : adminToken ? "Tambah nama" : "Masukkan namamu"}</h2>
-          <div className="flex flex-col gap-1.5"><label htmlFor="member-name" className="pop-label">{mode === "gift" ? "Nama kamu" : "Nama atau pilihan"}</label><input id="member-name" className="pop-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} placeholder="Contoh: Sari" /></div>
+          <h2 className="font-display text-[22px] font-extrabold">{mode === "gift" ? me ? "Ubah namamu" : "Ikut tukar kado" : adminToken ? "Tambah nama" : mode === "wheel" ? "Masuk ke roda" : "Ikut dibagi kelompok"}</h2>
+          {mode !== "gift" && !adminToken && <p className="-mt-1 text-sm text-muted">Masukkan namamu sendiri. Cukup sekali, ya.</p>}
+          <div className="flex flex-col gap-1.5"><label htmlFor="member-name" className="pop-label">{mode === "gift" || !adminToken ? "Nama kamu" : "Nama atau pilihan"}</label><input id="member-name" className="pop-input" value={name} onChange={(event) => setName(event.target.value)} maxLength={40} placeholder="Contoh: Sari" /></div>
           {mode === "gift" && <div className="flex flex-col gap-1.5"><label htmlFor="wishlist" className="pop-label">Wishlist (opsional)</label><textarea id="wishlist" className="pop-input h-24 resize-y py-3" value={wishlist} onChange={(event) => setWishlist(event.target.value)} maxLength={280} placeholder="Buku, tanaman kecil, atau kejutan!" /></div>}
-          <button type="submit" disabled={busy} className="pop-btn h-12 bg-accent text-ink">{busy ? "Menyimpan…" : mode === "gift" ? me ? "Simpan perubahan" : "Ikut tukar kado" : "Tambah nama"}<ArrowRight size={18} /></button>
+          <button type="submit" disabled={busy} className="pop-btn h-12 bg-accent text-ink">{busy ? "Menyimpan…" : mode === "gift" ? me ? "Simpan perubahan" : "Ikut tukar kado" : adminToken ? "Tambah nama" : "Masukkan namaku"}<ArrowRight size={18} /></button>
         </form>
       )}
 
@@ -276,7 +287,10 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
 
       <section className="pop-card p-4">
         <h2 className="flex items-center gap-2 font-display text-[20px] font-extrabold"><UsersIcon size={20} /> Nama yang ikut <span className="ml-auto text-sm font-sans text-muted">{members.length}</span></h2>
-        {members.length ? <ul className="mt-2 divide-y divide-ink/15">{members.map((member) => <li key={member.id} className="flex min-w-0 items-center gap-2 py-2.5"><div className="min-w-0 flex-1"><strong className="block break-words text-sm">{member.name}</strong>{mode === "gift" && member.wishlist && <p className="break-words text-xs text-muted">Wishlist: {member.wishlist}</p>}</div>{(!!adminToken || me?.participantId === member.participantId) && <button type="button" onClick={() => void remove(member.id)} disabled={busy} aria-label={`Hapus ${member.name}`} className="flex size-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-white"><Cross size={17} /></button>}</li>)}</ul> : <p className="mt-2 text-sm text-muted">Belum ada nama. Bagikan link supaya teman ikut!</p>}
+        {mode !== "gift" && !adminToken && (
+          <p className="mt-1 text-sm text-muted">{!selfJoin ? "Daftar nama diatur admin." : myMember ? "Namamu sudah masuk. Hapus kalau batal ikut." : null}</p>
+        )}
+        {members.length ? <ul className="mt-2 divide-y divide-ink/15">{members.map((member) => <li key={member.id} className="flex min-w-0 items-center gap-2 py-2.5"><div className="min-w-0 flex-1"><strong className="block break-words text-sm">{member.name}{me?.participantId === member.participantId && <span className="font-normal text-muted"> (kamu)</span>}</strong>{mode === "gift" && member.wishlist && <p className="break-words text-xs text-muted">Wishlist: {member.wishlist}</p>}</div>{(!!adminToken || me?.participantId === member.participantId) && <button type="button" onClick={() => void remove(member.id)} disabled={busy} aria-label={`Hapus ${member.name}`} className="flex size-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-white"><Cross size={17} /></button>}</li>)}</ul> : <p className="mt-2 text-sm text-muted">{selfJoin ? "Belum ada nama. Bagikan link supaya teman ikut!" : adminToken ? "Belum ada nama. Tambahkan lewat form di atas." : "Belum ada nama dari admin."}</p>}
       </section>
 
       {history.length > 0 && <section className="pop-card p-4"><h2 className="font-display text-[20px] font-extrabold">Riwayat kocokan</h2><ol className="mt-2 divide-y divide-ink/15">{history.map((entry) => <li key={entry.key} className="flex justify-between gap-3 py-2 text-sm"><span>Kocokan ke-{String(entry.payload.number)}</span><strong className="max-w-[60%] truncate">{mode === "wheel" ? String(entry.payload.winnerName) : mode === "groups" ? "Kelompok dibagi" : "Tukar kado dikocok"}</strong></li>)}</ol></section>}

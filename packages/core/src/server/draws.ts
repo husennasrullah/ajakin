@@ -26,6 +26,7 @@ export interface CreateDrawInput {
   names?: unknown;
   groupBy?: unknown;
   removeWinner?: unknown;
+  selfJoin?: unknown;
   budget?: unknown;
   date?: unknown;
 }
@@ -73,6 +74,7 @@ export async function createDrawRoom(
     mode,
     ...(groupBy ? { groupBy } : {}),
     ...(mode === "wheel" ? { removeWinner: input.removeWinner === true } : {}),
+    ...(mode !== "gift" ? { selfJoin: input.selfJoin !== false } : {}),
     ...(budget !== undefined ? { budget } : {}),
     ...(date ? { date } : {}),
   };
@@ -101,6 +103,9 @@ export async function addDrawMember(
   const addingAsAdmin = input.adminToken !== undefined;
   if (addingAsAdmin && !isAdmin(room, input.adminToken)) throw new RoomError("forbidden", "Link admin tidak valid.");
   if (addingAsAdmin && config.mode === "gift") throw new RoomError("invalid", "Peserta tukar kado harus bergabung sendiri.");
+  if (!addingAsAdmin && config.mode !== "gift" && config.selfJoin === false) {
+    throw new RoomError("forbidden", "Daftar nama diatur admin. Minta admin menambahkan namamu.");
+  }
 
   const current = await store.listParticipants(room.id);
   const existing = typeof input.participantToken === "string"
@@ -108,15 +113,16 @@ export async function addDrawMember(
     : undefined;
   if (!existing && current.length >= LIMITS.participantsMax) throw new RoomError("full", "Peserta sudah penuh.");
   const entries = await store.listEntries(room.id);
-  const existingGiftMember = config.mode === "gift" && existing
+  // Someone joining via the room link holds one name; joining again renames it.
+  const ownMember = !addingAsAdmin && existing
     ? entries.find((entry) => entry.kind === MEMBER_KIND && entry.participantId === existing.id)
     : undefined;
-  if (!existingGiftMember && entries.filter((entry) => entry.kind === MEMBER_KIND).length >= MEMBERS_MAX) {
+  if (!ownMember && entries.filter((entry) => entry.kind === MEMBER_KIND).length >= MEMBERS_MAX) {
     throw new RoomError("full", "Nama sudah penuh.");
   }
   const token = addingAsAdmin ? generateToken() : existing ? input.participantToken as string : generateToken();
   const participant = await store.upsertParticipant(room.id, hashToken(token), name);
-  const memberId = existingGiftMember?.key ?? generateSlug(10);
+  const memberId = ownMember?.key ?? generateSlug(10);
   await store.putEntry(room.id, participant.id, MEMBER_KIND, {
     key: memberId,
     payload: { name, ...(wishlist ? { wishlist } : {}) },
