@@ -34,6 +34,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
   const [wishlist, setWishlist] = useState("");
   const [busy, setBusy] = useState(false);
   const [spinning, setSpinning] = useState(false);
+  const [spinTarget, setSpinTarget] = useState<DrawFinal | null>(null);
   const [visibleFinal, setVisibleFinal] = useState<DrawFinal | null>(initial.room.final as DrawFinal | null);
   const [gift, setGift] = useState<{ number: number; target: { name: string; wishlist?: string } } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -101,9 +102,32 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
     }
   }, [slug]);
 
+  // A new wheel result (from this admin or seen by polling) spins first, then shows.
   useEffect(() => {
-    if (!spinning) setVisibleFinal(room.final as DrawFinal | null);
-  }, [room.final, spinning]);
+    if (spinning) return;
+    const next = room.final as DrawFinal | null;
+    const isNewSpin = mode === "wheel" && !!next?.winnerId && next.number !== visibleFinal?.number;
+    if (isNewSpin && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSpinTarget(next);
+      setSpinning(true);
+      return;
+    }
+    setVisibleFinal(next);
+  }, [room.final, spinning, mode, visibleFinal?.number]);
+
+  const finishSpin = useCallback(() => {
+    setVisibleFinal(spinTarget);
+    setSpinning(false);
+  }, [spinTarget]);
+
+  const shownNumber = spinning ? spinTarget?.number : visibleFinal?.number;
+  const excludedIds = useMemo(() => {
+    if (!config.removeWinner) return new Set<string>();
+    // Earlier winners are out of the next draw; the current one stays bright until the next draw.
+    return new Set(history.flatMap((entry) => (
+      typeof entry.payload.winnerId === "string" && Number(entry.payload.number) < (shownNumber ?? Infinity) ? [entry.payload.winnerId] : []
+    )));
+  }, [config.removeWinner, history, shownNumber]);
 
   useEffect(() => {
     const tick = () => { if (!document.hidden) void refresh(); };
@@ -171,17 +195,12 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
     if (!adminToken) return;
     setError(null);
     setBusy(true);
-    if (mode === "wheel") setSpinning(true);
     try {
       await postJson(`/api/rooms/${slug}/draw`, { adminToken });
-      if (mode === "wheel" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        await new Promise((resolve) => window.setTimeout(resolve, 3000));
-      }
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal mengocok.");
     } finally {
-      setSpinning(false);
       setBusy(false);
     }
   }
@@ -216,7 +235,15 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
         </section>
       )}
 
-      {mode === "wheel" && <WheelVisual count={members.length} spinning={spinning} />}
+      {mode === "wheel" && (
+        <WheelVisual
+          members={members}
+          winnerId={(spinning ? spinTarget : visibleFinal)?.winnerId}
+          excludedIds={excludedIds}
+          spinning={spinning}
+          onSpinEnd={finishSpin}
+        />
+      )}
 
       {result && !spinning && (
         <section className="pop-card bg-primary px-5 py-5 text-center text-on-primary" aria-live="polite">
@@ -255,7 +282,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
       {history.length > 0 && <section className="pop-card p-4"><h2 className="font-display text-[20px] font-extrabold">Riwayat kocokan</h2><ol className="mt-2 divide-y divide-ink/15">{history.map((entry) => <li key={entry.key} className="flex justify-between gap-3 py-2 text-sm"><span>Kocokan ke-{String(entry.payload.number)}</span><strong className="max-w-[60%] truncate">{mode === "wheel" ? String(entry.payload.winnerName) : mode === "groups" ? "Kelompok dibagi" : "Tukar kado dikocok"}</strong></li>)}</ol></section>}
 
       {error && <p role="alert" className="rounded-xl border-2 border-ink bg-coral/25 px-3 py-2 text-sm font-semibold">{error}</p>}
-      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || !canDraw} className="pop-btn sticky bottom-4 mt-auto h-[56px] bg-accent text-lg text-ink">{busy ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
+      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 mt-auto h-[56px] bg-accent text-lg text-ink">{busy || spinning ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
 
       <ShareSheet
         open={share.open}

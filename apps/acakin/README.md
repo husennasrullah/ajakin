@@ -19,7 +19,7 @@ Design approved by the user. The local MVP implements create, join, draw, and re
 1. Creator picks a mode, enters its settings, and shares the room link. The admin link stays private.
 2. Wheel/groups: names may be entered by the creator or added via the room link. Gift exchange: each person joins with a name and optional wishlist; at least three people are required.
 3. Admin draws on the server. The result is saved with its draw number. Wheel/group history is visible to everyone. Gift results require each participant's private token, including for the admin.
-4. Wheel spins only after a tap for around three seconds. Reduced motion shows the result immediately.
+4. Wheel has one slice per name and spins for around three seconds when a new draw appears (admin tap, or viewers via polling), stopping on the winner the server chose. Reduced motion shows the result immediately.
 5. Admin and participant tokens use URL fragments (`#admin=…`, `#me=…`) in shared links so they are not sent with page requests; the client clears the fragment after saving the token locally.
 
 ## Structure
