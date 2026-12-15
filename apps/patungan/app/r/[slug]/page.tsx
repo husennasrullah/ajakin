@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getRoomSnapshot, getStore } from "@bareng/core/server";
+import type { BillConfig } from "@bareng/core";
+import { MODE_COPY } from "@/lib/copy";
 import { BillClient } from "./BillClient";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +10,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const snapshot = await getRoomSnapshot(getStore(), slug, "bill");
-  return snapshot ? { title: snapshot.room.title, description: `Ikut patungan "${snapshot.room.title}".`, robots: { index: false, follow: false } } : { title: "Patungan tidak ditemukan" };
+  return snapshot ? { title: snapshot.room.title, description: `${MODE_COPY[(snapshot.room.config as unknown as BillConfig).mode]?.joinButton ?? "Ikut patungan"} "${snapshot.room.title}".`, robots: { index: false, follow: false } } : { title: "Patungan tidak ditemukan" };
 }
 export default async function RoomPage({ params }: Props) {
   const { slug } = await params;

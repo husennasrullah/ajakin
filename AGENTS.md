@@ -13,12 +13,12 @@ A monorepo of small, no-login "create → share a link → everyone fills it in"
 | `apps/kapan`: **Kapan Nih?** (group date/time picker) | MVP built + time slots | `schedule` | `kapan-nih.barengin.web.id` |
 | `apps/sepakat`: **Sepakat** (quick poll) | MVP built (create, vote, add option, close/reopen) | `poll` | `sepakat.barengin.web.id` |
 | `apps/titip`: **Titip** (shared shopping list) | MVP built (create, add items, shopper ticks, close/reopen) | `list` | `titip.barengin.web.id` |
-| `apps/acakin`: **Acakin** (wheel, groups, secret gift exchange) | MVP built locally; migration/deployment pending | `draw` | planned `acakin.barengin.web.id` |
-| `apps/patungan`: **Patungan** (equal shares, split bill, fundraising) | MVP built locally; migration/deployment pending | `bill` | planned `patungan.barengin.web.id` |
-| `apps/ikutan`: **Ikutan** (signup list with quota and reserve queue) | MVP built locally; migration/deployment pending | `signup` | planned `ikutan.barengin.web.id` |
+| `apps/acakin`: **Acakin** (wheel, groups, secret gift exchange) | MVP live | `draw` | `acakin.barengin.web.id` |
+| `apps/patungan`: **Patungan** (equal shares, split bill, fundraising) | MVP live | `bill` | `patungan.barengin.web.id` |
+| `apps/ikutan`: **Ikutan** (signup list with quota and reserve queue) | MVP live | `signup` | `ikutan.barengin.web.id` |
 | `apps/web`: **landing page** for all six apps | built (static) | none | `barengin.web.id` |
 
-All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. Kapan Nih?, Sepakat, Titip, and landing are live as separate Vercel projects; Acakin, Patungan, and Ikutan are local only. Web only, no native app.
+All apps live in this repo and share one room engine (`packages/core`), shared UI (`packages/ui`) and **one Supabase database**. All six apps and the landing page are live as separate Vercel projects. Web only, no native app.
 
 ### Current state (handoff)
 
@@ -27,9 +27,9 @@ All apps live in this repo and share one room engine (`packages/core`), shared U
 - Supabase project is connected via `.env.local` in each app folder. The initial migration covers all room types (`schedule`, `poll`, `list`).
 - Sepakat (`apps/sepakat`): voting poll MVP (create, vote, add option, finalize/reopen, copy link).
 - Titip (`apps/titip`): shared shopping list MVP (create, add items, shopper ticks items, status update).
-- Acakin (`apps/acakin`): local MVP for wheel, balanced groups, and secret gift exchange. `supabase/migrations/20261214000000_add_new_room_types.sql` must be applied before using Supabase; it also adds atomic room entry replacement for gift assignments. Acakin is not deployed.
-- Patungan (`apps/patungan`): local MVP for equal shares, split bill, and fundraising. The same migration must be applied before using Supabase; the app is not deployed. Locking a bill and joining are separate writes until an atomic database operation is added.
-- Ikutan (`apps/ikutan`): local MVP for signup, a quota, an automatic reserve queue, and admin controls. The same migration must be applied before using Supabase; the app is not deployed. Seat status is derived from entry order, with the key breaking equal-timestamp ties.
+- Acakin (`apps/acakin`): MVP for wheel, balanced groups, and secret gift exchange. Needs `supabase/migrations/20261214000000_add_new_room_types.sql` (applied to the live database on 2026-12-15); it also adds atomic room entry replacement for gift assignments.
+- Patungan (`apps/patungan`): MVP for equal shares, split bill (percent tax/service, portions, live estimate, organizer as payer), and fundraising. The admin can add people, pick for them, edit fees, and reopen a locked bill. Uses the same migration. Locking a bill and joining are separate writes until an atomic database operation is added.
+- Ikutan (`apps/ikutan`): local MVP for signup, a quota, an automatic reserve queue, and admin controls. Uses the same migration. Seat status is derived from entry order, with the key breaking equal-timestamp ties.
 - Landing page (`apps/web`): static landing page with dynamic product links and status badges via `NEXT_PUBLIC_*_URL` env vars. Acakin, Patungan, and Ikutan show "Segera hadir" until their URLs are set at build time after deployment; in development they link to ports 3004, 3005, and 3006.
 - **Approved designs are in `docs/design/`** (see its README): Kapan Nih? screens, the landing page (`barengin.png`), and theme samples for Sepakat and Titip. Style "Playful pop" is final for the apps; the landing page has its own softer style (see §5).
 - Landing page copy: hero "Urusan bareng, tanpa ribet."; products section "Biar chat grup nggak muter-muter.".
@@ -288,4 +288,4 @@ Reuse the same components and tone with the app's own theme (above). Shared comp
 - Titip needs its own `apps/titip/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3002`). No migration needed: `rooms.type` already allows `list`. Only the admin (shopper) can tick items; "price per item", item notes in the UI, reusable lists, OG image and PWA manifest are not built. Titip's list rows put the owner name under the item name, a small deviation from `titip-daftar.dc.html`.
 - Sepakat needs its own `apps/sepakat/.env.local` (same Supabase values as Kapan, `NEXT_PUBLIC_SITE_URL=http://localhost:3001`). No migration needed: `rooms.type` already allows `poll`.
 - Expired-room cleanup function exists (`purge_expired_rooms`) but isn't scheduled; see the comment in the migration for the pg_cron command.
-- Acakin still needs its migration applied, a real Supabase flow test, Vercel project/domain/env, landing card, and a trial with a real group. Draw numbering can race if two admins with the same link draw at the same instant; the UI blocks repeated taps on one device, but cross-instance draws are not serialized yet.
+- Acakin, Patungan, and Ikutan are live, but have not had a trial with a real group. Acakin draw numbering can race if two admins with the same link draw at the same instant; the UI blocks repeated taps on one device, but cross-instance draws are not serialized yet.
