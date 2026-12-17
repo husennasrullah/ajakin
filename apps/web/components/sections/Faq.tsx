@@ -28,7 +28,7 @@ export function Faq() {
       </div>
       <div className="flex min-w-0 flex-[2_1_480px] flex-col gap-3">
         {questions.map((item, i) => (
-          <details key={item.q} open={i === 0} className="group rounded-[18px] border-[1.5px] border-line bg-white px-5 py-4 shadow-soft-sm open:shadow-soft">
+          <details key={item.q} open={i === 0} className="group rounded-[18px] border-[1.5px] border-line bg-surface px-5 py-4 shadow-soft-sm open:shadow-soft">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-extrabold [&::-webkit-details-marker]:hidden">
               {item.q}
               <PlusIcon aria-hidden="true" size={18} className="shrink-0 text-primary transition-transform group-open:rotate-45 motion-reduce:transition-none" />

@@ -11,49 +11,49 @@ const LOOK: Record<
 > = {
   kapan: {
     head: "bg-primary",
-    onHead: "text-white",
+    onHead: "text-on-primary",
     iconTile: "text-primary",
     chip: "bg-lilac-tint text-primary",
-    cta: "bg-primary text-white shadow-cta hover:bg-violet-deep",
+    cta: "bg-primary text-on-primary shadow-cta hover:bg-violet-deep",
     Icon: CalendarIcon,
   },
   sepakat: {
     head: "bg-coral",
-    onHead: "text-ink",
-    iconTile: "text-coral-deep",
-    chip: "bg-peach-tint text-coral-deep",
-    cta: "bg-coral text-ink shadow-cta-coral hover:bg-coral-deep hover:text-white",
+    onHead: "text-night",
+    iconTile: "text-tone-coral",
+    chip: "bg-peach-tint text-tone-coral",
+    cta: "bg-coral text-night shadow-cta-coral hover:bg-coral-deep hover:text-white",
     Icon: UtensilsIcon,
   },
   titip: {
     head: "bg-forest",
     onHead: "text-white",
-    iconTile: "text-forest",
-    chip: "bg-mint-tint text-forest",
+    iconTile: "text-tone-green",
+    chip: "bg-mint-tint text-tone-green",
     cta: "bg-forest text-white shadow-cta-forest hover:bg-forest-deep",
     Icon: CartIcon,
   },
   acakin: {
     head: "bg-magenta",
     onHead: "text-white",
-    iconTile: "text-magenta",
-    chip: "bg-pink-tint text-magenta",
+    iconTile: "text-tone-pink",
+    chip: "bg-pink-tint text-tone-pink",
     cta: "bg-magenta text-white shadow-cta-magenta hover:bg-magenta-deep",
     Icon: WheelIcon,
   },
   patungan: {
     head: "bg-honey",
-    onHead: "text-ink",
+    onHead: "text-night",
     iconTile: "text-ink",
     chip: "bg-cream-tint text-ink",
-    cta: "bg-honey text-ink shadow-cta-honey hover:bg-honey-deep",
+    cta: "bg-honey text-night shadow-cta-honey hover:bg-honey-deep",
     Icon: BagIcon,
   },
   ikutan: {
     head: "bg-ikutan-blue",
     onHead: "text-white",
-    iconTile: "text-ikutan-blue",
-    chip: "bg-blue-tint text-ikutan-blue",
+    iconTile: "text-tone-blue",
+    chip: "bg-blue-tint text-tone-blue",
     cta: "bg-ikutan-blue text-white shadow-cta-ikutan hover:bg-ikutan-blue-deep",
     Icon: UsersIcon,
   },
@@ -64,16 +64,16 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
   const live = product.url !== null;
   return (
     // Phones: --o/--a/--q come from ProductRail; side cards sink, tilt outward and shrink, so the row follows an arc.
-    <li className={`flex w-[72vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg max-md:origin-bottom max-md:[opacity:calc(1_-_var(--a,0)*0.35)] max-md:[transform:translateY(calc(var(--q,0)*38px))_rotate(calc(var(--o,0)*8deg))_scale(calc(1_-_var(--a,0)*0.08))] max-md:will-change-transform md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
+    <li className={`flex w-[72vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] bg-surface shadow-soft-lg max-md:origin-bottom max-md:[opacity:calc(1_-_var(--a,0)*0.35)] max-md:[transform:translateY(calc(var(--q,0)*38px))_rotate(calc(var(--o,0)*8deg))_scale(calc(1_-_var(--a,0)*0.08))] max-md:will-change-transform md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
       <div className={`relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 overflow-hidden px-5 py-4 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
         <span className="relative flex min-w-0 items-center gap-2.5">
-          <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-2xl bg-white shadow-soft-sm md:size-12 ${look.iconTile}`}>
+          <span aria-hidden="true" className={`flex size-10 shrink-0 items-center justify-center rounded-2xl bg-surface shadow-soft-sm md:size-12 ${look.iconTile}`}>
             <look.Icon size={28} strokeWidth={2.3} />
           </span>
           <span className="text-[13px] font-bold whitespace-nowrap min-[360px]:text-sm">{product.job}</span>
         </span>
-        <span className="relative rounded-full bg-white px-2 py-1 text-[10px] font-bold whitespace-nowrap text-ink min-[360px]:px-2.5 min-[360px]:text-[11px]">
+        <span className="relative rounded-full bg-surface px-2 py-1 text-[10px] font-bold whitespace-nowrap text-ink min-[360px]:px-2.5 min-[360px]:text-[11px]">
           {live ? "Siap dipakai" : "Segera hadir"}
         </span>
       </div>
@@ -113,7 +113,7 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
 
 export function Products() {
   return (
-    <section id="produk" className="scroll-mt-4 bg-white">
+    <section id="produk" className="scroll-mt-4 bg-page">
       <div className="mx-auto flex max-w-[1080px] flex-col gap-8 px-5 py-14 lg:py-16">
         <div className="flex max-w-[680px] flex-col gap-4">
           <span className="soft-label">Produk</span>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { BRAND_NAME } from "@bareng/ui";
 import { siteUrl } from "@/lib/site";
+import { THEME_KEY } from "@/lib/theme";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -31,7 +32,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${bricolage.variable} ${inter.variable} scroll-smooth`}>
+    <html lang="id" data-theme="light" suppressHydrationWarning className={`${bricolage.variable} ${inter.variable} scroll-smooth`}>
+      <head>
+        {/* Runs before first paint so a saved dark choice doesn't flash light. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(localStorage.getItem(${JSON.stringify(THEME_KEY)})==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh overflow-x-clip font-sans antialiased">{children}</body>
     </html>
   );

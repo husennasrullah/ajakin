@@ -10,7 +10,7 @@ export function FinalCta() {
           <h2 className="soft-h2">Ada urusan bareng lagi?</h2>
           <p className="text-sm text-violet-soft">Pilih aplikasinya, bagikan link ke grup, lalu biar teman-teman ikut mengisi.</p>
         </div>
-        <a href="#produk" className="soft-btn relative h-12 bg-white px-6 text-sm text-primary shadow-soft hover:bg-lilac-tint">
+        <a href="#produk" className="soft-btn relative h-12 bg-surface px-6 text-sm text-primary shadow-soft hover:bg-lilac-tint">
           Pilih aplikasi
           <ArrowRight size={20} strokeWidth={2.6} />
         </a>

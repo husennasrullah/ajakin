@@ -22,7 +22,7 @@ const perks = [
 ];
 
 // Everything in the collage is sized in container units (cqw) so it scales as one picture.
-const card = "absolute flex flex-col rounded-[3cqw] bg-white p-[2.8cqw] shadow-soft-lg";
+const card = "absolute flex flex-col rounded-[3cqw] bg-surface p-[2.8cqw] shadow-soft-lg";
 const chip = "flex items-center gap-[1cqw] self-start rounded-[1.6cqw] px-[1.6cqw] py-[0.8cqw] text-[2.4cqw] font-bold";
 const icon = "size-[2.8cqw] shrink-0";
 
@@ -62,7 +62,7 @@ function Collage() {
 
       {/* Sepakat */}
       <div className={`${card} top-[13%] left-[50%] w-[39%] rotate-[5deg] gap-[1.3cqw]`}>
-        <span className={`${chip} bg-peach-tint text-coral-deep`}>
+        <span className={`${chip} bg-peach-tint text-tone-coral`}>
           <UtensilsIcon className={icon} /> Sepakat
         </span>
         <span className="font-display text-[3.8cqw] font-extrabold">Makan di mana?</span>
@@ -96,7 +96,7 @@ function Collage() {
         </span>
         <span className="h-px bg-line" />
         <span className="flex items-center gap-[1.2cqw] text-[2.3cqw] font-semibold">
-          <span className="size-[3.2cqw] shrink-0 rounded-[0.8cqw] border-[0.3cqw] border-line bg-white" />
+          <span className="size-[3.2cqw] shrink-0 rounded-[0.8cqw] border-[0.3cqw] border-line bg-surface" />
           <span className="flex-1">Susu UHT 1 L</span>
           <span className="text-[2cqw] text-faint">Dimas</span>
         </span>

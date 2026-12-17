@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "../../../packages/ui/src/styles/base.css";
 
+/* `dark:` follows the data-theme attribute instead of the phone's color scheme. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Classes used by shared components live outside this app's folder. */
 @source "../../../packages/ui/src";
 
@@ -34,6 +37,15 @@
   --color-line: #ebe7f5;
   --color-chat: #25d366;
 
+  /* Surfaces and text colors that flip in dark mode. `night` stays dark: it sits on bright product colors. */
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-night: #1b1736;
+  --color-tone-coral: #c0401c;
+  --color-tone-green: #0e7c55;
+  --color-tone-pink: #c2186b;
+  --color-tone-blue: #1d5fd1;
+
   --shadow-soft-sm: 0 2px 8px rgb(27 23 54 / 0.06);
   --shadow-soft: 0 12px 32px -8px rgb(76 56 170 / 0.18);
   --shadow-soft-lg: 0 24px 48px -12px rgb(76 56 170 / 0.24);
@@ -61,16 +73,58 @@
   @apply soft-btn bg-primary text-on-primary shadow-cta hover:bg-violet-deep;
 }
 @utility soft-btn-outline {
-  @apply soft-btn border-[1.5px] border-line bg-white text-ink shadow-soft-sm hover:border-violet-soft;
+  @apply soft-btn border-[1.5px] border-line bg-surface text-ink shadow-soft-sm hover:border-violet-soft;
 }
 @utility soft-card {
-  @apply rounded-[22px] bg-white shadow-soft;
+  @apply rounded-[22px] bg-surface shadow-soft;
 }
 @utility soft-label {
   @apply text-[13px] font-extrabold tracking-[1px] text-primary uppercase;
 }
 @utility soft-h2 {
   @apply font-display text-[clamp(28px,3.4vw,34px)] leading-[1.05] font-extrabold tracking-[-1px];
+}
+
+/* Dark mode is chosen with the button in the nav (data-theme on <html>), never from the phone's setting.
+   Only the landing page has it; the apps stay light. Overriding the tokens here is enough, because
+   every utility reads them as CSS variables. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #f3f1ff;
+  --color-muted: #c4bfe3;
+  --color-faint: #a49ecb;
+  --color-ground: #14112a;
+  --color-ground-deep: #1f1a42;
+  --color-page: #14112a;
+  --color-surface: #211c46;
+  --color-line: #38326b;
+
+  /* Primary turns light so text-primary stays readable; buttons then take dark text (on-primary). */
+  --color-primary: #a898ff;
+  --color-on-primary: #14112a;
+  --color-focus: #a898ff;
+  --color-violet-soft: #2a1f7a;
+  --color-violet-deep: #c9bfff;
+
+  --color-lilac-tint: #2a2459;
+  --color-lilac-blob: #3a3180;
+  --color-peach-tint: #3d2733;
+  --color-mint-tint: #16342d;
+  --color-pink-tint: #3d2036;
+  --color-cream-tint: #3b3118;
+  --color-blue-tint: #1b2e52;
+  --color-lemon-tint: #3d3416;
+  --color-cream: #1d1840;
+  --color-mint-text: #5fd6a6;
+  --color-lemon-text: #ffd23f;
+  --color-tone-coral: #ff9a7e;
+  --color-tone-green: #5fd6a6;
+  --color-tone-pink: #ff8cc4;
+  --color-tone-blue: #8db8ff;
+
+  --shadow-soft-sm: 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-soft: 0 12px 32px -8px rgb(0 0 0 / 0.55);
+  --shadow-soft-lg: 0 24px 48px -12px rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

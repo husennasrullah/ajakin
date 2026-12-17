@@ -3,7 +3,7 @@ import { PRODUCTS } from "@/lib/products";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-white">
+    <footer className="border-t border-line bg-surface">
       <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-muted">
         <div className="flex flex-col gap-1">
           <BrandName className="text-xl text-ink" />
