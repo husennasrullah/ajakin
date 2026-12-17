@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DRAW_KIND, GIFT_KIND, MEMBER_KIND, balancedGroups, drawMembers, giftCircle } from "../draw";
 import { createMemoryStore } from "./memory-store";
 import { addDrawMember, createDrawRoom, getDrawMemberIdentity, getGiftAssignment, performDraw, removeDrawMember } from "./draws";
@@ -25,6 +25,19 @@ describe("draw math", () => {
 });
 
 describe("Acakin rooms", () => {
+  it("creates a large initial list in one batch and keeps its order", async () => {
+    const store = createMemoryStore();
+    const batch = vi.spyOn(store, "insertParticipantsWithEntries");
+    const individual = vi.spyOn(store, "upsertParticipant");
+    const names = Array.from({ length: 100 }, (_, index) => `Nama ${index + 1}`);
+    const { slug } = await createDrawRoom(store, { title: "Undian", mode: "wheel", names });
+    const snapshot = (await getRoomSnapshot(store, slug, "draw"))!;
+    expect(drawMembers(snapshot.entries).map((member) => member.name)).toEqual(names);
+    expect(snapshot.participants).toHaveLength(100);
+    expect(batch).toHaveBeenCalledOnce();
+    expect(individual).not.toHaveBeenCalled();
+  });
+
   it("creates a wheel, records numbered results, and can exclude previous winners", async () => {
     const store = createMemoryStore();
     const { slug, adminToken } = await createDrawRoom(store, {

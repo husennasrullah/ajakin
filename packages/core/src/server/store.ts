@@ -33,6 +33,11 @@ export interface RoomEntryInput extends EntryInput {
   participantId: string;
 }
 
+export interface ParticipantEntryInput extends EntryInput {
+  tokenHash: string;
+  name: string;
+}
+
 /**
  * Persistence for rooms. Two adapters: Supabase (real) and in-memory (local
  * development before Supabase is configured). Callers go through
@@ -46,6 +51,8 @@ export interface RoomStore {
   listEntries(roomId: string): Promise<PublicEntry[]>;
   /** Insert or rename the participant identified by `tokenHash` in the room. */
   upsertParticipant(roomId: string, tokenHash: string, name: string): Promise<StoredParticipant>;
+  /** Insert new participants and one entry each in batches. */
+  insertParticipantsWithEntries(roomId: string, kind: string, entries: ParticipantEntryInput[]): Promise<void>;
   /** Replace every entry of `kind` for the participant with `entries`. */
   replaceEntries(roomId: string, participantId: string, kind: string, entries: EntryInput[]): Promise<void>;
   /** Replace one private kind for the entire room in a single operation. */

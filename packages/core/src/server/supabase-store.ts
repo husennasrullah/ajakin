@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { PublicEntry, RoomStatus, RoomType } from "../types";
-import type { EntryInput, NewRoom, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
+import type { EntryInput, NewRoom, ParticipantEntryInput, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
 
 interface RoomRow {
   id: string;
@@ -106,6 +106,25 @@ export function createSupabaseStore(url: string, serviceRoleKey: string): RoomSt
         .single();
       if (error) throw new Error(error.message);
       return { id: data.id, name: data.name, tokenHash: data.token_hash };
+    },
+
+    async insertParticipantsWithEntries(roomId, kind, entries: ParticipantEntryInput[]) {
+      if (!entries.length) return;
+      const { data: participants, error: participantError } = await db
+        .from("participants")
+        .insert(entries.map(({ tokenHash, name }) => ({ room_id: roomId, token_hash: tokenHash, name })))
+        .select("id, token_hash");
+      if (participantError) throw new Error(participantError.message);
+      const ids = new Map(participants.map((participant) => [participant.token_hash, participant.id]));
+      if (ids.size !== entries.length) throw new Error("Incomplete participant batch insert");
+      const { error: entryError } = await db.from("entries").insert(entries.map((entry) => ({
+        room_id: roomId,
+        participant_id: ids.get(entry.tokenHash)!,
+        kind,
+        key: entry.key,
+        payload: entry.payload,
+      })));
+      if (entryError) throw new Error(entryError.message);
     },
 
     async replaceEntries(roomId, participantId, kind, entries: EntryInput[]) {

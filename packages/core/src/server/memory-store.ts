@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { PublicEntry } from "../types";
-import type { EntryInput, NewRoom, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
+import type { EntryInput, NewRoom, ParticipantEntryInput, RoomEntryInput, RoomPatch, RoomStore, StoredParticipant, StoredRoom } from "./store";
 
 interface StoredEntry extends PublicEntry {
   roomId: string;
@@ -70,6 +70,14 @@ export function createMemoryStore(): RoomStore {
       const p = { id: randomUUID(), name, tokenHash, roomId };
       data.participants.set(p.id, p);
       return { id: p.id, name, tokenHash };
+    },
+
+    async insertParticipantsWithEntries(roomId, kind, entries: ParticipantEntryInput[]) {
+      for (const entry of entries) {
+        const participantId = randomUUID();
+        data.participants.set(participantId, { id: participantId, roomId, name: entry.name, tokenHash: entry.tokenHash });
+        data.entries.push({ roomId, participantId, kind, key: entry.key, payload: structuredClone(entry.payload) });
+      }
     },
 
     async replaceEntries(roomId, participantId, kind, entries: EntryInput[]) {

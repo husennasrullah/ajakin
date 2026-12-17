@@ -79,7 +79,16 @@ export async function createDrawRoom(
     ...(date ? { date } : {}),
   };
   const created = await createRoomWithAdmin(store, { type: "draw", title, description: null, config: { ...config } });
-  for (const name of cleanNames) await addDrawMember(store, created.slug, { name, adminToken: created.adminToken });
+  if (cleanNames.length) {
+    const room = await requireRoom(store, created.slug);
+    await store.insertParticipantsWithEntries(room.id, MEMBER_KIND, cleanNames.map((name, index) => ({
+      name,
+      tokenHash: hashToken(generateToken()),
+      // Bulk inserts share a timestamp; the prefix keeps the typed order stable.
+      key: `${String(index).padStart(3, "0")}-${generateSlug(10)}`,
+      payload: { name },
+    })));
+  }
   return created;
 }
 
