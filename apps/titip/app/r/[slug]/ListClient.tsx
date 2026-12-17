@@ -9,7 +9,7 @@ import {
   type ListConfig,
   type RoomSnapshot,
 } from "@bareng/core";
-import { Check, Cross, ShareIcon, ShareSheet } from "@bareng/ui";
+import { Check, Cross, LoadingNotice, ShareIcon, ShareSheet } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
@@ -138,7 +138,9 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
   }
 
   async function toggle(id: string, bought: boolean) {
+    if (busy) return;
     setError(null);
+    setBusy(true);
     // Optimistic: the tick should feel instant, the next refresh confirms it.
     setSnap((s) => ({
       ...s,
@@ -150,32 +152,43 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
       await send("PATCH", `/api/rooms/${slug}/items/${id}`, { adminToken, bought });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
+    } finally {
+      await refresh();
+      setBusy(false);
     }
-    await refresh();
   }
 
   async function remove(id: string) {
+    if (busy) return;
     setError(null);
+    setBusy(true);
     try {
       await send("DELETE", `/api/rooms/${slug}/items/${id}`, { adminToken, participantToken: me?.participantToken });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menghapus.");
+    } finally {
+      await refresh();
+      setBusy(false);
     }
-    await refresh();
   }
 
   async function setClosed(value: boolean) {
+    if (busy) return;
     setError(null);
+    setBusy(true);
     try {
       await send("POST", `/api/rooms/${slug}/status`, { adminToken, closed: value });
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
+    } finally {
+      setBusy(false);
     }
   }
 
   return (
     <main className="flex flex-1 flex-col gap-4">
+      <LoadingNotice active={busy} />
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -left-14 size-[190px] rounded-full bg-accent" />
       <div className="relative flex items-center justify-between">
         <Logo />
@@ -293,7 +306,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
               >
                 <button
                   type="button"
-                  disabled={!adminToken}
+                  disabled={!adminToken || busy}
                   aria-pressed={it.bought}
                   aria-label={`Tandai ${it.name} sudah dibeli`}
                   onClick={() => toggle(it.id, !it.bought)}
@@ -322,6 +335,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
                     type="button"
                     aria-label={`Hapus ${it.name}`}
                     onClick={() => remove(it.id)}
+                    disabled={busy}
                     className="-mr-2 flex size-11 shrink-0 items-center justify-center rounded-[12px] text-faint"
                   >
                     <Cross size={16} />
@@ -349,6 +363,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
           <button
             type="button"
             onClick={() => setClosed(!closed)}
+            disabled={busy}
             className="pop-btn h-12 bg-white text-base shadow-pop-sm"
           >
             {closed ? "Buka daftar lagi" : "Tutup daftar"}

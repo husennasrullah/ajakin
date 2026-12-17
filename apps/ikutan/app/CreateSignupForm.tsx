@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, UsersIcon } from "@bareng/ui";
+import { ArrowRight, LoadingNotice, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { saveAdminToken } from "@/lib/local";
 
@@ -27,6 +27,7 @@ export function CreateSignupForm() {
     } catch (err) { setError(err instanceof Error ? err.message : "Gagal membuat daftar."); setBusy(false); }
   }
   return <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+    <LoadingNotice active={busy} label="Membuat link…" />
     <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 size-44 rounded-full bg-ground-deep" />
     <Logo />
     <div className="relative"><div className="flex items-center gap-1"><h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">Daftar ikut, tanpa list yang ketimpa.</h1><Image src="/mascot.png" alt="" width={112} height={112} priority className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" /></div><p className="mt-2 text-sm leading-[1.45] text-muted">Bikin daftar, bagikan link, dan lihat siapa yang masuk kuota.</p></div>

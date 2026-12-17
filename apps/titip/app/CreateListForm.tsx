@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { STORE_MAX } from "@bareng/core";
-import { ArrowRight } from "@bareng/ui";
+import { ArrowRight, LoadingNotice } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { loadLastName, saveAdminToken } from "@/lib/local";
 
@@ -41,6 +41,7 @@ export function CreateListForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+      <LoadingNotice active={busy} label="Membuat link…" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-[190px] rounded-full bg-accent" />
       <Logo />
 

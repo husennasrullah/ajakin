@@ -5,7 +5,7 @@ import {
   billBreakdown, billItems, billMembers, billPaymentStatus, formatPercent, formatRupiah,
   type BillConfig, type BillFinal, type BillMember, type RoomSnapshot,
 } from "@bareng/core";
-import { ArrowRight, Check, CopyIcon, Cross, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
+import { ArrowRight, Check, CopyIcon, Cross, LoadingNotice, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { MODE_COPY } from "@/lib/copy";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
@@ -232,6 +232,7 @@ export function BillClient({ initial }: { initial: RoomSnapshot }) {
 
   return (
     <main className="flex flex-1 flex-col gap-4">
+      <LoadingNotice active={busy} />
       <div className="relative flex items-center justify-between">
         <Logo />
         <button type="button" onClick={() => setShare({ open: true, isNew: false })} aria-label="Bagikan link" className="pop-btn size-11 rounded-[14px] bg-white shadow-pop-sm"><ShareIcon size={20} /></button>

@@ -9,7 +9,7 @@ import {
   type PollFinal,
   type RoomSnapshot,
 } from "@bareng/core";
-import { ArrowRight, Check, PlusIcon, ShareIcon, ShareSheet } from "@bareng/ui";
+import { ArrowRight, Check, LoadingNotice, PlusIcon, ShareIcon, ShareSheet } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
@@ -133,8 +133,9 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
   }
 
   async function addOption() {
-    if (!adding?.trim()) return;
+    if (busy || !adding?.trim()) return;
     setError(null);
+    setBusy(true);
     try {
       const option = await postJson(`/api/rooms/${slug}/options`, { adminToken, label: adding });
       await refresh();
@@ -142,21 +143,28 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
       pick(option.id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menambah pilihan.");
+    } finally {
+      setBusy(false);
     }
   }
 
   async function finalize(reopen: boolean) {
+    if (busy) return;
     setError(null);
+    setBusy(true);
     try {
       await postJson(`/api/rooms/${slug}/finalize`, { adminToken, reopen });
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
+    } finally {
+      setBusy(false);
     }
   }
 
   return (
     <main className="flex flex-1 flex-col gap-4">
+      <LoadingNotice active={busy} />
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -left-14 size-[190px] rounded-full bg-sky" />
       <div className="relative flex items-center justify-between">
         <Logo />
@@ -199,6 +207,7 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
             <button
               type="button"
               onClick={() => finalize(true)}
+              disabled={busy}
               className="h-11 self-start rounded-[14px] px-1 text-sm font-bold underline underline-offset-4"
             >
               Buka voting lagi
@@ -303,7 +312,7 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
               <button
                 type="button"
                 onClick={addOption}
-                disabled={!adding.trim()}
+                disabled={busy || !adding.trim()}
                 className="h-12 shrink-0 rounded-[14px] border-2 border-ink bg-white px-4 text-sm font-bold disabled:opacity-40"
               >
                 Tambah
@@ -330,6 +339,7 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
               <button
                 type="button"
                 onClick={() => finalize(false)}
+                disabled={busy}
                 className="pop-btn h-12 bg-white text-base shadow-pop-sm"
               >
                 Tutup voting

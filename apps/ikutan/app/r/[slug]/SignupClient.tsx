@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { formatDateLong, formatRupiah, formatTime, signupSeats, type RoomSnapshot, type SignupConfig } from "@bareng/core";
-import { ArrowRight, Check, CopyIcon, Cross, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
+import { ArrowRight, Check, CopyIcon, Cross, LoadingNotice, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
@@ -95,6 +95,7 @@ export function SignupClient({ initial }: { initial: RoomSnapshot }) {
   }
 
   return <main className="flex flex-1 flex-col gap-4">
+    <LoadingNotice active={busy} />
     <div className="relative flex items-center justify-between"><Logo /><button type="button" onClick={() => setShare({ open: true, isNew: false })} aria-label="Bagikan daftar" className="pop-btn size-11 rounded-[14px] bg-white shadow-pop-sm"><ShareIcon size={20} /></button></div>
     <section className="pop-card overflow-hidden bg-primary px-[18px] py-4 text-on-primary"><span className="mb-2 inline-block -rotate-2 rounded-full bg-accent px-2.5 py-1 text-[11px] font-extrabold text-ink uppercase">{room.status === "closed" ? "Pendaftaran ditutup" : confirmed.length >= config.quota ? "Kuota penuh" : "Pendaftaran buka"}</span><h1 className="break-words font-display text-[30px] leading-[1.04] font-extrabold tracking-[-1px]">{room.title}</h1><p className="mt-2 text-sm font-semibold text-white">{confirmed.length} dari {config.quota} kursi terisi{reserve.length ? ` · ${reserve.length} cadangan` : ""}</p></section>
 

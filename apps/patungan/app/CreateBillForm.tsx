@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import type { BillMode } from "@bareng/core";
-import { ArrowRight, GiftIcon, UsersIcon, UtensilsIcon } from "@bareng/ui";
+import { ArrowRight, GiftIcon, LoadingNotice, UsersIcon, UtensilsIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { MODE_COPY } from "@/lib/copy";
 import { loadLastName, saveAdminToken, saveMe } from "@/lib/local";
@@ -77,6 +77,7 @@ export function CreateBillForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+      <LoadingNotice active={busy} label="Membuat link…" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 size-44 rounded-full bg-cream-deep" />
       <Logo />
       <div className="relative">

@@ -52,4 +52,22 @@
   .pop-label {
     @apply text-xs font-bold tracking-[0.8px] text-muted uppercase;
   }
+  .pop-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: pop-spin 700ms linear infinite;
+  }
+}
+
+@keyframes pop-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-spinner { animation: none; }
 }

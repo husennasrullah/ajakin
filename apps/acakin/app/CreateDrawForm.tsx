@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import type { DrawMode } from "@bareng/core";
-import { ArrowRight, GiftIcon, Switch, UsersIcon, WheelIcon } from "@bareng/ui";
+import { ArrowRight, GiftIcon, LoadingNotice, Switch, UsersIcon, WheelIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { saveAdminToken } from "@/lib/local";
 
@@ -68,6 +68,7 @@ export function CreateDrawForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+      <LoadingNotice active={busy} label="Membuat link…" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 size-44 rounded-full bg-pink-deep" />
       <Logo />
       <div className="relative">

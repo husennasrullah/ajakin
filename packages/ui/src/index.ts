@@ -4,3 +4,4 @@ export * from "./Avatar";
 export * from "./ProductLogo";
 export * from "./ShareSheet";
 export * from "./Switch";
+export * from "./LoadingNotice";

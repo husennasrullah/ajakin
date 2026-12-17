@@ -19,7 +19,7 @@ import {
   type ScheduleConfig,
   type ScheduleFinal,
 } from "@bareng/core";
-import { ArrowRight, AvatarStack, CalendarIcon, Check, Cross, Question, ShareIcon, ShareSheet } from "@bareng/ui";
+import { ArrowRight, AvatarStack, CalendarIcon, Check, Cross, LoadingNotice, Question, ShareIcon, ShareSheet } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { buildIcs } from "@/lib/ics";
 import { loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
@@ -64,6 +64,7 @@ export function RoomClient({ initial }: { initial: RoomSnapshot }) {
   const [answers, setAnswers] = useState<Answers>({});
   const [view, setView] = useState<View>(initial.room.status === "closed" ? "hasil" : "isi");
   const [saving, setSaving] = useState(false);
+  const [finalizing, setFinalizing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [share, setShare] = useState<{ open: boolean; isNew: boolean }>({ open: false, isNew: false });
@@ -156,14 +157,17 @@ export function RoomClient({ initial }: { initial: RoomSnapshot }) {
   }
 
   async function finalize(slot: string | null) {
-    if (!adminToken) return;
+    if (!adminToken || finalizing) return;
     setError(null);
+    setFinalizing(true);
     try {
       await postJson(`/api/rooms/${slug}/finalize`, { adminToken, slot });
       await refresh();
       setView("hasil");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
+    } finally {
+      setFinalizing(false);
     }
   }
 
@@ -181,6 +185,7 @@ export function RoomClient({ initial }: { initial: RoomSnapshot }) {
 
   return (
     <main className="flex flex-1 flex-col gap-4">
+      <LoadingNotice active={saving || finalizing} />
       <div className="flex items-center justify-between">
         <Logo />
         <button
@@ -226,6 +231,7 @@ export function RoomClient({ initial }: { initial: RoomSnapshot }) {
               <button
                 type="button"
                 onClick={() => finalize(null)}
+                disabled={finalizing}
                 className="h-11 rounded-[14px] px-3 text-sm font-bold underline underline-offset-4"
               >
                 Buka voting lagi

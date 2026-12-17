@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import { MAX_OPTIONS, MIN_OPTIONS } from "@bareng/core";
-import { ArrowRight, Cross, PlusIcon, Switch } from "@bareng/ui";
+import { ArrowRight, Cross, LoadingNotice, PlusIcon, Switch } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { saveAdminToken } from "@/lib/local";
 
@@ -51,6 +51,7 @@ export function CreatePollForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+      <LoadingNotice active={busy} label="Membuat link…" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-[190px] rounded-full bg-sky" />
       <Logo />
 

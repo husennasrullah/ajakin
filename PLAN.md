@@ -318,6 +318,9 @@ Tidak butuh migrasi, dan link yang sudah tersebar tetap jalan.
 
 ### 10.2 Acakin
 
+- [x] Percepat pembuatan room dengan banyak nama awal: simpan peserta dan entry dalam dua batch database, bukan beberapa query per nama.
+- [x] Tampilkan indikator loading bersama saat aksi pengguna memakan waktu di keenam app.
+
 Pembeda dari situs roda biasa: **hasil diacak di server dan tercatat**, jadi satu grup melihat hasil yang sama, dan kocok ulang ketahuan ("Kocokan ke-3").
 
 **MVP**

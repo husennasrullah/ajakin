@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState } from "react";
 import { MAX_DATES, MAX_SLOTS } from "@bareng/core";
-import { ArrowRight } from "@bareng/ui";
+import { ArrowRight, LoadingNotice } from "@bareng/ui";
 import { Calendar } from "@/components/Calendar";
 import { TimePicker } from "@/components/TimePicker";
 import { Logo } from "@/components/Logo";
@@ -55,6 +55,7 @@ export function CreateEventForm({ today }: { today: string }) {
 
   return (
     <form onSubmit={submit} className="flex flex-1 flex-col gap-[18px]">
+      <LoadingNotice active={busy} label="Membuat link…" />
       <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-12 size-[190px] rounded-full bg-lemon" />
       <Logo />
 

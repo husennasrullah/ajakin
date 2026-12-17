@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { DRAW_KIND, drawMembers, formatDateLong, type DrawConfig, type DrawFinal, type RoomSnapshot } from "@bareng/core";
-import { ArrowRight, Check, CopyIcon, Cross, GiftIcon, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
+import { ArrowRight, Check, CopyIcon, Cross, GiftIcon, LoadingNotice, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
 import { WheelVisual } from "@/components/WheelVisual";
 import { WinnerDialog } from "@/components/WinnerDialog";
@@ -227,6 +227,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
 
   return (
     <main className="flex flex-1 flex-col gap-4">
+      <LoadingNotice active={busy} />
       <div className="relative flex items-center justify-between">
         <Logo />
         <button type="button" onClick={() => setShare({ open: true, isNew: false })} aria-label="Bagikan acakan" className="pop-btn size-11 rounded-[14px] bg-white shadow-pop-sm"><ShareIcon size={20} /></button>

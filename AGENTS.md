@@ -253,6 +253,7 @@ Answer colors are fixed: **Bisa = mint, Mungkin = lemon, Nggak bisa = coral.** D
 ### Motion
 - Only small, fast feedback: press (`active:translate` into shadow), `active:scale-90/95` on small toggles, 100–150ms transitions. No page transitions, bouncing, or looping animations.
 - Acakin's wheel spins about 3 seconds once per new draw (for the admin and for viewers when polling picks it up) and stops on the server's winner; reduced motion skips it. The winner then appears in a dialog with a single ~200ms scale/fade pop (`WinnerDialog`), also skipped under reduced motion.
+- A small loading spinner may loop only while a user action is pending. `LoadingNotice` appears after 250ms; reduced motion stops the spin.
 
 ### Accessibility (required)
 - Real `<button>`, `<a href>`, `<label htmlFor>`; never clickable `<div>`s.
