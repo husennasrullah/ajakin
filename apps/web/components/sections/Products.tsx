@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, BagIcon, CalendarIcon, CartIcon, UsersIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
+import { ArrowRight, BagIcon, CalendarIcon, CartIcon, PlusIcon, UsersIcon, UtensilsIcon, WheelIcon } from "@bareng/ui";
 import { ProductRail } from "@/components/ProductRail";
 import { Swoosh } from "@/components/Swoosh";
 import { PRODUCTS, type Product, type ProductKey } from "@/lib/products";
@@ -59,12 +59,15 @@ const LOOK: Record<
   },
 };
 
+/** Phones: --o/--a/--q come from ProductRail; side cards sink, tilt outward and shrink, so the row follows an arc. */
+const RAIL_CARD =
+  "flex w-[72vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] max-md:origin-bottom max-md:[opacity:calc(1_-_var(--a,0)*0.35)] max-md:[transform:translateY(calc(var(--q,0)*38px))_rotate(calc(var(--o,0)*8deg))_scale(calc(1_-_var(--a,0)*0.08))] max-md:will-change-transform md:w-auto md:max-w-none md:min-w-0";
+
 function ProductCard({ product, centered }: { product: Product; centered: boolean }) {
   const look = LOOK[product.key];
   const live = product.url !== null;
   return (
-    // Phones: --o/--a/--q come from ProductRail; side cards sink, tilt outward and shrink, so the row follows an arc.
-    <li className={`flex w-[72vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] bg-surface shadow-soft-lg max-md:origin-bottom max-md:[opacity:calc(1_-_var(--a,0)*0.35)] max-md:[transform:translateY(calc(var(--q,0)*38px))_rotate(calc(var(--o,0)*8deg))_scale(calc(1_-_var(--a,0)*0.08))] max-md:will-change-transform md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
+    <li className={`${RAIL_CARD} bg-surface shadow-soft-lg ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
       <div className={`relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 overflow-hidden px-5 py-4 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
         <span className="relative flex min-w-0 items-center gap-2.5">
@@ -111,6 +114,24 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
   );
 }
 
+/** Marks that more apps are coming. Not a product: no link, and not in the picker or footer. */
+function ComingSoonCard() {
+  return (
+    <li
+      className={`${RAIL_CARD} items-center justify-center gap-4 border-2 border-dashed border-violet-soft bg-ground-deep/60 px-6 py-8 text-center md:col-span-2 md:flex-row md:gap-6 md:text-left lg:col-span-3`}
+    >
+      <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-full bg-surface text-primary shadow-soft-sm">
+        <PlusIcon size={28} strokeWidth={2.6} />
+      </span>
+      <div className="flex min-w-0 flex-col items-center gap-2 md:items-start">
+        <span className="rounded-full bg-lemon-tint px-3 py-1 text-[11px] font-bold tracking-[0.8px] text-lemon-text uppercase">Segera hadir</span>
+        <h3 className="font-display text-[22px] leading-tight font-extrabold tracking-[-0.6px]">Aplikasi berikutnya</h3>
+        <p className="max-w-[320px] text-sm leading-normal text-muted">Masih ada urusan bareng lain yang lagi kami siapkan.</p>
+      </div>
+    </li>
+  );
+}
+
 export function Products() {
   return (
     <section id="produk" className="scroll-mt-4 bg-page">
@@ -144,6 +165,7 @@ export function Products() {
           {PRODUCTS.map((p, index) => (
             <ProductCard key={p.key} product={p} centered={PRODUCTS.length % 2 === 1 && index === PRODUCTS.length - 1} />
           ))}
+          <ComingSoonCard />
         </ProductRail>
       </div>
     </section>

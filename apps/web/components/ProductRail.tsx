@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 
 export interface RailItem {
   key: string;
@@ -89,7 +89,7 @@ export function ProductRail({ items, children }: { items: RailItem[]; children: 
         <p className="flex items-center justify-between text-xs font-semibold text-faint">
           <span>Geser untuk lihat aplikasi lain</span>
           <span>
-            <span className="text-ink">{current + 1}</span> / {items.length}
+            <span className="text-ink">{current + 1}</span> / {Children.count(children)}
           </span>
         </p>
       </div>
