@@ -170,6 +170,7 @@ docs/design/               Approved design files (visual source of truth) + READ
 - **Migrations are append-only.** New timestamped file in `supabase/migrations/`; never edit an applied one. The user applies migrations by pasting them into the Supabase SQL Editor; tell them exactly which file to run.
 - **RLS stays on with no anon policies.** The browser never talks to Supabase directly.
 - **Dates and times**: dates are ISO `YYYY-MM-DD`, handled in UTC; times are `HH:MM` in **WIB**; a slot key is `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM` (sorts chronologically as a string). "Today" = `todayWIB()`. Use helpers in `packages/core/src/dates.ts` and `slots.ts`; never `toLocaleDateString`/`Intl` for display (server and browser output differ → hydration bugs).
+- **Analytics**: every app's root `layout.tsx` renders `<Analytics />` from `@vercel/analytics/next` (cookie-free page views). It only reports once Web Analytics is enabled for that project in the Vercel dashboard. No other tracking, and nothing user-identifying goes to it.
 - **Rendering**: pages that depend on "today" or room data are `force-dynamic`. Next 16: `params` is a `Promise`; await it.
 - **TypeScript is strict** (`noUncheckedIndexedAccess` on). No `any`; narrow `unknown` input explicitly.
 - **Comments explain why**, not what. Keep them short.

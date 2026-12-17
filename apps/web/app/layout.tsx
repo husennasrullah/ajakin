@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Bricolage_Grotesque, Inter } from "next/font/google";
 import { BRAND_NAME } from "@bareng/ui";
 import { siteUrl } from "@/lib/site";
@@ -41,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-dvh overflow-x-clip font-sans antialiased">{children}</body>
+      <body className="min-h-dvh overflow-x-clip font-sans antialiased">{children}<Analytics /></body>
     </html>
   );
 }
