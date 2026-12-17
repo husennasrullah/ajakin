@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { OG_FONT, ogFonts } from "@bareng/ui/og";
 import { getRoomSnapshot, getStore } from "@bareng/core/server";
 
 export const size = { width: 1200, height: 630 };
@@ -14,7 +15,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#F1EDFF", padding: 56, position: "relative", fontFamily: "sans-serif" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#F1EDFF", padding: 56, position: "relative", fontFamily: OG_FONT }}>
         <div style={{ position: "absolute", top: -140, right: -100, width: 460, height: 460, borderRadius: 9999, background: "#FFD23F", display: "flex" }} />
         <div style={{ position: "absolute", top: 210, right: 90, width: 90, height: 90, borderRadius: 24, background: "#FF7A59", border: "6px solid #1B1736", transform: "rotate(18deg)", display: "flex" }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%", position: "relative" }}>
@@ -35,6 +36,6 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: await ogFonts() },
   );
 }

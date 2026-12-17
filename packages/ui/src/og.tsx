@@ -7,6 +7,8 @@ import { BRAND_NAME } from "./brand";
 // never from the client-safe "@bareng/ui" barrel.
 
 const INK = "#1B1736";
+/** Family name for ImageResponse styles; falls back to Satori's default if the files can't be read. */
+export const OG_FONT = "Bricolage Grotesque";
 const MUTED = "#4A4566";
 
 export interface ProductOgTheme {
@@ -35,7 +37,7 @@ export interface ProductOgCardProps {
 export function ProductOgCard({ name, headline, kicker, cta, theme, mascot }: ProductOgCardProps) {
   const long = headline.length > 34;
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", background: theme.ground, padding: 56, position: "relative", fontFamily: "sans-serif" }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", background: theme.ground, padding: 56, position: "relative", fontFamily: OG_FONT }}>
       <div style={{ position: "absolute", top: -150, right: -110, width: 480, height: 480, borderRadius: 9999, background: theme.accent, display: "flex" }} />
       {mascot && (
         // eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>
@@ -73,7 +75,31 @@ async function mascotDataUrl(): Promise<string | undefined> {
   }
 }
 
+type OgFont = { name: string; data: ArrayBuffer; weight: 600 | 800; style: "normal" };
+
+async function loadFont(url: URL, weight: 600 | 800): Promise<OgFont | null> {
+  try {
+    const buf = await readFile(url);
+    return { name: OG_FONT, data: buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer, weight, style: "normal" };
+  } catch (err) {
+    console.error("OG font missing, using default font", err);
+    return null;
+  }
+}
+
+/**
+ * Bricolage Grotesque (static TTF: Satori can't read woff2 or variable fonts).
+ * `new URL(..., import.meta.url)` lets the bundler ship the files with each app.
+ */
+export async function ogFonts(): Promise<OgFont[]> {
+  const fonts = await Promise.all([
+    loadFont(new URL("../fonts/BricolageGrotesque-SemiBold.ttf", import.meta.url), 600),
+    loadFont(new URL("../fonts/BricolageGrotesque-ExtraBold.ttf", import.meta.url), 800),
+  ]);
+  return fonts.filter((f): f is OgFont => f !== null);
+}
+
 export async function productOgImage(props: Omit<ProductOgCardProps, "mascot">): Promise<ImageResponse> {
-  const mascot = await mascotDataUrl();
-  return new ImageResponse(<ProductOgCard {...props} mascot={mascot} />, OG_SIZE);
+  const [mascot, fonts] = await Promise.all([mascotDataUrl(), ogFonts()]);
+  return new ImageResponse(<ProductOgCard {...props} mascot={mascot} />, { ...OG_SIZE, fonts });
 }

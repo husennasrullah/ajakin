@@ -178,7 +178,7 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 
 
 
-Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, font Bricolage di OG image (lihat `AGENTS.md`).
+Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling (lihat `AGENTS.md`).
 
 ### Sudah selesai: penguatan keamanan (17 Des 2026)
 
@@ -192,7 +192,8 @@ Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, font 
 - [x] Keenam app punya gambar OG halaman depan (maskot + warna app, `@bareng/ui/og`) dan gambar OG per room dengan judul room (Kapan Nih? tetap pakai gambarnya sendiri); `og:title`/`og:description` room ikut judul room.
 - [x] `robots.txt`, `sitemap.xml`, dan canonical halaman depan untuk landing dan keenam app (`/api/` di-disallow; room tetap `noindex`).
 - [x] Header keamanan di semua project: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
-- [ ] Halaman 404 landing masih default Next.js (bahasa Inggris); favicon.ico + manifest landing belum ada.
+- [x] Halaman 404 landing sendiri (bahasa Indonesia, tombol ke beranda), plus `favicon.ico`, `apple-icon.png`, dan web manifest landing.
+- [x] Gambar OG memakai font Bricolage Grotesque (TTF statis di `packages/ui/fonts`, lisensi OFL).
 
 ### Definisi selesai fase 1
 - Bisa dipakai end-to-end di HP tanpa login
