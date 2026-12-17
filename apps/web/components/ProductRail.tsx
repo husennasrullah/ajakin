@@ -23,29 +23,37 @@ export function ProductRail({ items, children }: { items: RailItem[]; children: 
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
+    const update = () => {
+      const cards = Array.from(list.children) as HTMLElement[];
+      const center = list.scrollLeft + list.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, i) => {
+        const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+        // Offset in card widths from the middle; the CSS turns it into the arc (see Products.tsx).
+        const o = Math.max(-1.6, Math.min(1.6, (card.offsetLeft + card.offsetWidth / 2 - center) / (card.offsetWidth + 16)));
+        card.style.setProperty("--o", reduce.matches ? "0" : o.toFixed(3));
+        card.style.setProperty("--a", reduce.matches ? "0" : Math.min(Math.abs(o), 1).toFixed(3));
+        card.style.setProperty("--q", reduce.matches ? "0" : (o * o).toFixed(3));
+      });
+      setCurrent(best);
+    };
     const onScroll = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const cards = Array.from(list.children) as HTMLElement[];
-        const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-        let best = 0;
-        let bestDist = Infinity;
-        cards.forEach((card, i) => {
-          const dist = Math.abs(card.offsetLeft - pad - list.scrollLeft);
-          if (dist < bestDist) {
-            bestDist = dist;
-            best = i;
-          }
-        });
-        // At the far end the last card can't snap to the start; treat it as current.
-        if (list.scrollLeft + list.clientWidth >= list.scrollWidth - 4) best = cards.length - 1;
-        setCurrent(best);
-      });
+      frame = requestAnimationFrame(update);
     };
+    update();
     list.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       list.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -54,9 +62,8 @@ export function ProductRail({ items, children }: { items: RailItem[]; children: 
     const list = listRef.current;
     const card = list?.children[i] as HTMLElement | undefined;
     if (!list || !card) return;
-    const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.scrollTo({ left: card.offsetLeft - pad, behavior: reduce ? "auto" : "smooth" });
+    list.scrollTo({ left: card.offsetLeft + card.offsetWidth / 2 - list.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
     setCurrent(i);
   };
 
@@ -89,7 +96,7 @@ export function ProductRail({ items, children }: { items: RailItem[]; children: 
 
       <ul
         ref={listRef}
-        className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pt-1 pb-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:p-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[calc((100vw-min(72vw,300px))/2)] pt-2 pb-12 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:p-0 lg:grid-cols-3 [&::-webkit-scrollbar]:hidden"
       >
         {children}
       </ul>

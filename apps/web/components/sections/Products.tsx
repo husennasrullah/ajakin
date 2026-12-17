@@ -63,7 +63,8 @@ function ProductCard({ product, centered }: { product: Product; centered: boolea
   const look = LOOK[product.key];
   const live = product.url !== null;
   return (
-    <li className={`flex w-[88%] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
+    // Phones: --o/--a/--q come from ProductRail; side cards sink, tilt outward and shrink, so the row follows an arc.
+    <li className={`flex w-[72vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] bg-white shadow-soft-lg max-md:origin-bottom max-md:[opacity:calc(1_-_var(--a,0)*0.35)] max-md:[transform:translateY(calc(var(--q,0)*38px))_rotate(calc(var(--o,0)*8deg))_scale(calc(1_-_var(--a,0)*0.08))] max-md:will-change-transform md:w-auto md:max-w-none md:min-w-0 ${centered ? "md:col-span-2 md:mx-auto md:w-[calc(50%-12px)]" : ""}`}>
       <div className={`relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 overflow-hidden px-5 py-4 ${look.head} ${look.onHead}`}>
         <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-8 size-32 rounded-full bg-white/15" />
         <span className="relative flex min-w-0 items-center gap-2.5">
