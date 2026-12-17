@@ -4,7 +4,7 @@ import { errorResponse, rateLimited, readJson } from "@/lib/api";
 
 /** Create a Titip list. Returns the public slug and the secret admin token. */
 export async function POST(req: Request) {
-  const limited = rateLimited(req, "create");
+  const limited = await rateLimited(req, "create");
   if (limited) return limited;
   try {
     const body = await readJson(req);

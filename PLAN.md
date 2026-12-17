@@ -173,12 +173,18 @@ Satu tabel `entries` dengan `payload` JSON dipakai oleh ketiga app:
 - Aktifkan "Include source files outside of the Root Directory" (default aktif), supaya `packages/*` ikut ke build.
 - Env kapan/sepakat/titip: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL` (URL project itu sendiri). Env web: `NEXT_PUBLIC_{KAPAN,SEPAKAT,TITIP}_URL`. Kunci diisi sendiri di dashboard Vercel.
 - Urutan: deploy `kapan` + uji grup nyata → deploy `web` (isi `NEXT_PUBLIC_KAPAN_URL`) → `sepakat` dan `titip` setelah dites → isi URL-nya di `web`, redeploy.
-- Nanti: "Ignored Build Step" (`npx turbo-ignore`) agar tiap push tidak membangun keempat project. Rate limiter di memori perlu dipindah ke store bersama sebelum launch. Vercel Hobby hanya untuk non-komersial.
+- Nanti: "Ignored Build Step" (`npx turbo-ignore`) agar tiap push tidak membangun keempat project. Vercel Hobby hanya untuk non-komersial.
 - Belum ada commit; Vercel butuh repo di GitHub, jadi commit pertama + push dibutuhkan lebih dulu.
 
 
 
-Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, rate limiter bersama (bukan di memori), font Bricolage di OG image (lihat `AGENTS.md`).
+Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, font Bricolage di OG image (lihat `AGENTS.md`).
+
+### Sudah selesai: penguatan keamanan (17 Des 2026)
+
+- [x] Next.js dinaikkan ke `16.5.2` di semua app dan paket terkait.
+- [x] Link admin baru Kapan Nih?, Sepakat, dan Titip memakai fragmen `#admin=`; link lama `?admin=` tetap diterima.
+- [x] Rate limit penulisan memakai fungsi Supabase atomik yang dibagi semua instance Vercel. Migrasi `supabase/migrations/20261217000000_shared_rate_limit.sql` diterapkan ke database live pada 17 Des 2026; alur create → jawab → edit → finalisasi diuji dan room uji dihapus. Penjadwalan pembersihan masih menyusul seperti komentar di file SQL.
 
 ### Definisi selesai fase 1
 - Bisa dipakai end-to-end di HP tanpa login

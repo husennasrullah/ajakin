@@ -281,7 +281,7 @@ Reuse the same components and tone with the app's own theme (above). Shared comp
 ## 6. Known gaps
 
 - Live updates poll every 5s (`RoomClient.tsx`). Moving to Supabase Realtime needs read policies or a broadcast channel (RLS currently denies the anon key everything).
-- The rate limiter is in-process memory: fine for one server, not for serverless scale. Move it to a shared store before launch.
+- Rate limits for writes use the atomic `consume_rate_limit` Supabase function across serverless instances. `supabase/migrations/20261217000000_shared_rate_limit.sql` was applied to the live database on 2026-12-17; without the function, writes return 503. Development without Supabase uses an in-memory fallback. Schedule `purge_expired_rate_limits` as noted in the migration.
 - The OG image uses the default font; load Bricolage Grotesque in `opengraph-image.tsx` for on-brand previews.
 - Admin can't edit an event yet (title/dates/times). See `PLAN.md` backlog.
 - Sepakat: core supports per-option links (`url`), hiding results until close (`hideResultsUntilClosed`, with `getRoomSnapshot(…, viewerToken)`), and closing with an explicit winner, but the UI and routes don't expose them yet. It also has no OG image or PWA manifest. Adding an option is read-modify-write on `rooms.config`, so two adds in the same instant can drop one.

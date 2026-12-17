@@ -11,7 +11,7 @@ export * from "./draws";
 export * from "./bills";
 export * from "./signups";
 export * from "./tokens";
-export { createRateLimiter } from "./rate-limit";
+export { createRateLimiter, allowRequest } from "./rate-limit";
 export { createMemoryStore } from "./memory-store";
 export { createSupabaseStore } from "./supabase-store";
 

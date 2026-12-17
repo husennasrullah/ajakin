@@ -3,7 +3,7 @@ import { getStore, removeDrawMember } from "@bareng/core/server";
 import { errorResponse, rateLimited, readJson } from "@/lib/api";
 
 export async function DELETE(req: Request, ctx: { params: Promise<{ slug: string; memberId: string }> }) {
-  const limited = rateLimited(req, "write");
+  const limited = await rateLimited(req, "write");
   if (limited) return limited;
   try {
     const { slug, memberId } = await ctx.params;

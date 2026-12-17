@@ -4,7 +4,7 @@ import { errorResponse, rateLimited, readJson } from "@/lib/api";
 
 /** Add an option: anyone if the poll allows it, otherwise the admin only. */
 export async function POST(req: Request, ctx: { params: Promise<{ slug: string }> }) {
-  const limited = rateLimited(req, "write");
+  const limited = await rateLimited(req, "write");
   if (limited) return limited;
   try {
     const { slug } = await ctx.params;

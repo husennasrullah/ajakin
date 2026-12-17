@@ -67,7 +67,8 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
   useEffect(() => {
     setOrigin(window.location.origin);
     const params = new URLSearchParams(window.location.search);
-    const urlAdmin = params.get("admin");
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    const urlAdmin = fragment.get("admin") ?? params.get("admin");
     if (urlAdmin) saveAdminToken(slug, urlAdmin);
     if (urlAdmin || params.has("baru")) window.history.replaceState(null, "", `/r/${slug}`);
     if (params.get("baru") === "1") setShare({ open: true, isNew: true });
@@ -377,7 +378,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
         onClose={() => setShare({ open: false, isNew: false })}
         title={room.title}
         link={link}
-        adminLink={adminToken ? `${link}?admin=${adminToken}` : null}
+        adminLink={adminToken ? `${link}#admin=${encodeURIComponent(adminToken)}` : null}
         message={`${room.title}: mau titip apa? Tulis di sini 👉 ${link}`}
         readyLabel="Daftar siap!"
         linkLabel="link daftar"

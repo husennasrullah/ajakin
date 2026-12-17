@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { RoomError, createRateLimiter } from "@bareng/core/server";
+import { RoomError, allowRequest } from "@bareng/core/server";
 
 const STATUS: Record<RoomError["code"], number> = {
   invalid: 400,
@@ -31,11 +31,12 @@ function clientIp(req: Request): string {
   return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
 }
 
-const createLimiter = createRateLimiter(10, 60 * 60 * 1000);
-const writeLimiter = createRateLimiter(60, 60 * 1000);
-
-export function rateLimited(req: Request, kind: "create" | "write"): NextResponse | null {
-  const allow = kind === "create" ? createLimiter : writeLimiter;
-  if (allow(clientIp(req))) return null;
+export async function rateLimited(req: Request, kind: "create" | "write"): Promise<NextResponse | null> {
+  try {
+    if (await allowRequest(clientIp(req), kind)) return null;
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ error: "Layanan sedang sibuk. Coba lagi sebentar ya." }, { status: 503 });
+  }
   return NextResponse.json({ error: "Kebanyakan permintaan. Tunggu sebentar ya." }, { status: 429 });
 }

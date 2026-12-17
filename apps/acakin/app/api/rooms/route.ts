@@ -3,7 +3,7 @@ import { createDrawRoom, getStore } from "@bareng/core/server";
 import { errorResponse, rateLimited, readJson } from "@/lib/api";
 
 export async function POST(req: Request) {
-  const limited = rateLimited(req, "create");
+  const limited = await rateLimited(req, "create");
   if (limited) return limited;
   try {
     const body = await readJson(req);

@@ -6,7 +6,7 @@ type Ctx = { params: Promise<{ slug: string; itemId: string }> };
 
 /** Shopper ticks an item as bought (or puts it back). */
 export async function PATCH(req: Request, ctx: Ctx) {
-  const limited = rateLimited(req, "write");
+  const limited = await rateLimited(req, "write");
   if (limited) return limited;
   try {
     const { slug, itemId } = await ctx.params;
@@ -20,7 +20,7 @@ export async function PATCH(req: Request, ctx: Ctx) {
 
 /** Owner removes their own item; the admin may remove any. */
 export async function DELETE(req: Request, ctx: Ctx) {
-  const limited = rateLimited(req, "write");
+  const limited = await rateLimited(req, "write");
   if (limited) return limited;
   try {
     const { slug, itemId } = await ctx.params;
