@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { DRAW_KIND, drawMembers, formatDateLong, type DrawConfig, type DrawFinal, type RoomSnapshot } from "@bareng/core";
 import { ArrowRight, Check, CopyIcon, Cross, GiftIcon, LoadingNotice, ShareIcon, ShareSheet, UsersIcon } from "@bareng/ui";
 import { Logo } from "@/components/Logo";
-import { WheelVisual } from "@/components/WheelVisual";
+import { WheelVisual, WHEEL_LABEL_LIMIT } from "@/components/WheelVisual";
 import { WinnerDialog } from "@/components/WinnerDialog";
 import { clearMe, loadAdminToken, loadLastName, loadMe, saveAdminToken, saveMe, type Me } from "@/lib/local";
 
@@ -255,6 +255,12 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
           onSpinEnd={finishSpin}
         />
       )}
+      {mode === "wheel" && members.length > WHEEL_LABEL_LIMIT && (
+        <p className="text-center text-xs text-muted">
+          {members.length} nama ikut. Label di roda terlalu rapat;{" "}
+          <a href="#daftar-nama" className="inline-flex min-h-11 items-center font-bold text-ink underline underline-offset-2">lihat semua nama</a>.
+        </p>
+      )}
 
       {mode !== "gift" && !adminToken && !result && !spinning && (
         <p className="text-center text-sm text-muted">{mode === "wheel" ? "Admin yang memutar roda." : "Admin yang membagi kelompok."} Hasilnya muncul otomatis di sini.</p>
@@ -290,7 +296,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
         </section>
       )}
 
-      <section className="pop-card p-4">
+      <section id="daftar-nama" className="pop-card p-4">
         <h2 className="flex items-center gap-2 font-display text-[20px] font-extrabold"><UsersIcon size={20} /> Nama yang ikut <span className="ml-auto text-sm font-sans text-muted">{members.length}</span></h2>
         {mode !== "gift" && !adminToken && (
           <p className="mt-1 text-sm text-muted">{!selfJoin ? "Daftar nama diatur admin." : myMember ? "Namamu sudah masuk. Hapus kalau batal ikut." : null}</p>

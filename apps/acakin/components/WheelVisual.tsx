@@ -12,7 +12,7 @@ const HUB = 24;
 const LABEL_OUTER = R - 12;
 const LABEL_INNER = HUB + 8;
 // Above this many slices names become unreadable, so only the colors remain.
-const LABEL_LIMIT = 24;
+export const WHEEL_LABEL_LIMIT = 24;
 
 const FILLS = [
   { fill: "var(--color-accent)", text: "var(--color-ink)" },
@@ -94,7 +94,7 @@ export function WheelVisual({
 
   const slice = count > 0 ? 360 / count : 360;
   const restRotation = winnerIndex >= 0 ? landingAngle(winnerIndex, count) : 0;
-  const showLabels = count <= LABEL_LIMIT;
+  const showLabels = count <= WHEEL_LABEL_LIMIT;
   const fontSize = count <= 6 ? 14 : count <= 10 ? 13 : count <= 16 ? 11 : 9;
   // Bold display glyphs average ~0.62em; keep names clear of the hub.
   const maxChars = Math.floor((LABEL_OUTER - LABEL_INNER) / (fontSize * 0.62));
