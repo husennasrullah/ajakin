@@ -307,7 +307,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
       {history.length > 0 && <section className="pop-card p-4"><h2 className="font-display text-[20px] font-extrabold">Riwayat kocokan</h2><ol className="mt-2 divide-y divide-ink/15">{history.map((entry) => <li key={entry.key} className="flex justify-between gap-3 py-2 text-sm"><span>Kocokan ke-{String(entry.payload.number)}</span><strong className="max-w-[60%] truncate">{mode === "wheel" ? String(entry.payload.winnerName) : mode === "groups" ? "Kelompok dibagi" : "Tukar kado dikocok"}</strong></li>)}</ol></section>}
 
       {error && <p role="alert" className="rounded-xl border-2 border-ink bg-coral/25 px-3 py-2 text-sm font-semibold">{error}</p>}
-      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 mt-auto h-[56px] bg-accent text-lg text-ink">{busy || spinning ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
+      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 z-10 mt-auto h-[56px] bg-accent text-lg text-ink disabled:opacity-100">{busy || spinning ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
 
       <WinnerDialog
         winner={celebrate}
