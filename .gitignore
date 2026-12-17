@@ -10,3 +10,5 @@ next-env.d.ts
 .env*.local
 .DS_Store
 .vercel
+/docs/social/barengin-intro/
+/docs/social/barengin-intro.zip
