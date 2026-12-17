@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: { default: "Patungan — urusan bayar bareng jadi jelas", template: "%s · Patungan" },
   description: "Bagi rata, split bill, atau urunan lewat satu link. Setiap orang tahu nominal dan status bayarnya.",
   applicationName: "Patungan",
+  openGraph: { title: "Patungan — urusan bayar bareng jadi jelas", description: "Bagi rata, split bill, atau urunan lewat satu link. Setiap orang tahu nominal dan status bayarnya.", siteName: "Patungan", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#fff8dc", width: "device-width", initialScale: 1, minimumScale: 1 };
 

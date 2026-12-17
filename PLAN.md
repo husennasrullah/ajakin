@@ -186,6 +186,14 @@ Catatan teknis yang juga menunggu: Supabase Realtime menggantikan polling, font 
 - [x] Link admin baru Kapan Nih?, Sepakat, dan Titip memakai fragmen `#admin=`; link lama `?admin=` tetap diterima.
 - [x] Rate limit penulisan memakai fungsi Supabase atomik yang dibagi semua instance Vercel. Migrasi `supabase/migrations/20261217000000_shared_rate_limit.sql` diterapkan ke database live pada 17 Des 2026; alur create → jawab → edit → finalisasi diuji dan room uji dihapus. Penjadwalan pembersihan masih menyusul seperti komentar di file SQL.
 
+### Sudah selesai: preview link, SEO, dan header (17 Des 2026)
+
+- [x] `og:image` landing sempat menunjuk `http://localhost:3003` karena `NEXT_PUBLIC_SITE_URL` kosong di Vercel. `siteUrl()` sekarang jatuh ke domain produksi kalau env kosong (landing dan keenam app).
+- [x] Keenam app punya gambar OG halaman depan (maskot + warna app, `@bareng/ui/og`) dan gambar OG per room dengan judul room (Kapan Nih? tetap pakai gambarnya sendiri); `og:title`/`og:description` room ikut judul room.
+- [x] `robots.txt`, `sitemap.xml`, dan canonical halaman depan untuk landing dan keenam app (`/api/` di-disallow; room tetap `noindex`).
+- [x] Header keamanan di semua project: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
+- [ ] Halaman 404 landing masih default Next.js (bahasa Inggris); favicon.ico + manifest landing belum ada.
+
 ### Definisi selesai fase 1
 - Bisa dipakai end-to-end di HP tanpa login
 - Preview link di WA tampil rapi
@@ -209,7 +217,8 @@ Sudah ada di core, belum di UI:
 - [ ] Link per pilihan (mis. Google Maps untuk tempat)
 - [ ] Sembunyikan hasil sampai voting ditutup
 - [x] Admin memilih pemenang manual saat seri
-- [ ] OG image + PWA manifest
+- [x] OG image
+- [ ] PWA manifest
 - [ ] Uji terhadap Supabase sungguhan dan deploy (butuh `apps/sepakat/.env.local`)
 
 Belum:
@@ -235,7 +244,8 @@ Belum:
 - [ ] Harga per item → total per orang (siapa harus bayar berapa)
 - [ ] Room bisa "dipakai ulang" (misal grup kos yang titip tiap minggu)
 - [ ] Edit nama/jumlah barang
-- [ ] OG image + PWA manifest
+- [x] OG image
+- [ ] PWA manifest
 - [ ] Di sini notifikasi lebih penting → evaluasi Web Push (PWA)
 
 ---

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: { default: "Acakin — roda, kelompok, tukar kado", template: "%s · Acakin" },
   description: "Bikin acakan bareng yang hasilnya tercatat dan bisa dibagikan lewat satu link.",
   applicationName: "Acakin",
+  openGraph: { title: "Acakin — roda, kelompok, tukar kado", description: "Bikin acakan bareng yang hasilnya tercatat dan bisa dibagikan lewat satu link.", siteName: "Acakin", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffeef6", width: "device-width", initialScale: 1, minimumScale: 1 };

@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: { default: "Sepakat — voting cepat bareng grup", template: "%s · Sepakat" },
   description: "Tulis pilihan, kirim link ke grup, biar temen-temen yang milih. Tanpa daftar, tanpa ribet.",
   applicationName: "Sepakat",
+  openGraph: { title: "Sepakat — voting cepat bareng grup", description: "Tulis pilihan, kirim link ke grup, biar temen-temen yang milih. Tanpa daftar, tanpa ribet.", siteName: "Sepakat", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

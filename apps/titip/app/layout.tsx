@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: { default: "Titip — daftar titipan belanja bareng", template: "%s · Titip" },
   description: "Satu daftar buat semua titipan. Temen-temen nulis, yang belanja tinggal centang. Tanpa daftar akun.",
   applicationName: "Titip",
+  openGraph: { title: "Titip — daftar titipan belanja bareng", description: "Satu daftar buat semua titipan. Temen-temen nulis, yang belanja tinggal centang. Tanpa daftar akun.", siteName: "Titip", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

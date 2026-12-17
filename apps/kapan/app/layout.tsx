@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: { default: "Kapan Nih? — cari tanggal kumpul bareng", template: "%s · Kapan Nih?" },
   description: "Pilih tanggal kandidat, kirim link ke grup, biar temen-temen yang milih. Tanpa daftar, tanpa ribet.",
   applicationName: "Kapan Nih?",
+  openGraph: { title: "Kapan Nih? — cari tanggal kumpul bareng", description: "Pilih tanggal kandidat, kirim link ke grup, biar temen-temen yang milih. Tanpa daftar, tanpa ribet.", siteName: "Kapan Nih?", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Kapan Nih?", statusBarStyle: "default" },
 };
 

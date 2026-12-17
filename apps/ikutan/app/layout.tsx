@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   title: { default: "Ikutan — daftar kegiatan bareng", template: "%s · Ikutan" },
   description: "Daftar ikut kegiatan lewat satu link. Kuota dan antrean cadangan tertata otomatis.",
   applicationName: "Ikutan",
+  openGraph: { title: "Ikutan — daftar kegiatan bareng", description: "Daftar ikut kegiatan lewat satu link. Kuota dan antrean cadangan tertata otomatis.", siteName: "Ikutan", type: "website", locale: "id_ID" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#eaf4ff", width: "device-width", initialScale: 1, minimumScale: 1 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

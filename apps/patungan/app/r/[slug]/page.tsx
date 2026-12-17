@@ -10,7 +10,10 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const snapshot = await getRoomSnapshot(getStore(), slug, "bill");
-  return snapshot ? { title: snapshot.room.title, description: `${MODE_COPY[(snapshot.room.config as unknown as BillConfig).mode]?.joinButton ?? "Ikut patungan"} "${snapshot.room.title}".`, robots: { index: false, follow: false } } : { title: "Patungan tidak ditemukan" };
+  if (!snapshot) return { title: "Patungan tidak ditemukan" };
+  const title = snapshot.room.title;
+  const description = `${MODE_COPY[(snapshot.room.config as unknown as BillConfig).mode]?.joinButton ?? "Ikut patungan"} "${title}".`;
+  return { title, description, openGraph: { title, description, type: "website", locale: "id_ID" }, robots: { index: false, follow: false } };
 }
 export default async function RoomPage({ params }: Props) {
   const { slug } = await params;
