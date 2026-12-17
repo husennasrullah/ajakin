@@ -70,7 +70,7 @@ export const PRODUCTS: Product[] = [
     name: "Acakin",
     job: "Acak Bareng",
     short: "Putar roda, bagi kelompok, atau tukar kado bersama.",
-    desc: "Putar roda, bagi kelompok, atau tukar kado. Hasil kocokan tercatat dan bisa dibagikan ke grup.",
+    desc: "Putar roda, bagi kelompok, atau tukar kado. Hasil acakan tercatat dan bisa dibagikan ke grup.",
     uses: ["Arisan", "Bagi tim", "Tukar kado"],
     url: urls.acakin,
   },

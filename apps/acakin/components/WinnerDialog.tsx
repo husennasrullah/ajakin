@@ -41,7 +41,7 @@ export function WinnerDialog({
             <Cross size={18} />
           </button>
           <span className="winner-sticker inline-block -rotate-3 rounded-full border-2 border-ink bg-accent px-3 py-1 text-[11px] font-extrabold tracking-[0.6px] text-ink uppercase">
-            Kocokan ke-{winner.number}
+            Acakan ke-{winner.number}
           </span>
           <p className="mt-4 text-sm font-semibold">Yang terpilih</p>
           <h2 id="winner-title" className="mt-1 break-words font-display text-[44px] leading-none font-extrabold tracking-[-1.2px]">

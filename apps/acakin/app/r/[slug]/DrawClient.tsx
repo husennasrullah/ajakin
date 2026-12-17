@@ -62,9 +62,9 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
   const drawNumber = result?.number;
   const meToken = me?.participantToken;
   const shareMessage = mode === "wheel" && result?.winnerName
-    ? `Hasil kocokan ke-${result.number} untuk "${room.title}": ${result.winnerName}. Lihat di ${link}`
+    ? `Hasil acakan ke-${result.number} untuk "${room.title}": ${result.winnerName}. Lihat di ${link}`
     : mode === "groups" && result?.groups
-      ? `Hasil kocokan ke-${result.number} untuk "${room.title}":\n${result.groups.map((group, index) => `Kelompok ${index + 1}: ${group.join(", ")}`).join("\n")}\n${link}`
+      ? `Hasil acakan ke-${result.number} untuk "${room.title}":\n${result.groups.map((group, index) => `Kelompok ${index + 1}: ${group.join(", ")}`).join("\n")}\n${link}`
       : `Ikut acakan "${room.title}" di sini: ${link}`;
 
   const refresh = useCallback(async () => {
@@ -236,7 +236,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
       <section className="pop-card overflow-hidden bg-primary px-[18px] py-4 text-on-primary">
         <span className="mb-2 inline-block -rotate-2 rounded-full bg-accent px-2.5 py-1 text-[11px] font-extrabold text-ink uppercase">{mode === "wheel" ? "Roda" : mode === "groups" ? "Bagi kelompok" : "Tukar kado"}</span>
         <h1 className="break-words font-display text-[30px] leading-[1.04] font-extrabold tracking-[-1px]">{room.title}</h1>
-        <p className="mt-2 text-sm font-semibold">{members.length} nama sudah ikut{mode === "gift" ? room.status === "closed" ? " · hasil sudah dikocok" : " · menunggu kocokan" : ""}</p>
+        <p className="mt-2 text-sm font-semibold">{members.length} nama sudah ikut{mode === "gift" ? room.status === "closed" ? " · hasil sudah diacak" : " · menunggu diacak" : ""}</p>
       </section>
 
       {mode === "gift" && (config.budget !== undefined || config.date) && (
@@ -268,7 +268,7 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
 
       {result && !spinning && (
         <section className="pop-card bg-primary px-5 py-5 text-center text-on-primary" aria-live="polite">
-          <span className="inline-block rounded-full bg-accent px-3 py-1 text-[11px] font-extrabold text-ink uppercase">Kocokan ke-{result.number}</span>
+          <span className="inline-block rounded-full bg-accent px-3 py-1 text-[11px] font-extrabold text-ink uppercase">Acakan ke-{result.number}</span>
           {mode === "wheel" && <><h2 className="mt-2 break-words font-display text-[42px] leading-none font-extrabold">{result.winnerName}!</h2><p className="mt-2 text-sm">Nama ini terpilih dari roda.</p></>}
           {mode === "groups" && <div className="mt-3 grid gap-2 text-left">{result.groups?.map((group, index) => <div key={index} className="rounded-xl border-2 border-ink bg-white p-3 text-ink"><strong>Kelompok {index + 1}</strong><p className="mt-1 break-words text-sm">{group.join(", ")}</p></div>)}</div>}
           {mode === "gift" && (gift ? <><h2 className="mt-3 break-words font-display text-[32px] leading-tight font-extrabold">Kado untuk {gift.target.name}</h2>{gift.target.wishlist && <p className="mt-2 text-sm">Wishlist: {gift.target.wishlist}</p>}</> : <p className="mt-3 text-sm">Buka link pribadimu untuk melihat penerima kadomu.</p>)}
@@ -304,10 +304,10 @@ export function DrawClient({ initial }: { initial: RoomSnapshot }) {
         {members.length ? <ul className="mt-2 max-h-80 divide-y divide-ink/15 overflow-y-auto overscroll-contain">{members.map((member) => <li key={member.id} className="flex min-w-0 items-center gap-2 py-2.5"><div className="min-w-0 flex-1"><strong className="block break-words text-sm">{member.name}{me?.participantId === member.participantId && <span className="font-normal text-muted"> (kamu)</span>}</strong>{mode === "gift" && member.wishlist && <p className="break-words text-xs text-muted">Wishlist: {member.wishlist}</p>}</div>{(!!adminToken || me?.participantId === member.participantId) && <button type="button" onClick={() => void remove(member.id)} disabled={busy} aria-label={`Hapus ${member.name}`} className="flex size-11 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-white"><Cross size={17} /></button>}</li>)}</ul> : <p className="mt-2 text-sm text-muted">{selfJoin ? "Belum ada nama. Bagikan link supaya teman ikut!" : adminToken ? "Belum ada nama. Tambahkan lewat form di atas." : "Belum ada nama dari admin."}</p>}
       </section>
 
-      {history.length > 0 && <section className="pop-card p-4"><h2 className="font-display text-[20px] font-extrabold">Riwayat kocokan</h2><ol className="mt-2 divide-y divide-ink/15">{history.map((entry) => <li key={entry.key} className="flex justify-between gap-3 py-2 text-sm"><span>Kocokan ke-{String(entry.payload.number)}</span><strong className="max-w-[60%] truncate">{mode === "wheel" ? String(entry.payload.winnerName) : mode === "groups" ? "Kelompok dibagi" : "Tukar kado dikocok"}</strong></li>)}</ol></section>}
+      {history.length > 0 && <section className="pop-card p-4"><h2 className="font-display text-[20px] font-extrabold">Riwayat acakan</h2><ol className="mt-2 divide-y divide-ink/15">{history.map((entry) => <li key={entry.key} className="flex justify-between gap-3 py-2 text-sm"><span>Acakan ke-{String(entry.payload.number)}</span><strong className="max-w-[60%] truncate">{mode === "wheel" ? String(entry.payload.winnerName) : mode === "groups" ? "Kelompok dibagi" : "Tukar kado diacak"}</strong></li>)}</ol></section>}
 
       {error && <p role="alert" className="rounded-xl border-2 border-ink bg-coral/25 px-3 py-2 text-sm font-semibold">{error}</p>}
-      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 z-10 mt-auto h-[56px] bg-accent text-lg text-ink disabled:opacity-100">{busy || spinning ? "Mengocok…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah dikocok" : "Kocok tukar kado"}</button>}
+      {adminToken && <button type="button" onClick={() => void draw()} disabled={busy || spinning || !canDraw} className="pop-btn sticky bottom-4 z-10 mt-auto h-[56px] bg-accent text-lg text-ink disabled:opacity-100">{busy || spinning ? "Mengacak…" : mode === "wheel" ? "Putar roda" : mode === "groups" ? "Bagi kelompok" : room.status === "closed" ? "Tukar kado sudah diacak" : "Acak tukar kado"}</button>}
 
       <WinnerDialog
         winner={celebrate}

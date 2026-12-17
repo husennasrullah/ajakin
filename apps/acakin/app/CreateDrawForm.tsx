@@ -31,7 +31,7 @@ const MODE_COPY: Record<DrawMode, { heading: string; description: string; titleL
   },
   gift: {
     heading: "Tukar kado, tetap rahasia.",
-    description: "Ajak teman bergabung, lalu kocok penerima kado secara rahasia.",
+    description: "Ajak teman bergabung, lalu acak penerima kado secara rahasia.",
     titleLabel: "Tukar kado untuk acara apa?",
     titlePlaceholder: "Tukar kado akhir tahun",
     titleError: "Isi judul tukar kadonya dulu ya.",
@@ -159,7 +159,7 @@ export function CreateDrawForm() {
 
       {mode === "gift" && (
         <>
-          <p className="rounded-xl border-2 border-ink bg-white px-3 py-2.5 text-sm text-muted">Setelah room dibuat, teman bergabung sendiri dengan nama dan wishlist. Minimal 3 orang sebelum dikocok.</p>
+          <p className="rounded-xl border-2 border-ink bg-white px-3 py-2.5 text-sm text-muted">Setelah room dibuat, teman bergabung sendiri dengan nama dan wishlist. Minimal 3 orang sebelum diacak.</p>
           <div className="flex flex-col gap-1.5"><label htmlFor="budget" className="pop-label">Budget per kado (opsional)</label><input id="budget" className="pop-input" type="number" inputMode="numeric" min={0} max={1000000000} placeholder="Contoh: 50000" value={budget} onChange={(event) => setBudget(event.target.value)} /></div>
           <div className="flex flex-col gap-1.5"><label htmlFor="date" className="pop-label">Hari tukar kado (opsional)</label><input id="date" className="pop-input" type="date" value={date} onChange={(event) => setDate(event.target.value)} /></div>
         </>

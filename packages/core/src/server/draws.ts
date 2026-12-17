@@ -180,7 +180,7 @@ export async function performDraw(store: RoomStore, slug: string, adminToken: un
   const room = await requireRoom(store, slug);
   const config = requireDraw(room);
   if (!isAdmin(room, adminToken)) throw new RoomError("forbidden", "Link admin tidak valid.");
-  if (config.mode === "gift" && room.status === "closed") throw new RoomError("closed", "Tukar kado sudah dikocok.");
+  if (config.mode === "gift" && room.status === "closed") throw new RoomError("closed", "Tukar kado sudah diacak.");
   const entries = await store.listEntries(room.id);
   const members = drawMembers(entries);
   const minimum = config.mode === "gift" ? 3 : 2;
@@ -231,7 +231,7 @@ export async function getGiftAssignment(
   const config = requireDraw(room);
   if (config.mode !== "gift") throw new RoomError("not_found", "Tukar kado tidak ditemukan.");
   const number = finalNumber(room);
-  if (room.status !== "closed" || number === undefined) throw new RoomError("closed", "Tukar kado belum dikocok.");
+  if (room.status !== "closed" || number === undefined) throw new RoomError("closed", "Tukar kado belum diacak.");
   const participant = typeof participantToken === "string"
     ? (await store.listParticipants(room.id)).find((p) => tokenMatches(participantToken, p.tokenHash))
     : undefined;
