@@ -14,6 +14,30 @@ const MODES: { mode: DrawMode; label: string; icon: typeof WheelIcon }[] = [
   { mode: "gift", label: "Tukar kado", icon: GiftIcon },
 ];
 
+const MODE_COPY: Record<DrawMode, { heading: string; description: string; titleLabel: string; titlePlaceholder: string; titleError: string }> = {
+  wheel: {
+    heading: "Biar acakannya adil.",
+    description: "Masukkan nama atau pilihan, lalu putar bareng lewat satu link.",
+    titleLabel: "Judul roda",
+    titlePlaceholder: "Siapa yang presentasi duluan?",
+    titleError: "Isi judul rodanya dulu ya.",
+  },
+  groups: {
+    heading: "Bagi kelompok, tanpa debat.",
+    description: "Masukkan nama, atur pembagian, lalu bagikan hasilnya.",
+    titleLabel: "Judul pembagian kelompok",
+    titlePlaceholder: "Bagi tim futsal Sabtu",
+    titleError: "Isi judul pembagian kelompok dulu ya.",
+  },
+  gift: {
+    heading: "Tukar kado, tetap rahasia.",
+    description: "Ajak teman bergabung, lalu kocok penerima kado secara rahasia.",
+    titleLabel: "Judul tukar kado",
+    titlePlaceholder: "Tukar kado akhir tahun",
+    titleError: "Isi judul tukar kadonya dulu ya.",
+  },
+};
+
 export function CreateDrawForm() {
   const router = useRouter();
   const [mode, setMode] = useState<DrawMode>("wheel");
@@ -28,11 +52,12 @@ export function CreateDrawForm() {
   const [date, setDate] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const copy = MODE_COPY[mode];
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
-    if (!title.trim()) return setError("Isi judul acakannya dulu ya.");
+    if (!title.trim()) return setError(copy.titleError);
     const initialNames = names.split(/\r?\n/).map((name) => name.trim()).filter(Boolean);
     const lockedList = mode !== "gift" && !selfJoin[mode];
     if (lockedList && initialNames.length < 2) {
@@ -73,10 +98,10 @@ export function CreateDrawForm() {
       <Logo />
       <div className="relative">
         <div className="flex items-center gap-1">
-          <h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">Biar acakannya adil.</h1>
+          <h1 className="min-w-0 flex-1 font-display text-[clamp(29px,8vw,36px)] leading-[1.02] font-extrabold tracking-[-1.2px]">{copy.heading}</h1>
           <Image src="/mascot.png" alt="" width={112} height={112} priority className="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" />
         </div>
-        <p className="mt-2 text-sm leading-[1.45] text-muted">Bikin roda, bagi tim, atau tukar kado. Satu link buat semua.</p>
+        <p className="mt-2 text-sm leading-[1.45] text-muted">{copy.description}</p>
       </div>
 
       <fieldset>
@@ -98,8 +123,8 @@ export function CreateDrawForm() {
       </fieldset>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="title" className="pop-label">Judul acakan</label>
-        <input id="title" className="pop-input" placeholder={mode === "gift" ? "Kado akhir tahun" : "Siapa yang presentasi duluan?"} value={title} maxLength={80} onChange={(event) => setTitle(event.target.value)} />
+        <label htmlFor="title" className="pop-label">{copy.titleLabel}</label>
+        <input id="title" className="pop-input" placeholder={copy.titlePlaceholder} value={title} maxLength={80} onChange={(event) => setTitle(event.target.value)} />
       </div>
 
       {mode !== "gift" && (

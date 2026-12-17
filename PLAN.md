@@ -321,6 +321,7 @@ Tidak butuh migrasi, dan link yang sudah tersebar tetap jalan.
 - [x] Percepat pembuatan room dengan banyak nama awal: simpan peserta dan entry dalam dua batch database, bukan beberapa query per nama.
 - [x] Tampilkan indikator loading bersama saat aksi pengguna memakan waktu di keenam app.
 - [x] Jelaskan ketika roda berisi lebih dari 24 nama dan sediakan tautan ke daftar lengkap; label di irisan terlalu rapat untuk dibaca.
+- [x] Bedakan judul, penjelasan, dan contoh isian form Acakin untuk mode roda, bagi kelompok, dan tukar kado.
 
 Pembeda dari situs roda biasa: **hasil diacak di server dan tercatat**, jadi satu grup melihat hasil yang sama, dan kocok ulang ketahuan ("Kocokan ke-3").
 
