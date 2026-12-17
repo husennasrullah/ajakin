@@ -118,7 +118,32 @@ export async function setItemBought(
   if (!isAdmin(room, adminToken)) throw new RoomError("forbidden", "Cuma pembeli yang bisa menandai barang.");
   if (typeof bought !== "boolean") throw new RoomError("invalid", "Status tidak valid.");
   const item = await findItem(store, room, itemId);
-  await store.updateEntryPayload(room.id, ITEM_KIND, item.key, { ...item.payload, bought });
+  // Bought and unavailable exclude each other.
+  await store.updateEntryPayload(room.id, ITEM_KIND, item.key, {
+    ...item.payload,
+    bought,
+    ...(bought ? { unavailable: false } : {}),
+  });
+}
+
+/** Shopper (admin) marks an item as not found at the store, or undoes it. Still allowed after the list is closed. */
+export async function setItemUnavailable(
+  store: RoomStore,
+  slug: string,
+  adminToken: unknown,
+  itemId: unknown,
+  unavailable: unknown,
+): Promise<void> {
+  const room = await requireRoom(store, slug);
+  requireList(room);
+  if (!isAdmin(room, adminToken)) throw new RoomError("forbidden", "Cuma pembeli yang bisa menandai barang.");
+  if (typeof unavailable !== "boolean") throw new RoomError("invalid", "Status tidak valid.");
+  const item = await findItem(store, room, itemId);
+  await store.updateEntryPayload(room.id, ITEM_KIND, item.key, {
+    ...item.payload,
+    unavailable,
+    ...(unavailable ? { bought: false } : {}),
+  });
 }
 
 export interface RemoveItemInput {

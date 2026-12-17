@@ -13,6 +13,8 @@ export interface ListItem {
   qty: number;
   note?: string;
   bought: boolean;
+  /** The shopper could not find it at the store. Never true together with `bought`. */
+  unavailable: boolean;
   /** Participant who asked for it. */
   ownerId: string;
   ownerName: string;
@@ -22,6 +24,7 @@ export interface ListSummary {
   /** Oldest first (the order items were added). */
   items: ListItem[];
   done: number;
+  unavailable: number;
   total: number;
 }
 
@@ -31,7 +34,7 @@ export function summarizeList(participants: PublicParticipant[], entries: Public
   for (const e of entries) {
     if (e.kind !== ITEM_KIND) continue;
     const ownerName = names.get(e.participantId);
-    const p = e.payload as { name?: unknown; qty?: unknown; note?: unknown; bought?: unknown };
+    const p = e.payload as { name?: unknown; qty?: unknown; note?: unknown; bought?: unknown; unavailable?: unknown };
     if (ownerName === undefined || typeof p.name !== "string") continue;
     items.push({
       id: e.key,
@@ -39,9 +42,15 @@ export function summarizeList(participants: PublicParticipant[], entries: Public
       qty: typeof p.qty === "number" && p.qty >= 1 ? p.qty : 1,
       ...(typeof p.note === "string" && p.note ? { note: p.note } : {}),
       bought: p.bought === true,
+      unavailable: p.bought !== true && p.unavailable === true,
       ownerId: e.participantId,
       ownerName,
     });
   }
-  return { items, done: items.filter((i) => i.bought).length, total: items.length };
+  return {
+    items,
+    done: items.filter((i) => i.bought).length,
+    unavailable: items.filter((i) => i.unavailable).length,
+    total: items.length,
+  };
 }

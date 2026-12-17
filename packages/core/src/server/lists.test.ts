@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { MAX_ITEMS, summarizeList } from "../list";
 import { createMemoryStore } from "./memory-store";
-import { addItem, createListRoom, removeItem, setItemBought, setListClosed } from "./lists";
+import { addItem, createListRoom, removeItem, setItemBought, setItemUnavailable, setListClosed } from "./lists";
 import { RoomError, createScheduleRoom, getRoomSnapshot } from "./rooms";
 
 beforeEach(() => {
@@ -103,6 +103,37 @@ describe("setItemBought", () => {
     await setListClosed(store, slug, adminToken, true);
     await setItemBought(store, slug, adminToken, itemId, true);
     expect((await items(store, slug)).done).toBe(1);
+  });
+});
+
+describe("setItemUnavailable", () => {
+  it("lets only the admin mark an item as not at the store, also after closing", async () => {
+    const { store, slug, adminToken } = await setup();
+    const { itemId, participantToken } = await addItem(store, slug, { name: "Sari", item: "Telur" });
+
+    await expect(setItemUnavailable(store, slug, participantToken, itemId, true)).rejects.toMatchObject({
+      code: "forbidden",
+    });
+    await expect(setItemUnavailable(store, slug, adminToken, itemId, "yes")).rejects.toThrow(RoomError);
+    await expect(setItemUnavailable(store, slug, adminToken, "nope", true)).rejects.toMatchObject({
+      code: "not_found",
+    });
+
+    await setListClosed(store, slug, adminToken, true);
+    await setItemUnavailable(store, slug, adminToken, itemId, true);
+    expect(await items(store, slug)).toMatchObject({ done: 0, unavailable: 1, total: 1 });
+    await setItemUnavailable(store, slug, adminToken, itemId, false);
+    expect((await items(store, slug)).unavailable).toBe(0);
+  });
+
+  it("keeps bought and unavailable mutually exclusive", async () => {
+    const { store, slug, adminToken } = await setup();
+    const { itemId } = await addItem(store, slug, { name: "Sari", item: "Telur" });
+    await setItemBought(store, slug, adminToken, itemId, true);
+    await setItemUnavailable(store, slug, adminToken, itemId, true);
+    expect(await items(store, slug)).toMatchObject({ done: 0, unavailable: 1 });
+    await setItemBought(store, slug, adminToken, itemId, true);
+    expect(await items(store, slug)).toMatchObject({ done: 1, unavailable: 0 });
   });
 });
 

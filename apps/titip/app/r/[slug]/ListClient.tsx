@@ -138,19 +138,23 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
     }
   }
 
-  async function toggle(id: string, bought: boolean) {
+  /** Tick an item as bought, or mark it as not at the store. The two exclude each other. */
+  async function mark(id: string, field: "bought" | "unavailable", value: boolean) {
     if (busy) return;
     setError(null);
     setBusy(true);
-    // Optimistic: the tick should feel instant, the next refresh confirms it.
+    const other = field === "bought" ? "unavailable" : "bought";
+    // Optimistic: the tap should feel instant, the next refresh confirms it.
     setSnap((s) => ({
       ...s,
       entries: s.entries.map((en) =>
-        en.kind === ITEM_KIND && en.key === id ? { ...en, payload: { ...en.payload, bought } } : en,
+        en.kind === ITEM_KIND && en.key === id
+          ? { ...en, payload: { ...en.payload, [field]: value, ...(value ? { [other]: false } : {}) } }
+          : en,
       ),
     }));
     try {
-      await send("PATCH", `/api/rooms/${slug}/items/${id}`, { adminToken, bought });
+      await send("PATCH", `/api/rooms/${slug}/items/${id}`, { adminToken, [field]: value });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
     } finally {
@@ -215,7 +219,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
           {room.title}
         </h1>
         <span className="relative text-[13px] font-semibold">
-          {list.total === 0 ? "Belum ada titipan" : `${list.done} dari ${list.total} sudah dibeli`}
+          {list.total === 0 ? "Belum ada titipan" : `${list.done} dari ${list.total} sudah dibeli${list.unavailable ? ` · ${list.unavailable} nggak ada` : ""}`}
           {closed && " · daftar ditutup"}
         </span>
       </section>
@@ -310,7 +314,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
                   disabled={!adminToken || busy}
                   aria-pressed={it.bought}
                   aria-label={`Tandai ${it.name} sudah dibeli`}
-                  onClick={() => toggle(it.id, !it.bought)}
+                  onClick={() => mark(it.id, "bought", !it.bought)}
                   className={`flex size-7 shrink-0 items-center justify-center rounded-[9px] border-[2.5px] border-ink ${
                     it.bought ? "bg-mint" : "bg-white"
                   } ${adminToken ? "cursor-pointer" : "cursor-default"}`}
@@ -318,7 +322,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
                   {it.bought && <Check size={16} strokeWidth={3.2} />}
                 </button>
                 <span className="flex min-w-0 flex-1 flex-col">
-                  <span className={`truncate text-[15px] font-semibold ${it.bought ? "text-faint line-through" : ""}`}>
+                  <span className={`truncate text-[15px] font-semibold ${it.bought || it.unavailable ? "text-faint line-through" : ""}`}>
                     {it.name}
                   </span>
                   <span className="truncate text-xs text-muted">
@@ -330,6 +334,26 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
                   <span className="shrink-0 rounded-full border-[1.5px] border-ink bg-pink-soft px-2 py-0.5 text-xs font-extrabold">
                     ×{it.qty}
                   </span>
+                )}
+                {adminToken ? (
+                  <button
+                    type="button"
+                    aria-pressed={it.unavailable}
+                    aria-label={`Tandai ${it.name} nggak ada di toko`}
+                    onClick={() => mark(it.id, "unavailable", !it.unavailable)}
+                    disabled={busy}
+                    className={`flex h-11 shrink-0 items-center rounded-full border-[1.5px] px-2.5 text-xs font-extrabold ${
+                      it.unavailable ? "border-ink bg-coral/25" : "border-transparent text-faint underline underline-offset-4"
+                    }`}
+                  >
+                    Nggak ada
+                  </button>
+                ) : (
+                  it.unavailable && (
+                    <span className="shrink-0 rounded-full border-[1.5px] border-ink bg-coral/25 px-2 py-0.5 text-xs font-extrabold">
+                      Nggak ada
+                    </span>
+                  )
                 )}
                 {canRemove && (
                   <button
@@ -349,7 +373,7 @@ export function ListClient({ initial }: { initial: RoomSnapshot }) {
       )}
 
       {adminToken && list.total > 0 && !closed && (
-        <p className="text-[13px] text-muted">Kamu pembelinya: tap kotak buat centang yang sudah dibeli.</p>
+        <p className="text-[13px] text-muted">Kamu pembelinya: tap kotak buat centang yang sudah dibeli, atau Nggak ada kalau barangnya nggak ketemu.</p>
       )}
 
       <div className="mt-auto flex flex-col gap-3 pt-2">

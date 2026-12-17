@@ -226,6 +226,7 @@ Sudah jadi (`apps/titip`, jalan dengan `pnpm dev:titip`, port 3002):
 - [x] Peserta menghapus titipannya sendiri selama belum dibeli
 - [x] Live update (polling 5 detik)
 - [x] Logika inti + 11 unit test di `packages/core` (`lists.ts`)
+- [x] Admin menandai barang "Nggak ada" kalau tidak ketemu di toko (juga setelah daftar ditutup)
 
 Belum:
 - [x] Uji alur API terhadap Supabase sungguhan (`apps/titip/.env.local` sudah ada)
