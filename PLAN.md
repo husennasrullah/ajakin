@@ -208,7 +208,7 @@ Sudah jadi (`apps/sepakat`, jalan dengan `pnpm dev:sepakat`):
 Sudah ada di core, belum di UI:
 - [ ] Link per pilihan (mis. Google Maps untuk tempat)
 - [ ] Sembunyikan hasil sampai voting ditutup
-- [ ] Admin memilih pemenang manual saat seri
+- [x] Admin memilih pemenang manual saat seri
 - [ ] OG image + PWA manifest
 - [ ] Uji terhadap Supabase sungguhan dan deploy (butuh `apps/sepakat/.env.local`)
 

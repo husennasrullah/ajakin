@@ -155,6 +155,7 @@ export async function addPollOption(store: RoomStore, slug: string, input: AddOp
 /**
  * Admin only. `optionId` string: close with that winner. `undefined`: close
  * with the current leader (ties go to the option listed first). `null`: reopen.
+ * A tie for the top spot is stored in `final.tiedWith` so the UI can say so.
  */
 export async function finalizePoll(
   store: RoomStore,
@@ -173,10 +174,11 @@ export async function finalizePoll(
     return;
   }
 
+  const [participants, entries] = await Promise.all([store.listParticipants(room.id), store.listEntries(room.id)]);
+  const { leaders } = summarizePoll(config.options, participants, entries);
   let winner: string | undefined;
   if (optionId === undefined) {
-    const [participants, entries] = await Promise.all([store.listParticipants(room.id), store.listEntries(room.id)]);
-    winner = summarizePoll(config.options, participants, entries).leaders[0]?.id;
+    winner = leaders[0]?.id;
     if (!winner) throw new RoomError("invalid", "Belum ada suara, jadi belum bisa ditutup.");
   } else {
     if (typeof optionId !== "string" || !config.options.some((o) => o.id === optionId)) {
@@ -184,5 +186,8 @@ export async function finalizePoll(
     }
     winner = optionId;
   }
-  await store.updateRoom(room.id, { status: "closed", final: { optionId: winner } satisfies PollFinal });
+  // Only record a tie when the winner really is one of the tied leaders.
+  const tiedWith = leaders.some((o) => o.id === winner) ? leaders.filter((o) => o.id !== winner).map((o) => o.id) : [];
+  const final = { optionId: winner, ...(tiedWith.length > 0 ? { tiedWith } : {}) } satisfies PollFinal;
+  await store.updateRoom(room.id, { status: "closed", final });
 }

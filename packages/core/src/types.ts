@@ -42,6 +42,8 @@ export interface PollConfig {
 
 export interface PollFinal {
   optionId: string;
+  /** Other options that were tied for the most votes when the poll closed. Absent when there was no tie. */
+  tiedWith?: string[];
 }
 
 /** Titip: a shared shopping list. The admin is the shopper. */

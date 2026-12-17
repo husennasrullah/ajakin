@@ -139,9 +139,28 @@ describe("finalizePoll", () => {
     await submitVote(store, slug, { name: "A", optionIds: [ids[1]] });
     await submitVote(store, slug, { name: "B", optionIds: [ids[0]] });
     await finalizePoll(store, slug, adminToken);
-    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[0] });
+    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[0], tiedWith: [ids[1]] });
     await finalizePoll(store, slug, adminToken, ids[1]);
-    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[1] });
+    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[1], tiedWith: [ids[0]] });
+  });
+
+  it("records every other tied option, and no tie when there is a clear leader", async () => {
+    const { store, slug, adminToken, ids } = await setup();
+    await submitVote(store, slug, { name: "A", optionIds: [ids[0]] });
+    await submitVote(store, slug, { name: "B", optionIds: [ids[1]] });
+    await submitVote(store, slug, { name: "C", optionIds: [ids[2]] });
+    await finalizePoll(store, slug, adminToken, ids[2]);
+    expect((await getRoomSnapshot(store, slug, "poll"))?.room.final).toEqual({ optionId: ids[2], tiedWith: [ids[0], ids[1]] });
+
+    const clear = await setup();
+    await submitVote(clear.store, clear.slug, { name: "A", optionIds: [clear.ids[0]] });
+    await submitVote(clear.store, clear.slug, { name: "B", optionIds: [clear.ids[0]] });
+    await submitVote(clear.store, clear.slug, { name: "C", optionIds: [clear.ids[1]] });
+    await finalizePoll(clear.store, clear.slug, clear.adminToken);
+    expect((await getRoomSnapshot(clear.store, clear.slug, "poll"))?.room.final).toEqual({ optionId: clear.ids[0] });
+    // An explicit winner that wasn't leading is not a tie.
+    await finalizePoll(clear.store, clear.slug, clear.adminToken, clear.ids[1]);
+    expect((await getRoomSnapshot(clear.store, clear.slug, "poll"))?.room.final).toEqual({ optionId: clear.ids[1] });
   });
 
   it("needs the admin token, a vote and a real option", async () => {

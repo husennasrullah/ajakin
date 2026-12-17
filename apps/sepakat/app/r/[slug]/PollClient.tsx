@@ -26,6 +26,11 @@ async function postJson(url: string, body: unknown) {
   return data;
 }
 
+/** "A", "A dan B", "A, B dan C". */
+function joinNames(names: string[]): string {
+  return names.length < 2 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} dan ${names[names.length - 1]}`;
+}
+
 export function PollClient({ initial }: { initial: RoomSnapshot }) {
   const slug = initial.room.slug;
   const [snap, setSnap] = useState(initial);
@@ -37,6 +42,7 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
   const [saved, setSaved] = useState(false);
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [adding, setAdding] = useState<string | null>(null); // null = closed, string = text being typed
+  const [choosing, setChoosing] = useState(false); // admin is picking a winner among tied options
   const [share, setShare] = useState<{ open: boolean; isNew: boolean }>({ open: false, isNew: false });
   const [origin, setOrigin] = useState("");
 
@@ -48,6 +54,12 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
   const finalId = closed ? ((room.final as Partial<PollFinal> | null)?.optionId ?? null) : null;
   const finalOption = options.find((o) => o.id === finalId);
   const summary = useMemo(() => summarizePoll(options, snap.participants, snap.entries), [options, snap]);
+  const tied = summary.leaders.length > 1 ? summary.leaders : [];
+  const tiedWithLabels = closed
+    ? ((room.final as Partial<PollFinal> | null)?.tiedWith ?? [])
+        .map((id) => options.find((o) => o.id === id)?.label)
+        .filter((label): label is string => !!label)
+    : [];
   const canAdd = !closed && (config.allowAdd === true || !!adminToken);
   const link = `${origin}/r/${slug}`;
 
@@ -149,12 +161,13 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
     }
   }
 
-  async function finalize(reopen: boolean) {
+  async function finalize(reopen: boolean, optionId?: string) {
     if (busy) return;
     setError(null);
     setBusy(true);
     try {
-      await postJson(`/api/rooms/${slug}/finalize`, { adminToken, reopen });
+      await postJson(`/api/rooms/${slug}/finalize`, { adminToken, reopen, optionId });
+      setChoosing(false);
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal menyimpan.");
@@ -204,6 +217,9 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
           <p className="font-display text-[34px] leading-none font-extrabold tracking-[-1.2px] break-words">
             {finalOption.label}
           </p>
+          {tiedWithLabels.length > 0 && (
+            <p className="text-sm font-semibold">Suaranya seri dengan {joinNames(tiedWithLabels)}. Admin yang memilih.</p>
+          )}
           {adminToken && (
             <button
               type="button"
@@ -269,7 +285,14 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
                   )}
                   <span className="flex min-w-0 flex-1 flex-col gap-1.5">
                     <span className="flex justify-between gap-2 text-[15px] font-bold">
-                      <span className="min-w-0 break-words">{option.label}</span>
+                      <span className="min-w-0 break-words">
+                        {option.label}
+                        {!closed && tied.some((t) => t.id === option.id) && (
+                          <span className="ml-2 inline-block -rotate-2 rounded-full bg-ink px-2 py-0.5 align-middle text-[10px] font-extrabold tracking-[0.6px] text-accent uppercase">
+                            Seri
+                          </span>
+                        )}
+                      </span>
                       <span className="shrink-0">{voters.length} suara</span>
                     </span>
                     <span aria-hidden="true" className="block h-2 overflow-hidden rounded bg-peach-deep">
@@ -336,15 +359,39 @@ export function PollClient({ initial }: { initial: RoomSnapshot }) {
               {busy ? "Menyimpan…" : me ? "Ubah suaraku" : "Kirim suaraku"}
               {!busy && <ArrowRight size={20} strokeWidth={2.6} />}
             </button>
-            {adminToken && (
+            {adminToken && !choosing && (
               <button
                 type="button"
-                onClick={() => finalize(false)}
+                onClick={() => (tied.length > 0 ? setChoosing(true) : finalize(false))}
                 disabled={busy}
                 className="pop-btn h-12 bg-white text-base shadow-pop-sm"
               >
                 Tutup voting
               </button>
+            )}
+            {adminToken && choosing && tied.length > 0 && (
+              <div className="pop-card flex flex-col gap-2.5 p-4">
+                <p className="font-display text-[18px] leading-tight font-extrabold">Suaranya seri. Pilih pemenangnya:</p>
+                {tied.map((o) => (
+                  <button
+                    key={o.id}
+                    type="button"
+                    onClick={() => finalize(false, o.id)}
+                    disabled={busy}
+                    className="pop-btn min-h-12 w-full bg-accent px-3 py-2 text-left text-base break-words shadow-pop-sm"
+                  >
+                    {o.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setChoosing(false)}
+                  disabled={busy}
+                  className="h-11 self-start rounded-[14px] px-1 text-sm font-bold underline underline-offset-4"
+                >
+                  Batal
+                </button>
+              </div>
             )}
           </>
         )}
