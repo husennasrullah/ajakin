@@ -1,14 +1,23 @@
+# Dependencies and build output
 node_modules
 .next
 .turbo
+.vercel
 out
 dist
 coverage
 *.tsbuildinfo
 next-env.d.ts
+
+# Secrets: only .env.example may be committed
 .env
-.env*.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.postman_environment.json
+
+# Local only
 .DS_Store
-.vercel
-/docs/social/barengin-intro/
-/docs/social/barengin-intro.zip
+.bob/
+/docs/social/
