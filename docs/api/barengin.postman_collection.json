@@ -1,0 +1,3432 @@
+{
+  "info": {
+    "name": "Barengin API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "API keenam app Barengin. Jalankan tiap folder dari atas ke bawah: slug dan token disimpan otomatis ke variabel koleksi.\n\nDefault-nya server lokal. API tidak punya endpoint hapus room, jadi jangan arahkan ke produksi untuk sekadar mencoba.\n\nPenjelasan lengkap: `docs/api/README.md`."
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Tanggal contoh selalu di masa depan.",
+          "const iso = (days) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);",
+          "pm.collectionVariables.set('date1', iso(14));",
+          "pm.collectionVariables.set('date2', iso(15));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "kapanUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "sepakatUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "titipUrl",
+      "value": "http://localhost:3002"
+    },
+    {
+      "key": "acakinUrl",
+      "value": "http://localhost:3004"
+    },
+    {
+      "key": "patunganUrl",
+      "value": "http://localhost:3005"
+    },
+    {
+      "key": "ikutanUrl",
+      "value": "http://localhost:3006"
+    },
+    {
+      "key": "date1",
+      "value": ""
+    },
+    {
+      "key": "date2",
+      "value": ""
+    },
+    {
+      "key": "kapan_slug",
+      "value": ""
+    },
+    {
+      "key": "kapan_adminToken",
+      "value": ""
+    },
+    {
+      "key": "kapan_participantId",
+      "value": ""
+    },
+    {
+      "key": "kapan_participantToken",
+      "value": ""
+    },
+    {
+      "key": "sepakat_slug",
+      "value": ""
+    },
+    {
+      "key": "sepakat_adminToken",
+      "value": ""
+    },
+    {
+      "key": "sepakat_participantId",
+      "value": ""
+    },
+    {
+      "key": "sepakat_participantToken",
+      "value": ""
+    },
+    {
+      "key": "sepakat_optionId",
+      "value": ""
+    },
+    {
+      "key": "titip_slug",
+      "value": ""
+    },
+    {
+      "key": "titip_adminToken",
+      "value": ""
+    },
+    {
+      "key": "titip_participantId",
+      "value": ""
+    },
+    {
+      "key": "titip_participantToken",
+      "value": ""
+    },
+    {
+      "key": "titip_itemId",
+      "value": ""
+    },
+    {
+      "key": "acakin_slug",
+      "value": ""
+    },
+    {
+      "key": "acakin_adminToken",
+      "value": ""
+    },
+    {
+      "key": "acakin_participantId",
+      "value": ""
+    },
+    {
+      "key": "acakin_participantToken",
+      "value": ""
+    },
+    {
+      "key": "acakin_memberId",
+      "value": ""
+    },
+    {
+      "key": "patungan_slug",
+      "value": ""
+    },
+    {
+      "key": "patungan_adminToken",
+      "value": ""
+    },
+    {
+      "key": "patungan_participantId",
+      "value": ""
+    },
+    {
+      "key": "patungan_participantToken",
+      "value": ""
+    },
+    {
+      "key": "patungan_itemId",
+      "value": ""
+    },
+    {
+      "key": "patungan_otherId",
+      "value": ""
+    },
+    {
+      "key": "ikutan_slug",
+      "value": ""
+    },
+    {
+      "key": "ikutan_adminToken",
+      "value": ""
+    },
+    {
+      "key": "ikutan_participantId",
+      "value": ""
+    },
+    {
+      "key": "ikutan_participantToken",
+      "value": ""
+    },
+    {
+      "key": "ikutan_seatId",
+      "value": ""
+    },
+    {
+      "key": "kado_slug",
+      "value": ""
+    },
+    {
+      "key": "kado_adminToken",
+      "value": ""
+    },
+    {
+      "key": "kado_participantId",
+      "value": ""
+    },
+    {
+      "key": "kado_participantToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Kapan Nih?",
+      "description": "Cari tanggal dan jam kumpul (`schedule`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('kapan_slug', body.slug);",
+                  "pm.collectionVariables.set('kapan_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": "`times` dan `description` opsional. Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES kapan - hapus\",\n  \"description\": \"Contoh\",\n  \"dates\": [\n    \"{{date1}}\",\n    \"{{date2}}\"\n  ],\n  \"times\": [\n    \"19:00\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/admin",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{kapan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Isi jawaban",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('kapan_participantId', body.participantId);",
+                  "pm.collectionVariables.set('kapan_participantToken', body.participantToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/answers",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "answers"
+              ]
+            },
+            "description": "Nilai jawaban: `yes`, `maybe`, `no`. Kunci adalah `YYYY-MM-DD` atau `YYYY-MM-DDTHH:MM`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\",\n  \"answers\": {\n    \"{{date1}}T19:00\": \"yes\",\n    \"{{date2}}T19:00\": \"maybe\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah jawaban",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"peserta yang sama\", () => pm.expect(body.participantId === pm.collectionVariables.get('kapan_participantId')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/answers",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "answers"
+              ]
+            },
+            "description": "Kirim `participantToken` agar jawaban lama diganti seluruhnya.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{kapan_participantToken}}\",\n  \"name\": \"Budi\",\n  \"answers\": {\n    \"{{date1}}T19:00\": \"no\",\n    \"{{date2}}T19:00\": \"yes\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Fix-kan tanggal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/finalize",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "finalize"
+              ]
+            },
+            "description": "Khusus admin. Menutup room.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{kapan_adminToken}}\",\n  \"slot\": \"{{date2}}T19:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: jawab setelah ditutup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.response.to.have.status(409));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"kode closed\", () => pm.expect(body.code === 'closed').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/answers",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "answers"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Telat\",\n  \"answers\": {\n    \"{{date1}}T19:00\": \"yes\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buka lagi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/{{kapan_slug}}/finalize",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{kapan_slug}}",
+                "finalize"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{kapan_adminToken}}\",\n  \"slot\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{kapanUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{kapanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sepakat",
+      "description": "Voting cepat (`poll`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('sepakat_slug', body.slug);",
+                  "pm.collectionVariables.set('sepakat_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": "2-12 pilihan. Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES sepakat - hapus\",\n  \"options\": [\n    \"Sate\",\n    \"Ramen\"\n  ],\n  \"multi\": false,\n  \"allowAdd\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/admin",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{sepakat_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Tambah pilihan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('sepakat_optionId', body.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/options",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "options"
+              ]
+            },
+            "description": "Siapa pun jika `allowAdd` aktif; selain itu wajib `adminToken`. Label tidak boleh kembar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Bakso\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Kirim suara",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('sepakat_participantId', body.participantId);",
+                  "pm.collectionVariables.set('sepakat_participantToken', body.participantToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/votes",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "votes"
+              ]
+            },
+            "description": "Lebih dari satu pilihan hanya jika `multi` aktif.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\",\n  \"optionIds\": [\n    \"{{sepakat_optionId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah suara",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"peserta yang sama\", () => pm.expect(body.participantId === pm.collectionVariables.get('sepakat_participantId')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/votes",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "votes"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{sepakat_participantToken}}\",\n  \"name\": \"Budi\",\n  \"optionIds\": [\n    \"{{sepakat_optionId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tutup voting",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/finalize",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "finalize"
+              ]
+            },
+            "description": "Khusus admin. Tanpa `optionId`, pilihan teratas yang menang.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{sepakat_adminToken}}\",\n  \"optionId\": \"{{sepakat_optionId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: token admin salah",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403', () => pm.response.to.have.status(403));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"kode forbidden\", () => pm.expect(body.code === 'forbidden').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/finalize",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "finalize"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"salah\",\n  \"reopen\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buka lagi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/{{sepakat_slug}}/finalize",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{sepakat_slug}}",
+                "finalize"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{sepakat_adminToken}}\",\n  \"reopen\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{sepakatUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{sepakatUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Titip",
+      "description": "Daftar titipan belanja (`list`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('titip_slug', body.slug);",
+                  "pm.collectionVariables.set('titip_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": " Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES titip - hapus\",\n  \"shopper\": \"Dewi\",\n  \"store\": \"Minimarket\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/admin",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{titip_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Tambah barang",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('titip_participantId', body.participantId);",
+                  "pm.collectionVariables.set('titip_participantToken', body.participantToken);",
+                  "pm.collectionVariables.set('titip_itemId', body.itemId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/items",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "items"
+              ]
+            },
+            "description": "`qty` 1-99 (default 1). `note` sudah diterima API, tetapi belum tampil di UI.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\",\n  \"item\": \"Indomie goreng\",\n  \"qty\": 2,\n  \"note\": \"yang pedas\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tandai dibeli",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/items/{{titip_itemId}}",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "items",
+                "{{titip_itemId}}"
+              ]
+            },
+            "description": "Khusus admin (pembeli). Tetap bisa setelah daftar ditutup.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{titip_adminToken}}\",\n  \"bought\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tandai nggak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/items/{{titip_itemId}}",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "items",
+                "{{titip_itemId}}"
+              ]
+            },
+            "description": "Khusus admin. Otomatis membatalkan status dibeli.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{titip_adminToken}}\",\n  \"unavailable\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tutup daftar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/status",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{titip_adminToken}}\",\n  \"closed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: tambah setelah ditutup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.response.to.have.status(409));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"kode closed\", () => pm.expect(body.code === 'closed').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/items",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "items"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Telat\",\n  \"item\": \"Teh\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buka daftar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/status",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "status"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{titip_adminToken}}\",\n  \"closed\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus barang sendiri",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/{{titip_slug}}/items/{{titip_itemId}}",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{titip_slug}}",
+                "items",
+                "{{titip_itemId}}"
+              ]
+            },
+            "description": "Peserta: miliknya sendiri selama belum dibeli. Admin: barang apa pun (`adminToken`). Hanya saat daftar terbuka.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{titip_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{titipUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{titipUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Acakin",
+      "description": "Roda, bagi kelompok, dan tukar kado (`draw`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('acakin_slug', body.slug);",
+                  "pm.collectionVariables.set('acakin_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": "Mode: `wheel`, `groups` (butuh `groupBy`), atau `gift`. Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES acakin - hapus\",\n  \"mode\": \"wheel\",\n  \"names\": [\n    \"Andi\",\n    \"Dewi\"\n  ],\n  \"removeWinner\": true,\n  \"selfJoin\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/admin",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{acakin_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Gabung lewat link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('acakin_participantId', body.participantId);",
+                  "pm.collectionVariables.set('acakin_participantToken', body.participantToken);",
+                  "pm.collectionVariables.set('acakin_memberId', body.memberId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/members",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "members"
+              ]
+            },
+            "description": "Mode roda/kelompok butuh `selfJoin` aktif.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin tambah nama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/members",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "members"
+              ]
+            },
+            "description": "Roda/kelompok saja. Respons tanpa `participantToken`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sari\",\n  \"adminToken\": \"{{acakin_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek identitas saya",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"nama cocok\", () => pm.expect(body.name === 'Budi').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/me",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "me"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{acakin_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Acak",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"nomor acakan pertama\", () => pm.expect(body.number === 1).to.be.true);",
+                  "pm.test(\"ada pemenang\", () => pm.expect(typeof body.winnerName === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/draw",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "draw"
+              ]
+            },
+            "description": "Khusus admin. Minimal 2 nama, atau 3 untuk tukar kado.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{acakin_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus nama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/{{acakin_slug}}/members/{{acakin_memberId}}",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{acakin_slug}}",
+                "members",
+                "{{acakin_memberId}}"
+              ]
+            },
+            "description": "Pemilik nama atau admin. Pada tukar kado yang sudah diacak, hasilnya ikut dibatalkan.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{acakin_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{acakinUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{acakinUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Tukar kado",
+          "description": "Hasil tukar kado bersifat rahasia: hanya bisa dibaca lewat `/gift` dengan token peserta.",
+          "item": [
+            {
+              "name": "Buat room tukar kado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 201', () => pm.response.to.have.status(201));",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set('kado_slug', body.slug);",
+                      "pm.collectionVariables.set('kado_adminToken', body.adminToken);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"TES tukar kado - hapus\",\n  \"mode\": \"gift\",\n  \"budget\": 50000,\n  \"date\": \"{{date1}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Budi gabung",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 201', () => pm.response.to.have.status(201));",
+                      "const body = pm.response.json();",
+                      "pm.collectionVariables.set('kado_participantId', body.participantId);",
+                      "pm.collectionVariables.set('kado_participantToken', body.participantToken);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/members",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "members"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Budi\",\n  \"wishlist\": \"Buku\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Sari gabung",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 201', () => pm.response.to.have.status(201));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/members",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "members"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sari\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Dewi gabung",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 201', () => pm.response.to.have.status(201));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/members",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "members"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Dewi\",\n  \"wishlist\": \"Mug\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Acak kado",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 200', () => pm.response.to.have.status(200));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/draw",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "draw"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"adminToken\": \"{{kado_adminToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Lihat target saya",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 200', () => pm.response.to.have.status(200));",
+                      "const body = pm.response.json();",
+                      "pm.test(\"bukan diri sendiri\", () => pm.expect(body.target.name !== 'Budi').to.be.true);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/gift",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "gift"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"participantToken\": \"{{kado_participantToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Error: admin tidak bisa mengintip",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 403', () => pm.response.to.have.status(403));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}/gift",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}",
+                    "gift"
+                  ]
+                },
+                "description": "",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"participantToken\": \"{{kado_adminToken}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "name": "Snapshot tidak memuat hasil",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('status 200', () => pm.response.to.have.status(200));",
+                      "const body = pm.response.json();",
+                      "pm.test(\"tidak ada entry gift\", () => pm.expect(!body.entries.some((e) => e.kind === 'gift')).to.be.true);"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{acakinUrl}}/api/rooms/{{kado_slug}}",
+                  "host": [
+                    "{{acakinUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "rooms",
+                    "{{kado_slug}}"
+                  ]
+                },
+                "description": ""
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Patungan",
+      "description": "Bagi rata, split bill, dan urunan (`bill`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('patungan_slug', body.slug);",
+                  "pm.collectionVariables.set('patungan_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": "Mode: `equal` (butuh `total`), `split`, atau `fund` (butuh `target`). Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES patungan - hapus\",\n  \"mode\": \"split\",\n  \"adminName\": \"Dewi\",\n  \"taxPercent\": 10,\n  \"servicePercent\": 5,\n  \"discount\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/admin",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Ubah pengaturan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/settings",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "settings"
+              ]
+            },
+            "description": "Khusus admin, sebelum tagihan dikunci. Kirim `taxPercent` dan `servicePercent` bersamaan: yang tidak dikirim menjadi 0.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\",\n  \"taxPercent\": 10,\n  \"servicePercent\": 5,\n  \"discount\": 0,\n  \"payTo\": \"Contoh Bank 000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Gabung",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('patungan_participantId', body.participantId);",
+                  "pm.collectionVariables.set('patungan_participantToken', body.participantToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/members",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "members"
+              ]
+            },
+            "description": "Mode urunan dengan nominal bebas wajib mengirim `amount`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin tambah orang",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('patungan_otherId', body.participantId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/members",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "members"
+              ]
+            },
+            "description": "Tambahkan `self: true` untuk mendaftarkan admin sebagai penalang.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\",\n  \"name\": \"Sari\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek identitas saya",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"nama cocok\", () => pm.expect(body.name === 'Budi').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/me",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "me"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{patungan_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tambah pesanan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('patungan_itemId', body.itemId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/items",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "items"
+              ]
+            },
+            "description": "Split bill saja. Pesanan peserta otomatis ia pilih; pesanan dari admin tidak.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{patungan_participantToken}}\",\n  \"name\": \"Nasi goreng\",\n  \"price\": 25000,\n  \"qty\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin pilihkan pesanan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/claims",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "claims"
+              ]
+            },
+            "description": "Peserta memilih untuk diri sendiri dengan `participantToken`, tanpa `forParticipantId`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\",\n  \"itemId\": \"{{patungan_itemId}}\",\n  \"claimed\": true,\n  \"forParticipantId\": \"{{patungan_otherId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Kunci tagihan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"jumlah bagian sama dengan total\", () => pm.expect(Object.values(body.amounts).reduce((a, n) => a + n, 0) === body.total).to.be.true);",
+                  "pm.test(\"total 25.000 + servis 5% + pajak 10%\", () => pm.expect(body.total === 28875).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/lock",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "lock"
+              ]
+            },
+            "description": "Khusus admin. Semua pesanan harus sudah dipilih.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Saya sudah transfer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/payments",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "payments"
+              ]
+            },
+            "description": "Peserta: `transferred` atau `pending`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{patungan_participantToken}}\",\n  \"status\": \"transferred\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Admin terima uang",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/payments",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "payments"
+              ]
+            },
+            "description": "Admin: `received` atau `pending`.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\",\n  \"participantId\": \"{{patungan_participantId}}\",\n  \"status\": \"received\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buka lagi tagihan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/reopen",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "reopen"
+              ]
+            },
+            "description": "Semua status pembayaran di-reset.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus pesanan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/items/{{patungan_itemId}}",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "items",
+                "{{patungan_itemId}}"
+              ]
+            },
+            "description": "Admin, atau peserta yang menambahkannya.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{patungan_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Hapus orang",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/{{patungan_slug}}/members/{{patungan_otherId}}",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{patungan_slug}}",
+                "members",
+                "{{patungan_otherId}}"
+              ]
+            },
+            "description": "Khusus admin. Penalang tidak bisa dihapus.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{patungan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{patunganUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{patunganUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ikutan",
+      "description": "Daftar ikut dengan kuota dan cadangan (`signup`).",
+      "item": [
+        {
+          "name": "Buat room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('ikutan_slug', body.slug);",
+                  "pm.collectionVariables.set('ikutan_adminToken', body.adminToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms"
+              ]
+            },
+            "description": "Selain `title` dan `quota`, semuanya opsional. Kena batas 10 pembuatan per jam per IP.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"TES ikutan - hapus\",\n  \"quota\": 10,\n  \"date\": \"{{date1}}\",\n  \"time\": \"19:00\",\n  \"place\": \"Lapangan contoh\",\n  \"fee\": 25000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek token admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"token dikenali sebagai admin\", () => pm.expect(body.admin === true).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/admin",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "admin"
+              ]
+            },
+            "description": "Selalu 200; `admin` bernilai false jika token salah.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{ikutan_adminToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Lihat isi room",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"tidak membocorkan hash token\", () => pm.expect(!JSON.stringify(body).includes('okenHash')).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}"
+              ]
+            },
+            "description": "Snapshot room. Halaman room memanggil ini tiap 5 detik."
+          }
+        },
+        {
+          "name": "Daftar + satu teman",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 201', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('ikutan_participantId', body.participantId);",
+                  "pm.collectionVariables.set('ikutan_participantToken', body.participantToken);",
+                  "pm.collectionVariables.set('ikutan_seatId', body.seatIds[0]);",
+                  "pm.test(\"dua kursi\", () => pm.expect(body.seatIds.length === 2).to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/seats",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "seats"
+              ]
+            },
+            "description": "`friendName` opsional.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi\",\n  \"friendName\": \"Sari\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cek identitas saya",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/me",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "me"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{ikutan_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Ubah kuota",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/settings",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "settings"
+              ]
+            },
+            "description": "Khusus admin. `quota` 1-200.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{ikutan_adminToken}}\",\n  \"quota\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Tutup pendaftaran",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/settings",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "settings"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"adminToken\": \"{{ikutan_adminToken}}\",\n  \"closed\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: daftar setelah ditutup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 409', () => pm.response.to.have.status(409));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"kode closed\", () => pm.expect(body.code === 'closed').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/seats",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "seats"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Telat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Batal ikut",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/{{ikutan_slug}}/seats/{{ikutan_seatId}}",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "{{ikutan_slug}}",
+                "seats",
+                "{{ikutan_seatId}}"
+              ]
+            },
+            "description": "Pemilik atau admin. Tetap bisa setelah pendaftaran ditutup.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"participantToken\": \"{{ikutan_participantToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Error: room tidak ada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 404', () => pm.response.to.have.status(404));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"ada pesan error\", () => pm.expect(typeof body.error === 'string').to.be.true);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{ikutanUrl}}/api/rooms/tidakada",
+              "host": [
+                "{{ikutanUrl}}"
+              ],
+              "path": [
+                "api",
+                "rooms",
+                "tidakada"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}
