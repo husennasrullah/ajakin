@@ -1,13 +1,15 @@
-# Ikutan — local MVP
+# apps/ikutan: Ikutan (signup list)
+
+Live. Run with `pnpm dev:ikutan`.
 
 - **Purpose:** a shareable signup list with a quota and automatic reserve queue.
 - **URL / port:** `ikutan.barengin.web.id` / 3006.
 - **Theme:** blue ground `#EAF4FF`, primary `#1D5FD1` with white text, orange accent `#FFA24C`; shared playful pop shapes, borders, shadows, and fonts.
-- **Design:** local create, signup, and list reference in `docs/design/ikutan.html`.
+- **Design:** create, signup, and list screens in `docs/design/ikutan/screens.html`.
 
 ## Data shape
 
-- `rooms.type = 'signup'` (requires `supabase/migrations/20261214000000_add_new_room_types.sql`).
+- `rooms.type = 'signup'`.
 - `rooms.config = { quota, date?, time?, place?, fee? }`.
 - `entries.kind = 'seat'`: one entry per name, with `{ name, self }`. The public seat order determines whether a name is confirmed or reserve. Status is never stored in the entry.
 

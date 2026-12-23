@@ -1,6 +1,6 @@
 # packages/ui: shared UI
 
-Shared React components and styles for every app. Extracted from `apps/kapan` when Sepakat started.
+Shared React components and styles for every app.
 
 ## What's here
 
@@ -12,6 +12,11 @@ Shared React components and styles for every app. Extracted from `apps/kapan` wh
 | `src/ShareSheet.tsx` | Bottom sheet: link, WhatsApp, native share, admin link. Copy comes in as props |
 | `src/ProductLogo.tsx` | Mark + wordmark; each app wraps it in its own `components/Logo.tsx` |
 | `src/Switch.tsx` | `role="switch"` row |
+| `src/LoadingNotice.tsx` | Delayed loading notice for slow actions |
+| `src/OldBrowserNotice.tsx` | Warning for browsers too old for the CSS |
+| `src/brand.ts` | `BRAND_NAME`, the only place the umbrella name lives |
+| `src/og.tsx` | Link preview images (`@bareng/ui/og`, server-only) |
+| `fonts/` | Static Bricolage Grotesque files for the preview images (OFL) |
 
 ## Using it in an app
 
@@ -28,4 +33,3 @@ Shared React components and styles for every app. Extracted from `apps/kapan` wh
 - Components use **role tokens only**, never a product color.
 - Client-safe only: never import `@bareng/core/server` here.
 - Export TypeScript sources directly (like `packages/core`).
-- Not extracted yet: the brand config (`brand.ts`, umbrella name), and `lib/{api,local,site}.ts`, which Sepakat copied from Kapan.

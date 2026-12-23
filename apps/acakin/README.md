@@ -1,16 +1,16 @@
-# Acakin — approved MVP plan
+# apps/acakin: Acakin (wheel, groups, gift exchange)
 
-Design approved by the user. The local MVP implements create, join, draw, and result flows; the new migration and live deployment are still pending.
+Live. Run with `pnpm dev:acakin`.
 
 - **Purpose:** one shareable room for a fair, recorded draw. Modes: wheel, balanced groups, secret gift exchange.
 - **URL / port:** `acakin.barengin.web.id` / 3004.
 - **Theme:** pink ground `#FFEEF6`, magenta primary `#C2186B` with white text, lime accent `#B8F04A`; same ink borders, hard shadows, Bricolage Grotesque and Inter as the existing apps.
-- **Approved design:** `docs/design/acakin.html`.
+- **Approved design:** `docs/design/acakin/screens.html`.
 
 ## Data shape
 
-- `rooms.type = 'draw'` (requires `supabase/migrations/20261214000000_add_new_room_types.sql`).
-- `rooms.config = { mode: 'wheel' | 'groups' | 'gift', groupBy?, removeWinner?, budget?, date? }`.
+- `rooms.type = 'draw'`.
+- `rooms.config = { mode: 'wheel' | 'groups' | 'gift', groupBy?, removeWinner?, selfJoin?, budget?, date? }`.
 - `entries.kind = 'member'` for names and optional wishlists; `draw` for visible wheel/group history; `gift` for private assignments.
 - `rooms.final` records the latest visible draw number and result metadata. Gift targets stay in `gift` entries, never in `final` or the public snapshot.
 

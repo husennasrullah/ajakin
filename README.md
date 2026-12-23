@@ -1,54 +1,84 @@
-# Bareng
+# Barengin
 
-Aplikasi web kecil tanpa login: buat, bagikan link, semua orang ikut isi.
+**Urusan bareng, tanpa ribet.** Barengin adalah kumpulan aplikasi web kecil untuk urusan grup: buat, bagikan link, lalu semua orang ikut mengisi. Tanpa akun dan tanpa instalasi.
 
-- **Kapan Nih?**: cari tanggal dan jam kumpul bareng (`apps/kapan`) — MVP sudah jadi
-- **Sepakat**: voting cepat (`apps/sepakat`) — direncanakan
-- **Titip**: daftar titipan belanja bersama (`apps/titip`) — direncanakan
-- **Landing page** payung "Barengin" (`barengin.web.id`) (`apps/web`) — desain sudah jadi
+🌐 [barengin.web.id](https://barengin.web.id)
 
-## Struktur
+## Aplikasi
 
-```
-apps/
-  kapan/      Kapan Nih? (Next.js)          ← sudah jalan
-  web/        landing page                   ← rencana (README)
-  sepakat/    Sepakat                        ← rencana (README)
-  titip/      Titip                          ← rencana (README)
-packages/
-  core/       logika room, database, validasi (dipakai semua app)
-  ui/         komponen & tema bersama        ← rencana (README)
-supabase/     migrasi database (satu database untuk semua app)
-docs/design/  desain final (acuan tampilan)
-```
+| Aplikasi | Kegunaan | Link |
+|---|---|---|
+| **Kapan Nih?** | Cari tanggal dan jam kumpul yang cocok untuk semua orang | [kapan-nih.barengin.web.id](https://kapan-nih.barengin.web.id) |
+| **Sepakat** | Voting cepat | [sepakat.barengin.web.id](https://sepakat.barengin.web.id) |
+| **Titip** | Daftar titipan belanja bersama | [titip.barengin.web.id](https://titip.barengin.web.id) |
+| **Acakin** | Putar roda, bagi kelompok, dan tukar kado | [acakin.barengin.web.id](https://acakin.barengin.web.id) |
+| **Patungan** | Bagi rata, split bill, dan urunan | [patungan.barengin.web.id](https://patungan.barengin.web.id) |
+| **Ikutan** | Daftar ikut kegiatan dengan kuota dan cadangan otomatis | [ikutan.barengin.web.id](https://ikutan.barengin.web.id) |
 
-Roadmap lengkap ada di [`PLAN.md`](./PLAN.md), panduan untuk developer dan AI agent ada di [`AGENTS.md`](./AGENTS.md).
+## Cara kerja
 
-## Menjalankan secara lokal
+1. Seseorang membuat room dan mendapat dua link: link publik untuk dibagikan dan link admin yang dirahasiakan.
+2. Teman membuka link publik, menulis nama, lalu mengisi.
+3. Hasilnya diperbarui otomatis di semua perangkat, dan admin menutup room setelah selesai.
 
-Butuh Node 24 (ada `.nvmrc`). Aktifkan pnpm sekali lewat corepack: `corepack enable pnpm`.
+## Teknologi
+
+- **Next.js 16**, **React 19**, dan **Tailwind CSS 4**
+- **TypeScript** dengan mode strict
+- **Supabase** (Postgres), satu database untuk semua aplikasi
+- **pnpm workspaces** dan **Turborepo**
+- **Vitest** untuk unit test, **Vercel** untuk hosting
+
+## Mulai cepat
+
+Butuh Node.js 24 (lihat `.nvmrc`).
 
 ```bash
+git clone https://github.com/husennasrullah/ajakin.git
+cd ajakin
+corepack enable pnpm
 pnpm install
 pnpm dev:kapan
 ```
 
-Buka http://localhost:3000. Tanpa konfigurasi Supabase, app memakai penyimpanan memori: bisa dicoba penuh, tapi data hilang setiap server restart.
+Buka <http://localhost:3000>. Tanpa Supabase pun aplikasi bisa dicoba penuh karena datanya disimpan di memori, tetapi data itu hilang setiap kali server dimulai ulang.
 
-## Menghubungkan Supabase
+Untuk menghubungkan Supabase atau menjalankan aplikasi lain, baca [panduan pengembangan](./docs/guides/development.md).
 
-1. Buat project di [supabase.com](https://supabase.com).
-2. Jalankan isi `supabase/migrations/20261211000000_init.sql` di **SQL Editor** (atau `supabase db push` kalau memakai Supabase CLI).
-3. Salin `apps/kapan/.env.example` menjadi `apps/kapan/.env.local`, lalu isi:
-   - `SUPABASE_URL`: tombol **Connect** di dashboard, atau Project Settings → Data API → Project URL
-   - `SUPABASE_SERVICE_ROLE_KEY`: Project Settings → API Keys → **Secret key** (`sb_secret_...`) atau tab Legacy → `service_role` (**rahasia**, hanya untuk server, jangan di-commit)
-4. Restart `pnpm dev:kapan`.
-5. Opsional: jadwalkan pembersihan acara kedaluwarsa dengan pg_cron (perintahnya ada di komentar file migrasi).
+## Struktur repo
 
-## Perintah lain
-
-```bash
-pnpm test        # unit test
-pnpm typecheck   # cek tipe TypeScript
-pnpm build       # build produksi
 ```
+apps/
+  kapan/  sepakat/  titip/  acakin/  patungan/  ikutan/
+  web/          landing page
+packages/
+  core/         aturan bisnis, validasi, dan akses database
+  app-kit/      helper API, identitas browser, dan URL situs
+  ui/           komponen dan gaya bersama
+supabase/       migrasi database
+docs/           dokumentasi
+```
+
+## Perintah
+
+| Perintah | Fungsi |
+|---|---|
+| `pnpm dev:<aplikasi>` | Menjalankan satu aplikasi, misalnya `pnpm dev:titip` |
+| `pnpm test` | Unit test |
+| `pnpm typecheck` | Pemeriksaan tipe TypeScript |
+| `pnpm build` | Build produksi semua aplikasi |
+
+## Dokumentasi
+
+| Topik | Isi |
+|---|---|
+| [Arsitektur](./docs/architecture/overview.md) | Susunan sistem, alur request, dan keputusan teknis |
+| [Model data](./docs/architecture/data-model.md) | Tabel, jenis room, dan entry |
+| [Keamanan](./docs/architecture/security.md) | Token, hak akses, dan pengelolaan rahasia |
+| [API](./docs/api/README.md) | Semua endpoint dan Postman collection |
+| [Pengembangan](./docs/guides/development.md) | Setup lokal, Supabase, dan pengujian |
+| [Deployment](./docs/guides/deployment.md) | Vercel, domain, dan migrasi |
+| [Desain](./docs/design/README.md) | Acuan tampilan dan panduan gaya |
+| [Rencana](./PLAN.md) | Status, prioritas, dan backlog |
+
+Aturan kerja untuk developer dan AI agent ada di [AGENTS.md](./AGENTS.md).

@@ -1,14 +1,16 @@
-# Patungan — local MVP
+# apps/patungan: Patungan (shared bills)
+
+Live. Run with `pnpm dev:patungan`.
 
 - **Purpose:** one shareable bill room with one payment recipient. Modes: equal shares, split bill, and fundraising.
 - **URL / port:** `patungan.barengin.web.id` / 3005.
 - **Theme:** cream `#FFF8DC`, honey `#FFB31A` with ink text, lavender `#B9A5FF`; the same playful pop shape, typography, and hard shadows as the existing apps.
 - **Copy:** every title, button, and share text follows the chosen mode (`apps/patungan/lib/copy.ts`).
-- **Design:** follows the Acakin create/room layout and the shared `pop-*` patterns. Create, input, and locked-result screens are in `docs/design/patungan.html`.
+- **Design:** follows the Acakin create/room layout and the shared `pop-*` patterns. Create, input, and locked-result screens are in `docs/design/patungan/screens.html`.
 
 ## Data shape
 
-- `rooms.type = 'bill'` (requires `supabase/migrations/20261214000000_add_new_room_types.sql`).
+- `rooms.type = 'bill'`.
 - `rooms.config = { mode: 'equal' | 'split' | 'fund', total?, target?, fixedAmount?, taxPercent?, servicePercent?, discount?, payTo? }`. Older split rooms have fixed-rupiah `tax`/`service` instead of the percents and keep that meaning.
 - `entries.kind = 'member'` for one member per participant (`payload.payer: true` for the organizer, whose participant token is the admin token); `bill_item` for each order (`price` per portion, `qty`); `claim` for a participant's order selection; `payment` for transfer/receipt state.
 - Split fees follow a receipt: discount comes off the subtotal, service applies to that, tax applies to that plus service; each is shared in proportion to order subtotals. `billBreakdown` in `packages/core/src/bill.ts` computes it for the live estimate and for locking.
@@ -25,4 +27,4 @@
 ## Limits
 
 - Up to 200 participants and 100 split items. Money is whole rupiah; allocation keeps every remainder rupiah.
-- The current store has no atomic lock against a simultaneous join. Apply a database transaction before a public launch with concurrent traffic.
+- The current store has no atomic lock against a simultaneous join. It needs a database transaction (see `PLAN.md`).
