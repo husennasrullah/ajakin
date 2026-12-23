@@ -7,7 +7,7 @@
 /* Classes used by shared components live outside this app's folder. */
 @source "../../../packages/ui/src";
 
-/* Landing only: a softer style than the apps' "Playful pop" (see docs/design/barengin.png):
+/* Landing only: a softer style than the apps' "Playful pop" (see docs/design/landing/barengin.png):
    no ink borders, soft tinted shadows, light washes of each product's color. */
 @theme {
   --color-violet-soft: #dcd3ff;
